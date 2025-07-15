@@ -1,0 +1,66 @@
+[
+  {
+    "table_name": "atom",
+    "columns": {
+      "atom_id": {
+        "short_description": "The atom_id column serves as the unique primary key for the \"atom\" table, providing a distinct identifier for each individual atom. Its values are 7-character strings composed of letters and digits.",
+        "long_description": "The atom_id column serves as the unique primary key for the \"atom\" table, providing a distinct identifier for each individual atom. Its values are 7-character strings composed of letters and digits. No NULLs; unique 7-character alphanumeric primary key; values range from 'TR000_1' to 'TR501_9'; common prefixes like 'TR1'."
+      },
+      "molecule_id": {
+        "short_description": "The molecule_id column serves as a foreign key, linking each atom to its corresponding molecule.",
+        "long_description": "The molecule_id column serves as a foreign key, linking each atom to its corresponding molecule. No NULLs; 343 distinct values ranging from 'TR000' to 'TR501'; always 5 characters long, alphanumeric (e.g., 'TR496')."
+      },
+      "element": {
+        "short_description": "The element column stores the chemical symbol representing a specific atom in the `atom` table.",
+        "long_description": "The element column stores the chemical symbol representing a specific atom in the `atom` table. No NULLs; 18 distinct values; text only, containing only letters; examples include 'h', 'c', 'o', 'n', 'cl'."
+      }
+    }
+  },
+  {
+    "table_name": "bond",
+    "columns": {
+      "bond_id": {
+        "short_description": "The bond_id column uniquely identifies each bond entry in the 'bond' table, serving as its primary key.",
+        "long_description": "The bond_id column uniquely identifies each bond entry in the 'bond' table, serving as its primary key. No NULLs; all values are unique and act as the PRIMARY KEY. Values are TEXT containing letters and digits, often starting with prefixes like 'TR0', 'TR1', or 'TR4'."
+      },
+      "molecule_id": {
+        "short_description": "The molecule_id column identifies the specific molecule associated with each bond, acting as a foreign key that references the molecule table.",
+        "long_description": "The molecule_id column identifies the specific molecule associated with each bond, acting as a foreign key that references the molecule table. No NULLs; 343 distinct 5-character alphanumeric strings ranging from 'TR000' to 'TR501'; common values include 'TR496', 'TR060'."
+      },
+      "bond_type": {
+        "short_description": "The bond_type column specifies the type of chemical bond in the 'bond' table, likely representing common bond types such as single, double, or triple bonds.",
+        "long_description": "The bond_type column specifies the type of chemical bond in the 'bond' table, likely representing common bond types such as single, double, or triple bonds. No NULLs; only three distinct, single-character text values: '-', '=', and '#'."
+      }
+    }
+  },
+  {
+    "table_name": "connected",
+    "columns": {
+      "atom_id": {
+        "short_description": "The atom_id column uniquely identifies an atom within the 'connected' table, serving as its primary key and referencing the 'atom_id' in the 'atom' table.",
+        "long_description": "The atom_id column uniquely identifies an atom within the 'connected' table, serving as its primary key and referencing the 'atom_id' in the 'atom' table. No NULLs; PRIMARY KEY; 7-character alphanumeric strings (letters and digits); values range from 'TR000_1' to 'TR501_9', with common prefixes 'TR1', 'TR0', 'TR4'."
+      },
+      "atom_id2": {
+        "short_description": "The atom_id2 column serves as a primary key in the 'connected' table, uniquely identifying the second atom involved in a connection and referencing an atom record in the 'atom' table.",
+        "long_description": "The atom_id2 column serves as a primary key in the 'connected' table, uniquely identifying the second atom involved in a connection and referencing an atom record in the 'atom' table. No NULLs; PRIMARY KEY referencing atom.atom_id; 9,073 distinct alphanumeric values, ranging from 'TR000_1' to 'TR501_9'; common prefixes include 'TR1', 'TR0', 'TR4'."
+      },
+      "bond_id": {
+        "short_description": "The bond_id column in the connected table serves as a foreign key, uniquely identifying a bond definition from the bond table that connects two atoms. These IDs are always 10-character alphanumeric codes.",
+        "long_description": "The bond_id column in the connected table serves as a foreign key, uniquely identifying a bond definition from the bond table that connects two atoms. These IDs are always 10-character alphanumeric codes. No NULLs; 9156 distinct values; always 10 characters long; alphanumeric, with common prefixes like 'TR1', 'TR0', 'TR4'."
+      }
+    }
+  },
+  {
+    "table_name": "molecule",
+    "columns": {
+      "molecule_id": {
+        "short_description": "The molecule_id column serves as the unique primary key for each molecule record, represented by a 5-character alphanumeric code.",
+        "long_description": "The molecule_id column serves as the unique primary key for each molecule record, represented by a 5-character alphanumeric code. PRIMARY KEY; no NULLs; unique 5-character alphanumeric codes ranging from 'TR000' to 'TR501'; common prefixes include 'TR0', 'TR1', 'TR3'."
+      },
+      "label": {
+        "short_description": "The label column indicates a binary property or classification for each molecule, acting as a Boolean flag that assigns either a positive (+) or negative (-) label.",
+        "long_description": "The label column indicates a binary property or classification for each molecule, acting as a Boolean flag that assigns either a positive (+) or negative (-) label. No NULLs; behaves as a Boolean flag with only two distinct single-character values: '+' or '-'. These values must be quoted as strings in SQL literals."
+      }
+    }
+  }
+]

@@ -1,0 +1,273 @@
+[
+  {
+    "table_name": "Examination",
+    "columns": {
+      "ID": {
+        "short_description": "The ID column identifies the patient associated with each examination record, serving as a foreign key that references the Patient table's ID. These are 7-character numeric codes.",
+        "long_description": "The ID column identifies the patient associated with each examination record, serving as a foreign key that references the Patient table's ID. These are 7-character numeric codes. ~34% NULL (36 of 106 records); 69 distinct values; values are 7-character numeric strings ranging from '14872' to '5779550'; common prefixes '566', '545', '540'; references Patient.ID."
+      },
+      "Examination Date": {
+        "short_description": "The \"Examination Date\" column records the specific date when a medical examination occurred for a patient within the \"Examination\" table, stored in 'YYYY-MM-DD' format.",
+        "long_description": "The \"Examination Date\" column records the specific date when a medical examination occurred for a patient within the \"Examination\" table, stored in 'YYYY-MM-DD' format. 4 NULLs (approx 3.7%); 94 distinct dates out of 106 records; values range from '1992-07-20' to '1998-04-02' and are always 10 characters long."
+      },
+      "aCL IgG": {
+        "short_description": "The \"aCL IgG\" column in the \"Examination\" table records the quantitative results of the anti-cardiolipin IgG antibody test, providing a real-valued measurement used in medical diagnostics.",
+        "long_description": "The \"aCL IgG\" column in the \"Examination\" table records the quantitative results of the anti-cardiolipin IgG antibody test, providing a real-valued measurement used in medical diagnostics. No NULLs; 33 distinct numeric values ranging from 0.0 to 2150.3; commonly includes values like 0.0, 1.0, 0.8."
+      },
+      "aCL IgM": {
+        "short_description": "The aCL IgM column stores the measured level of anticardiolipin IgM antibody, representing a quantitative laboratory test result from an examination.",
+        "long_description": "The aCL IgM column stores the measured level of anticardiolipin IgM antibody, representing a quantitative laboratory test result from an examination. No NULLs; 49 distinct numeric values ranging from '0.0' to '200.0'. Values are typically 3 characters long (e.g., '0.0', '1.8'), but can be up to 5 characters (e.g., '200.0')."
+      },
+      "ANA": {
+        "short_description": "The ANA column records the quantitative result of an Anti-nuclear antibody test conducted as part of a medical examination, representing the concentration or level of these antibodies.",
+        "long_description": "The ANA column records the quantitative result of an Anti-nuclear antibody test conducted as part of a medical examination, representing the concentration or level of these antibodies. Approximately 18% NULL values; contains 7 distinct integer values ranging from 0 to 4096, such as 0, 16, 64, and 256."
+      },
+      "ANA Pattern": {
+        "short_description": "The ANA Pattern column records the specific patterns observed during an Anti-Nuclear Antibody test, which are crucial for diagnosing certain autoimmune conditions within an Examination record. It stores text values representing these patterns.",
+        "long_description": "The ANA Pattern column records the specific patterns observed during an Anti-Nuclear Antibody test, which are crucial for diagnosing certain autoimmune conditions within an Examination record. It stores text values representing these patterns. Approximately 39% of records are NULL; there are 6 distinct text values, such as 'S', 'P', 'P,S', and 'S,P'. All values consist solely of letters."
+      },
+      "aCL IgA": {
+        "short_description": "The aCL IgA column stores the integer result of an anti-cardiolipin IgA antibody test, measured as part of an 'Examination'.",
+        "long_description": "The aCL IgA column stores the integer result of an anti-cardiolipin IgA antibody test, measured as part of an 'Examination'. No NULLs; 21 distinct integer values ranging from 0 to 223; common values include 0, 2, 3, 9, 8."
+      },
+      "Diagnosis": {
+        "short_description": "The Diagnosis column records the medical diagnosis associated with an Examination, containing text values that indicate the patient's condition.",
+        "long_description": "The Diagnosis column records the medical diagnosis associated with an Examination, containing text values that indicate the patient's condition. Approx. 23% NULLs; 44 distinct text values consisting of letters and digits; common prefixes include 'SLE', 'SjS', 'PSS'."
+      },
+      "KCT": {
+        "short_description": "The KCT column stores the binary result of a Kaolin Clotting Time (KCT) test, indicating a positive ('+') or negative ('-') outcome within an Examination record.",
+        "long_description": "The KCT column stores the binary result of a Kaolin Clotting Time (KCT) test, indicating a positive ('+') or negative ('-') outcome within an Examination record. Mostly NULL (85 out of 106 records); behaves as a Boolean flag, accepting only the single-character text values '-' or '+'."
+      },
+      "RVVT": {
+        "short_description": "The RVVT column indicates the result of a Rivaroxaban (or similar) test as a simple positive or negative flag within an Examination record.",
+        "long_description": "The RVVT column indicates the result of a Rivaroxaban (or similar) test as a simple positive or negative flag within an Examination record. Highly nullable (85 out of 106 records); behaves like a boolean with only two possible text values: '-' or '+'; always 1 character long."
+      },
+      "LAC": {
+        "short_description": "The LAC column records the result of a specific test or finding from an examination, indicating a positive ('+') or negative ('-') status.",
+        "long_description": "The LAC column records the result of a specific test or finding from an examination, indicating a positive ('+') or negative ('-') status. Approximately 76% NULL; non-NULL values are always a single character, either '+' or '-'."
+      },
+      "Symptoms": {
+        "short_description": "The Symptoms column in the Examination table records the specific medical symptoms observed or reported for a patient.",
+        "long_description": "The Symptoms column in the Examination table records the specific medical symptoms observed or reported for a patient. Approx. 89% NULL; 10 distinct text values; lengths 3-16 characters; contains only letters; examples include 'CNS lupus', 'Apo', 'thrombocytopenia'."
+      },
+      "Thrombosis": {
+        "short_description": "The Thrombosis column records the presence or degree of thrombosis associated with an examination, using integer values to categorize its status.",
+        "long_description": "The Thrombosis column records the presence or degree of thrombosis associated with an examination, using integer values to categorize its status. No NULLs; only single-digit integers 0, 1, 2, or 3 are present."
+      }
+    }
+  },
+  {
+    "table_name": "Patient",
+    "columns": {
+      "ID": {
+        "short_description": "The ID column serves as the unique primary key for each patient record in the Patient table, distinguishing individual patients.",
+        "long_description": "The ID column serves as the unique primary key for each patient record in the Patient table, distinguishing individual patients. No NULLs; all values are unique integers, PRIMARY KEY; range from 2,110 to 5,845,877; numeric only."
+      },
+      "SEX": {
+        "short_description": "The SEX column in the Patient table indicates the biological sex of each patient.",
+        "long_description": "The SEX column in the Patient table indicates the biological sex of each patient. No NULLs; distinct text values include 'F' (Female), 'M' (Male), and an empty string (unspecified)."
+      },
+      "Birthday": {
+        "short_description": "The Birthday column stores the date of birth for each patient.",
+        "long_description": "The Birthday column stores the date of birth for each patient. 1 NULL out of 1238 records; 1193 distinct dates; values are 10-character numeric date strings (YYYY-MM-DD) ranging from '1912-08-28' to '2007-05-28'."
+      },
+      "Description": {
+        "short_description": "The \"Description\" column in the \"Patient\" table stores a specific date related to the patient's record, formatted as 'YYYY-MM-DD'.",
+        "long_description": "The \"Description\" column in the \"Patient\" table stores a specific date related to the patient's record, formatted as 'YYYY-MM-DD'. ~17% NULL; 97 distinct dates ranging from '1991-06-10' to '1998-12-03'; values are always 10-character 'YYYY-MM-DD' strings."
+      },
+      "First Date": {
+        "short_description": "The First Date column records the earliest recorded date associated with a patient in YYYY-MM-DD format.",
+        "long_description": "The First Date column records the earliest recorded date associated with a patient in YYYY-MM-DD format. ~20% NULL; 797 distinct dates ranging from '1972-08-02' to '1998-08-28'; values are 10-character numeric strings (YYYY-MM-DD)."
+      },
+      "Admission": {
+        "short_description": "The Admission column indicates a patient's admission status or type, represented by specific text codes.",
+        "long_description": "The Admission column indicates a patient's admission status or type, represented by specific text codes. No NULLs; only 4 distinct text values: '-', '+', '', and '+('."
+      },
+      "Diagnosis": {
+        "short_description": "The Diagnosis column records the primary medical condition or diagnosis for each patient.",
+        "long_description": "The Diagnosis column records the primary medical condition or diagnosis for each patient. No NULL values; 220 distinct text values; common examples include 'SLE', 'SJS', 'RA', 'BEHCET', 'PSS'."
+      }
+    }
+  },
+  {
+    "table_name": "Laboratory",
+    "columns": {
+      "ID": {
+        "short_description": "The ID column uniquely identifies each laboratory record as the primary key for the Laboratory table, linking it to a patient via Patient.ID.",
+        "long_description": "The ID column uniquely identifies each laboratory record as the primary key for the Laboratory table, linking it to a patient via Patient.ID. No NULLs; 302 distinct integer values; primary key ranging from 27,654 to 5,452,747; numeric only."
+      },
+      "Date": {
+        "short_description": "The Date column serves as the primary key for the Laboratory table, recording the specific date when laboratory tests were conducted or results were recorded.",
+        "long_description": "The Date column serves as the primary key for the Laboratory table, recording the specific date when laboratory tests were conducted or results were recorded. Primary key; no NULLs; 3,723 distinct dates from '1981-01-27' to '1999-03-04'; always 10-character 'YYYY-MM-DD' format."
+      },
+      "GOT": {
+        "short_description": "The GOT (Glutamic Oxaloacetic Transaminase) column stores measured integer levels of this enzyme, typically indicating its concentration in laboratory test results.",
+        "long_description": "The GOT (Glutamic Oxaloacetic Transaminase) column stores measured integer levels of this enzyme, typically indicating its concentration in laboratory test results. Approximately 19% NULLs; contains 218 distinct integer values ranging from 3 to 21480; values are always numeric; common values include 15, 16, 18, 19."
+      },
+      "GPT": {
+        "short_description": "The GPT column stores the integer results of the Glutamic-Pyruvic Transaminase (ALT) enzyme test, a common indicator of liver health, as recorded in the Laboratory table.",
+        "long_description": "The GPT column stores the integer results of the Glutamic-Pyruvic Transaminase (ALT) enzyme test, a common indicator of liver health, as recorded in the Laboratory table. Approximately 19% NULL; contains 302 distinct integer values ranging from 1 to 4780. Common values include 11, 13, 14, 16."
+      },
+      "LDH": {
+        "short_description": "The LDH column stores integer values representing Lactate Dehydrogenase levels, a common laboratory test found within the Laboratory table alongside other clinical measurements.",
+        "long_description": "The LDH column stores integer values representing Lactate Dehydrogenase levels, a common laboratory test found within the Laboratory table alongside other clinical measurements. Approximately 18.7% of records are NULL. Non-NULL values are numeric integers, ranging from 25 to 67080, with common values typically around 142-148."
+      },
+      "ALP": {
+        "short_description": "The ALP column stores the Alkaline Phosphatase level, a common enzyme measured in laboratory blood tests.",
+        "long_description": "The ALP column stores the Alkaline Phosphatase level, a common enzyme measured in laboratory blood tests. ~20% NULL; 532 distinct integer values ranging from 11 to 1308; numeric only; common values include 67, 80."
+      },
+      "TP": {
+        "short_description": "The TP column likely represents the Total Protein concentration, a real-valued measurement from a laboratory test.",
+        "long_description": "The TP column likely represents the Total Protein concentration, a real-valued measurement from a laboratory test. Approximately 20% NULL; 62 distinct real values ranging from '0.0' to '9.9'; always 3 characters long and numeric; common values include 7.0, 7.1, 7.2, 7.3."
+      },
+      "ALB": {
+        "short_description": "The ALB column stores the measured albumin level from laboratory tests, which is a common indicator of liver and kidney health.",
+        "long_description": "The ALB column stores the measured albumin level from laboratory tests, which is a common indicator of liver and kidney health. Approximately 20% NULL; 39 distinct numeric values ranging from 1.0 to 5.8; always 3 characters long, e.g., '4.2', '4.3'."
+      },
+      "UA": {
+        "short_description": "The UA column stores uric acid test results, a common numerical laboratory measurement from the Laboratory table.",
+        "long_description": "The UA column stores uric acid test results, a common numerical laboratory measurement from the Laboratory table. Approximately 20% NULLs; 132 distinct numeric values (REAL type) ranging from 0.4 to 17.3; values are always 3 characters long. Common values include 3.8, 3.9, and 4.4."
+      },
+      "UN": {
+        "short_description": "The UN column in the Laboratory table represents Urea Nitrogen, a common blood test parameter, recording a patient's numerical result for this specific laboratory measurement.",
+        "long_description": "The UN column in the Laboratory table represents Urea Nitrogen, a common blood test parameter, recording a patient's numerical result for this specific laboratory measurement. Approximately 19.2% of values are NULL. Non-NULL values are integers ranging from 0 to 152, with 108 distinct values. Common examples include 11, 12, 13, 14."
+      },
+      "CRE": {
+        "short_description": "The CRE column stores Creatinine levels, a common laboratory measurement used to assess kidney function.",
+        "long_description": "The CRE column stores Creatinine levels, a common laboratory measurement used to assess kidney function. Approximately 19% of values are NULL; non-NULL values are numeric, ranging from 0.1 to 17.1, with common values like 0.5, 0.6, 0.7, 0.8; all values are 3 characters long."
+      },
+      "T-BIL": {
+        "short_description": "The T-BIL column stores the numerical result for Total Bilirubin, a common laboratory test conducted on patients.",
+        "long_description": "The T-BIL column stores the numerical result for Total Bilirubin, a common laboratory test conducted on patients. About 31% NULL; 40 distinct numeric values ranging from '0.1' to '7.9'; values are always 3 characters long, like '0.4' or '1.2'."
+      },
+      "T-CHO": {
+        "short_description": "The T-CHO column records the Total Cholesterol level, a common measurement from laboratory tests.",
+        "long_description": "The T-CHO column records the Total Cholesterol level, a common measurement from laboratory tests. Approximately 23% of values are NULL; when present, they are 3-character numeric integers ranging from 37 to 568. Common values include 185, 194, 174."
+      },
+      "TG": {
+        "short_description": "The TG column represents the patient's Triglycerides level, a common measurement obtained from laboratory blood tests.",
+        "long_description": "The TG column represents the patient's Triglycerides level, a common measurement obtained from laboratory blood tests. Over 50% NULLs; 392 distinct integer values ranging from 1 to 867; always numeric."
+      },
+      "CPK": {
+        "short_description": "The CPK column stores the integer results of Creatine Phosphokinase enzyme measurements from laboratory tests, providing a numerical indicator of a patient's CPK levels.",
+        "long_description": "The CPK column stores the integer results of Creatine Phosphokinase enzyme measurements from laboratory tests, providing a numerical indicator of a patient's CPK levels. Approximately 64% of records are NULL (8,892 out of 13,908); non-NULL values are numeric integers ranging from 0 to 10,835, with common values like 17, 16, and 18."
+      },
+      "GLU": {
+        "short_description": "The GLU column records the glucose levels, an integer measurement obtained from laboratory tests.",
+        "long_description": "The GLU column records the glucose levels, an integer measurement obtained from laboratory tests. Highly nullable (~88% NULLs); integer values range from 62 to 499; examples include 101, 100."
+      },
+      "WBC": {
+        "short_description": "The WBC column stores the white blood cell count, a common measurement from laboratory tests.",
+        "long_description": "The WBC column stores the white blood cell count, a common measurement from laboratory tests. Approximately 13% NULLs; 217 distinct real numbers ranging from 0.9 to 35.2; values are always 3 characters long and numeric, with common values like 5.3 and 6.5."
+      },
+      "RBC": {
+        "short_description": "The RBC column records the Red Blood Cell count, a common measurement in laboratory tests, stored as a real number.",
+        "long_description": "The RBC column records the Red Blood Cell count, a common measurement in laboratory tests, stored as a real number. Approximately 13% NULLs (1827 out of 13908 records); 56 distinct numeric values ranging from 0.4 to 6.6; values are always 3 characters long (e.g., 4.4, 4.2)."
+      },
+      "HGB": {
+        "short_description": "The HGB column stores Hemoglobin levels, a common laboratory blood test result, as a real number.",
+        "long_description": "The HGB column stores Hemoglobin levels, a common laboratory blood test result, as a real number. ~13% NULLs; 138 distinct real numeric values ranging from 1.3 to 18.9; values are always 4 characters long and include common values like 12.8, 13.1."
+      },
+      "HCT": {
+        "short_description": "The HCT column stores the Hematocrit level, a laboratory measurement indicating the percentage of red blood cells in a patient's blood.",
+        "long_description": "The HCT column stores the Hematocrit level, a laboratory measurement indicating the percentage of red blood cells in a patient's blood. Approx. 13% NULL; 363 distinct REAL values ranging from 3.0 to 56.0; values are always 4 characters long and numeric, often like '39.1'."
+      },
+      "PLT": {
+        "short_description": "The PLT column stores the Platelet count, a common numerical laboratory test result, for each laboratory record.",
+        "long_description": "The PLT column stores the Platelet count, a common numerical laboratory test result, for each laboratory record. Approx 19% NULLs; 657 distinct numeric values ranging from 5 to 5844; common values include 271, 248, 240."
+      },
+      "PT": {
+        "short_description": "The PT column stores the Prothrombin Time, a measure of blood clotting speed, recorded as a real number in the laboratory results.",
+        "long_description": "The PT column stores the Prothrombin Time, a measure of blood clotting speed, recorded as a real number in the laboratory results. ~95.5% NULL; 104 distinct numeric values ranging from 10.1 to 27.0; values are always 4 characters long, such as '11.3' or '12.5'."
+      },
+      "APTT": {
+        "short_description": "The APTT column records the Activated Partial Thromboplastin Time, a common blood coagulation test result, within the Laboratory table.",
+        "long_description": "The APTT column records the Activated Partial Thromboplastin Time, a common blood coagulation test result, within the Laboratory table. Nearly all records are NULL (~99.6%). When present, values are integers ranging from 57 to 146, with only 27 distinct values observed, such as 95, 96, and 107."
+      },
+      "FG": {
+        "short_description": "The FG column records a numerical result for a specific laboratory test, appearing as a real number within the Laboratory table's collection of measurements.",
+        "long_description": "The FG column records a numerical result for a specific laboratory test, appearing as a real number within the Laboratory table's collection of measurements. Highly nullable (\u224897% NULL); 279 distinct real-number values ranging from 23.8 to 106.5; always 4 characters long and numeric, with common values like 45.7."
+      },
+      "PIC": {
+        "short_description": "The PIC column stores a 3-digit integer code, likely representing a specific laboratory test type, a location, or a patient grouping within the Laboratory table.",
+        "long_description": "The PIC column stores a 3-digit integer code, likely representing a specific laboratory test type, a location, or a patient grouping within the Laboratory table. Nearly all values are NULL (\u224899.5%); when present, there are 63 distinct 3-digit numeric integers, ranging from 114 to 700; common examples include 320, 568."
+      },
+      "TAT": {
+        "short_description": "The TAT column likely represents the turnaround time for a specific laboratory test, stored as an integer value.",
+        "long_description": "The TAT column likely represents the turnaround time for a specific laboratory test, stored as an integer value. Nearly all values are NULL (~99%); when present, they are 3-character numeric integers ranging from 63 to 183, with common values including 131, 101, and 152. There are 82 distinct non-NULL values."
+      },
+      "TAT2": {
+        "short_description": "The TAT2 column stores an integer-based laboratory measurement, likely a specific test result or a related time value, possibly a second 'TAT' (Turn-Around Time) measurement.",
+        "long_description": "The TAT2 column stores an integer-based laboratory measurement, likely a specific test result or a related time value, possibly a second 'TAT' (Turn-Around Time) measurement. Highly nullable (\u224899% NULL); 60 distinct integer values ranging from 59 to 155; values are always 3 digits long; common values include 108, 125."
+      },
+      "U-PRO": {
+        "short_description": "The U-PRO column in the Laboratory table records the result of a urine protein test, often indicating its presence or concentration qualitatively or semi-quantitatively.",
+        "long_description": "The U-PRO column in the Laboratory table records the result of a urine protein test, often indicating its presence or concentration qualitatively or semi-quantitatively. Approximately 30% of records are NULL; this TEXT column has 16 distinct values, including qualitative indicators like 'TR', '-', '0', and semi-quantitative values such as '30', '100', and '300'."
+      },
+      "IGG": {
+        "short_description": "The IGG column stores the numerical results of Immunoglobulin G lab tests, a type of antibody measurement, conducted in the Laboratory.",
+        "long_description": "The IGG column stores the numerical results of Immunoglobulin G lab tests, a type of antibody measurement, conducted in the Laboratory. Highly nullable (~81% NULLs); integer values ranging from 3 to 6510; typically 4 characters long; common values include 1390 and 1380."
+      },
+      "IGA": {
+        "short_description": "The IGA column represents the measured level of Immunoglobulin A, a type of antibody, recorded as a numerical result in the Laboratory table.",
+        "long_description": "The IGA column represents the measured level of Immunoglobulin A, a type of antibody, recorded as a numerical result in the Laboratory table. Approx 81% NULL; 682 distinct integer values ranging from 1 to 1765; common values include 331, 337, 300."
+      },
+      "IGM": {
+        "short_description": "The IGM column records the results of an Immunoglobulin M (IgM) laboratory test, stored as integer values within the Laboratory table.",
+        "long_description": "The IGM column records the results of an Immunoglobulin M (IgM) laboratory test, stored as integer values within the Laboratory table. Approximately 80.7% of records are NULL; non-NULL values are integers ranging from 0 to 1573, with 487 distinct values. Common values include 128, 132, and 103."
+      },
+      "CRP": {
+        "short_description": "The CRP column in the Laboratory table records C-reactive protein test results, which are indicators of inflammation levels.",
+        "long_description": "The CRP column in the Laboratory table records C-reactive protein test results, which are indicators of inflammation levels. Approximately 18% of values are NULL. It contains 211 distinct text values, including non-numeric representations like '<0.3', '-', '+', and 'M', which must be quoted as strings."
+      },
+      "RA": {
+        "short_description": "The RA column in the Laboratory table stores the qualitative or semi-quantitative result of a Rheumatoid Factor test, indicating its presence and sometimes its level.",
+        "long_description": "The RA column in the Laboratory table stores the qualitative or semi-quantitative result of a Rheumatoid Factor test, indicating its presence and sometimes its level. ~79.5% NULLs; only 5 distinct text values are present: \"-\", \"+\", \"2+\", and \"+-\"."
+      },
+      "RF": {
+        "short_description": "The RF column contains Rheumatoid Factor test results from laboratory examinations, typically used as an indicator for autoimmune conditions.",
+        "long_description": "The RF column contains Rheumatoid Factor test results from laboratory examinations, typically used as an indicator for autoimmune conditions. ~76% NULLs; 903 distinct TEXT values; results are numeric but can include comparison operators like '<' or '>', with a range from '100.2' to '>2560'."
+      },
+      "C3": {
+        "short_description": "The C3 column records the results for the Complement 3 lab test, an integer value indicating its level.",
+        "long_description": "The C3 column records the results for the Complement 3 lab test, an integer value indicating its level. Approximately 61% of records are NULL; contains 151 distinct integer values ranging from 15 to 196, with common examples including 72, 59, and 103."
+      },
+      "C4": {
+        "short_description": "The C4 column in the Laboratory table likely represents a measurement of the C4 complement component, an integer value indicating a patient's level from a lab test.",
+        "long_description": "The C4 column in the Laboratory table likely represents a measurement of the C4 complement component, an integer value indicating a patient's level from a lab test. Highly nullable (8447 out of 13908 records, ~61% NULL); 62 distinct integer values ranging from 3 to 80; values are always 2-digit numbers; common values include 21, 24, 17, 16."
+      },
+      "RNP": {
+        "short_description": "The RNP column records the results of the Ribonucleoprotein test, a serological marker often used in the diagnosis of autoimmune diseases, from laboratory examinations. It stores qualitative or semi-quantitative results as text.",
+        "long_description": "The RNP column records the results of the Ribonucleoprotein test, a serological marker often used in the diagnosis of autoimmune diseases, from laboratory examinations. It stores qualitative or semi-quantitative results as text. Approximately 99% of records are NULL. When present, RNP values are TEXT, with only 8 distinct values, including '0', 'negative', '4', and '16'. Values can contain both letters and digits, so they must be quoted in SQL queries."
+      },
+      "SM": {
+        "short_description": "The SM column in the Laboratory table appears to record a specific test result or status, possibly qualitative given the presence of 'negative' among its values.",
+        "long_description": "The SM column in the Laboratory table appears to record a specific test result or status, possibly qualitative given the presence of 'negative' among its values. Almost 99% NULL; 5 distinct text values, including '0', 'negative', '1', and '8'; values contain letters and digits and require quoting in SQL."
+      },
+      "SC170": {
+        "short_description": "The SC170 column appears to record a specific laboratory test result or qualitative observation within the Laboratory table, potentially indicating a status or a measurement value.",
+        "long_description": "The SC170 column appears to record a specific laboratory test result or qualitative observation within the Laboratory table, potentially indicating a status or a measurement value. Almost all records (\u224899.8%) are NULL; only 5 distinct text values when present; examples include 'negative', '0', '4', and '16', which can contain both letters and digits."
+      },
+      "SSA": {
+        "short_description": "The SSA column records the textual result of a specific laboratory test, likely an autoantibody assay, within the Laboratory table.",
+        "long_description": "The SSA column records the textual result of a specific laboratory test, likely an autoantibody assay, within the Laboratory table. Very high null rate (~99.3%); when present, it's a text field with 7 distinct values. Examples include '0', 'negative', '16', and '64', and values may contain letters and digits."
+      },
+      "SSB": {
+        "short_description": "The SSB column records the results of the anti-Ro/SS-B antibody test, a laboratory marker used for diagnosing autoimmune conditions.",
+        "long_description": "The SSB column records the results of the anti-Ro/SS-B antibody test, a laboratory marker used for diagnosing autoimmune conditions. Highly null (~99.3% NULL); 6 distinct text values, which include both numeric ('0', '8', '32') and qualitative ('negative') results. Values can contain letters and digits."
+      },
+      "CENTROMEA": {
+        "short_description": "The CENTROMEA column in the Laboratory table appears to function as a boolean-like flag, primarily indicating the presence or absence of a specific condition with '0' as a key indicator.",
+        "long_description": "The CENTROMEA column in the Laboratory table appears to function as a boolean-like flag, primarily indicating the presence or absence of a specific condition with '0' as a key indicator. Nearly all records (\u224899.9%) are NULL. When not NULL, it contains text values like '0' and 'negative' (which can include letters and digits), functioning as a boolean-like flag."
+      },
+      "DNA": {
+        "short_description": "The DNA column in the Laboratory table stores a numeric measurement or test result related to DNA, recorded as text.",
+        "long_description": "The DNA column in the Laboratory table stores a numeric measurement or test result related to DNA, recorded as text. Approximately 99.5% NULL values; when present, it contains one of 66 distinct numeric values ranging from '0.56' to '95.5'; values are stored as TEXT but are always numeric (e.g., '30.3', '18.2'), requiring quotes in SQL literals."
+      },
+      "DNA-II": {
+        "short_description": "The DNA-II column in the Laboratory table is an integer field, likely intended for a second DNA-related measurement, though it currently contains null values for all records.",
+        "long_description": "The DNA-II column in the Laboratory table is an integer field, likely intended for a second DNA-related measurement, though it currently contains null values for all records. All 13,908 records are NULL; no non-NULL values are present; its data type is INTEGER."
+      }
+    }
+  }
+]

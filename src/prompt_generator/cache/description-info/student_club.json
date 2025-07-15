@@ -1,0 +1,234 @@
+[
+  {
+    "table_name": "event",
+    "columns": {
+      "event_id": {
+        "short_description": "The event_id column serves as the primary key for the 'event' table, providing a unique text identifier for each event.",
+        "long_description": "The event_id column serves as the primary key for the 'event' table, providing a unique text identifier for each event. PRIMARY KEY; no NULLs; all values unique; 17 characters long, containing letters and digits."
+      },
+      "event_name": {
+        "short_description": "The event_name column holds the descriptive name for each event recorded in the 'event' table, serving as a distinct identifier for different types of events.",
+        "long_description": "The event_name column holds the descriptive name for each event recorded in the 'event' table, serving as a distinct identifier for different types of events. No NULLs; 39 distinct values; all values are 13-17 character long strings containing only letters, often starting with 'Off', 'Foo', or 'Yea'."
+      },
+      "event_date": {
+        "short_description": "The event_date column stores the specific date and time for each event, formatted as a text string in ISO 8601 format (YYYY-MM-DDTHH:MM:SS).",
+        "long_description": "The event_date column stores the specific date and time for each event, formatted as a text string in ISO 8601 format (YYYY-MM-DDTHH:MM:SS). No NULLs; 41 distinct values; text format 'YYYY-MM-DDTHH:MM:SS'; always 19 characters long; values range from '2019-09-01T07:00:00' to '2020-05-05T12:00:00'."
+      },
+      "type": {
+        "short_description": "The type column categorizes an event, such as 'Meeting' or 'Social', indicating its primary nature or purpose within the event table.",
+        "long_description": "The type column categorizes an event, such as 'Meeting' or 'Social', indicating its primary nature or purpose within the event table. No NULL values; 8 distinct text values including 'Meeting', 'Social', 'Community Service'; values are 4 to 17 characters long and contain only letters."
+      },
+      "notes": {
+        "short_description": "The notes column contains additional textual information or remarks about an event.",
+        "long_description": "The notes column contains additional textual information or remarks about an event. Approx. 52% NULLs (22 of 42 records); 15 distinct text values; lengths range from 34 to 102 characters; values contain letters and digits, with common prefixes like 'Att', 'Vol', 'Sem'."
+      },
+      "location": {
+        "short_description": "The location column specifies the physical venue or address where an event takes place.",
+        "long_description": "The location column specifies the physical venue or address where an event takes place. Approx. 14% NULL; 12 distinct text values ranging from 6 to 30 characters in length; contains letters and digits; common prefixes include 'MU ', 'Cam', 'Con'."
+      },
+      "status": {
+        "short_description": "The status column indicates the current lifecycle stage of an event, such as whether it's in 'Planning', 'Open', or 'Closed'.",
+        "long_description": "The status column indicates the current lifecycle stage of an event, such as whether it's in 'Planning', 'Open', or 'Closed'. No NULLs; exactly three distinct string values ('Closed', 'Open', 'Planning'); values contain only letters."
+      }
+    }
+  },
+  {
+    "table_name": "major",
+    "columns": {
+      "major_id": {
+        "short_description": "The major_id column is the primary key for the 'major' table, providing a unique, 17-character alphanumeric identifier for each academic major.",
+        "long_description": "The major_id column is the primary key for the 'major' table, providing a unique, 17-character alphanumeric identifier for each academic major. PRIMARY KEY; no NULLs; all unique; 17-character alphanumeric text values."
+      },
+      "major_name": {
+        "short_description": "The major_name column stores the unique, descriptive name for each academic major, serving as a text identifier alongside major_id, department, and college.",
+        "long_description": "The major_name column stores the unique, descriptive name for each academic major, serving as a text identifier alongside major_id, department, and college. No NULLs; all values unique; text values 12\u201336 characters long; consists only of letters; common prefixes like 'Agr' or 'Int'."
+      },
+      "department": {
+        "short_description": "The department column indicates the academic department that offers a specific major within a college.",
+        "long_description": "The department column indicates the academic department that offers a specific major within a college. No NULLs; 47 distinct text values; lengths 29\u201358 characters; contains only letters; common prefixes include 'Sch', 'Lan', 'Pla'."
+      },
+      "college": {
+        "short_description": "The college column in the major table identifies the specific college within the university to which a particular major belongs. These are text values representing official college names.",
+        "long_description": "The college column in the major table identifies the specific college within the university to which a particular major belongs. These are text values representing official college names. No NULLs; 8 distinct text values, e.g., 'College of Agriculture and Applied Sciences', 'College of Science'; all values consist only of letters and range from 18 to 43 characters."
+      }
+    }
+  },
+  {
+    "table_name": "zip_code",
+    "columns": {
+      "zip_code": {
+        "short_description": "The zip_code column stores the unique numeric identifier for a specific geographic area and serves as the primary key for this table.",
+        "long_description": "The zip_code column stores the unique numeric identifier for a specific geographic area and serves as the primary key for this table. No NULLs; unique integers (Primary Key) ranging from 501 to 99950; numeric only; common prefixes include '770'."
+      },
+      "type": {
+        "short_description": "The type column specifies the category of a zip code, indicating if it's a standard, PO Box, or unique ZIP code.",
+        "long_description": "The type column specifies the category of a zip code, indicating if it's a standard, PO Box, or unique ZIP code. No NULLs; only 3 distinct text values: 'Standard', 'PO Box', 'Unique'; all values are 6-8 characters long and contain only letters."
+      },
+      "city": {
+        "short_description": "The city column stores the name of the city associated with a given zip code, containing only letters.",
+        "long_description": "The city column stores the name of the city associated with a given zip code, containing only letters. No NULLs; 18729 distinct values; 6-10 characters long, only letters; common prefixes include 'New', 'San'."
+      },
+      "county": {
+        "short_description": "The county column indicates the specific county name associated with a zip code entry in the zip_code table.",
+        "long_description": "The county column indicates the specific county name associated with a zip code entry in the zip_code table. Contains \u22480.2% NULLs; 2,010 distinct county names; values are text, 13\u201318 characters long, contain only letters, and often start with prefixes like 'San' or 'Mon'."
+      },
+      "state": {
+        "short_description": "The state column contains the full, unabbreviated name of the US state or territory associated with a given zip code.",
+        "long_description": "The state column contains the full, unabbreviated name of the US state or territory associated with a given zip code. No NULLs; 52 distinct text values ranging from 'Alabama' to 'Wyoming'; all values are 5-12 characters long and contain only letters (e.g., 'Texas', 'California')."
+      },
+      "short_state": {
+        "short_description": "The short_state column stores the two-letter abbreviation for the state associated with each zip code.",
+        "long_description": "The short_state column stores the two-letter abbreviation for the state associated with each zip code. No NULLs; 52 distinct, two-character, all-letter values (e.g., 'CA', 'TX'); range 'AK' to 'WY'."
+      }
+    }
+  },
+  {
+    "table_name": "attendance",
+    "columns": {
+      "link_to_event": {
+        "short_description": "The link_to_event column is the primary key for the attendance table, uniquely identifying the event associated with each attendance record by referencing the event.event_id.",
+        "long_description": "The link_to_event column is the primary key for the attendance table, uniquely identifying the event associated with each attendance record by referencing the event.event_id. No NULLs; primary key and foreign key to event.event_id; 17 distinct values; 17-character strings containing letters and digits, like 'recLKj8BbTNqxFbTb'."
+      },
+      "link_to_member": {
+        "short_description": "The link_to_member column in the attendance table uniquely identifies the member associated with each attendance record, serving as a foreign key to the member.member_id.",
+        "long_description": "The link_to_member column in the attendance table uniquely identifies the member associated with each attendance record, serving as a foreign key to the member.member_id. No NULLs; primary key and foreign key to member.member_id; 30 distinct values; always 17-character alphanumeric strings, e.g., 'recro8T1MPMwRadVH', 'recD078PnS3x2doBe'."
+      }
+    }
+  },
+  {
+    "table_name": "budget",
+    "columns": {
+      "budget_id": {
+        "short_description": "The budget_id column serves as the primary key for the budget table, providing a unique text identifier for each budget record.",
+        "long_description": "The budget_id column serves as the primary key for the budget table, providing a unique text identifier for each budget record. PRIMARY KEY; no NULLs; all values unique; 17-character TEXT, containing letters and digits."
+      },
+      "category": {
+        "short_description": "The category column classifies each budget item by its type, providing a textual description of the purpose of the budgeted amount.",
+        "long_description": "The category column classifies each budget item by its type, providing a textual description of the purpose of the budgeted amount. No NULLs; 5 distinct text values; examples include 'Food', 'Advertisement', 'Speaker Gifts'; all values contain only letters and range from 4 to 13 characters."
+      },
+      "spent": {
+        "short_description": "The \"spent\" column in the \"budget\" table represents the real monetary amount that has been disbursed or used from a budget allocation. It indicates how much of the total \"amount\" has been spent.",
+        "long_description": "The \"spent\" column in the \"budget\" table represents the real monetary amount that has been disbursed or used from a budget allocation. It indicates how much of the total \"amount\" has been spent. No NULL values; 17 distinct real numbers ranging from 0.0 to 327.07; all values are numeric."
+      },
+      "remaining": {
+        "short_description": "The remaining column in the budget table represents the current unspent portion of a budget, calculated as the initial budget amount minus the amount spent.",
+        "long_description": "The remaining column in the budget table represents the current unspent portion of a budget, calculated as the initial budget amount minus the amount spent. No NULL values; floating-point numbers ranging from -24.25 to 150.0; common values include 150.0, 75.0, 55.0."
+      },
+      "amount": {
+        "short_description": "The amount column specifies the initial integer value allocated for a budget item, complementing other financial details such as spent and remaining amounts.",
+        "long_description": "The amount column specifies the initial integer value allocated for a budget item, complementing other financial details such as spent and remaining amounts. No NULLs; 9 distinct integer values ranging from 10 to 350; examples include 150, 75, 55."
+      },
+      "event_status": {
+        "short_description": "The event_status column in the budget table indicates the current stage of the associated event.",
+        "long_description": "The event_status column in the budget table indicates the current stage of the associated event. No NULLs; only 3 distinct text values: 'Open', 'Closed', or 'Planning'; all values contain only letters."
+      },
+      "link_to_event": {
+        "short_description": "The link_to_event column is a foreign key in the budget table, uniquely identifying the event associated with each budget entry.",
+        "long_description": "The link_to_event column is a foreign key in the budget table, uniquely identifying the event associated with each budget entry. No NULLs; 23 distinct values; values are always 17-character alphanumeric strings referencing event IDs."
+      }
+    }
+  },
+  {
+    "table_name": "expense",
+    "columns": {
+      "expense_id": {
+        "short_description": "The expense_id column serves as the unique primary key for each expense record in the expense table, represented as a 17-character alphanumeric string.",
+        "long_description": "The expense_id column serves as the unique primary key for each expense record in the expense table, represented as a 17-character alphanumeric string. No NULLs; unique TEXT values, always 17 characters long, composed of letters and digits."
+      },
+      "expense_description": {
+        "short_description": "The expense_description column stores a brief text label detailing what an expense in the 'expense' table was for.",
+        "long_description": "The expense_description column stores a brief text label detailing what an expense in the 'expense' table was for. No NULLs; 12 distinct values; text ranging 5-21 characters, containing only letters; common prefixes include 'Wat', 'Pos', 'Piz'."
+      },
+      "expense_date": {
+        "short_description": "The expense_date column records the specific date on which an expense was incurred, stored in 'YYYY-MM-DD' format.",
+        "long_description": "The expense_date column records the specific date on which an expense was incurred, stored in 'YYYY-MM-DD' format. No NULLs; 17 distinct dates ranging from '2019-08-20' to '2019-11-19'; always 10-character numeric strings."
+      },
+      "cost": {
+        "short_description": "The cost column stores the monetary amount for each expense recorded in the expense table.",
+        "long_description": "The cost column stores the monetary amount for each expense recorded in the expense table. No NULLs; real numbers ranging from 6.0 to 295.12; 21 distinct values."
+      },
+      "approved": {
+        "short_description": "The \"approved\" column in the \"expense\" table serves as a boolean flag indicating whether an expense record has received approval.",
+        "long_description": "The \"approved\" column in the \"expense\" table serves as a boolean flag indicating whether an expense record has received approval. 1 NULL value; behaves as a boolean flag containing only the string 'true' (4 chars, all letters) when not NULL."
+      },
+      "link_to_member": {
+        "short_description": "The link_to_member column serves as a foreign key, linking each expense record to a specific member using their unique member ID from the member table.",
+        "long_description": "The link_to_member column serves as a foreign key, linking each expense record to a specific member using their unique member ID from the member table. No NULLs; 3 distinct values; always 17-character alphanumeric strings, such as rec4BLdZHS2Blfp4v."
+      },
+      "link_to_budget": {
+        "short_description": "The link_to_budget column links each expense record to a specific budget by referencing the budget_id in the budget table.",
+        "long_description": "The link_to_budget column links each expense record to a specific budget by referencing the budget_id in the budget table. No NULLs; 24 distinct values; always 17-character alphanumeric strings."
+      }
+    }
+  },
+  {
+    "table_name": "income",
+    "columns": {
+      "income_id": {
+        "short_description": "The income_id column serves as the unique primary key for each record in the income table, identifying individual income entries.",
+        "long_description": "The income_id column serves as the unique primary key for each record in the income table, identifying individual income entries. Primary Key; no NULLs; all unique; fixed 17-character alphanumeric strings (letters and digits)."
+      },
+      "date_received": {
+        "short_description": "The date_received column records the specific date an income entry was received, stored in YYYY-MM-DD text format.",
+        "long_description": "The date_received column records the specific date an income entry was received, stored in YYYY-MM-DD text format. No NULLs; 29 distinct values; dates range from '2019-09-01' to '2019-10-31'; always 10-character numeric strings."
+      },
+      "amount": {
+        "short_description": "The amount column in the income table records the monetary value of each individual income transaction as an integer.",
+        "long_description": "The amount column in the income table records the monetary value of each individual income transaction as an integer. No NULLs; only 4 distinct integer values exist: 50, 200, 1000, and 3000."
+      },
+      "source": {
+        "short_description": "The source column specifies the origin or type of income recorded in the income table.",
+        "long_description": "The source column specifies the origin or type of income recorded in the income table. No NULLs; 4 distinct text values (Dues, Sponsorship, School Appropration, Fundraising); contains only letters; lengths 4-19 chars."
+      },
+      "notes": {
+        "short_description": "The notes column provides descriptive text detailing the purpose or specific circumstances of an income record, offering additional context beyond the basic source and amount.",
+        "long_description": "The notes column provides descriptive text detailing the purpose or specific circumstances of an income record, offering additional context beyond the basic source and amount. Highly nullable (33 of 36 records are NULL); unique text values when present; lengths range from 39 to 63 characters and contain only letters; examples include 'Annual funding from Student Government.'."
+      },
+      "link_to_member": {
+        "short_description": "The link_to_member column serves as a foreign key, identifying the specific member associated with each income record by referencing the member.member_id.",
+        "long_description": "The link_to_member column serves as a foreign key, identifying the specific member associated with each income record by referencing the member.member_id. Approx. 8% NULLs (3 of 36 records); 31 distinct values; values are always 17-character alphanumeric strings."
+      }
+    }
+  },
+  {
+    "table_name": "member",
+    "columns": {
+      "member_id": {
+        "short_description": "The member_id column serves as the unique identifier for each member in the 'member' table.",
+        "long_description": "The member_id column serves as the unique identifier for each member in the 'member' table. PRIMARY KEY; no NULLs; all values are unique 17-character alphanumeric strings."
+      },
+      "first_name": {
+        "short_description": "The first_name column stores the given name for each member. All entries consist solely of alphabetic characters.",
+        "long_description": "The first_name column stores the given name for each member. All entries consist solely of alphabetic characters. No NULLs; all values are unique; contains only letters; common prefixes include 'Ade', 'Vin', 'Tyl'."
+      },
+      "last_name": {
+        "short_description": "The last_name column stores the unique surname for each member in the 'member' table, consisting only of alphabetic characters.",
+        "long_description": "The last_name column stores the unique surname for each member in the 'member' table, consisting only of alphabetic characters. No NULLs; all values are unique; contains only letters. Common prefixes include 'Woo', 'War', 'Tho'."
+      },
+      "email": {
+        "short_description": "The email column holds the unique email address for each member in the 'member' table.",
+        "long_description": "The email column holds the unique email address for each member in the 'member' table. No NULLs; all unique text values, 19-25 characters long; critically, only contains letters (no '@', '.', or numbers); common prefixes like 'ade', 'vin', 'tyl'."
+      },
+      "position": {
+        "short_description": "The position column indicates the specific role or status of a member within the organization. It defines their official standing.",
+        "long_description": "The position column indicates the specific role or status of a member within the organization. It defines their official standing. No NULLs; 6 distinct text values; common values include 'Member', 'Inactive', 'Vice President', 'Treasurer', 'Secretary'; values are 6-14 characters long and contain only letters."
+      },
+      "t_shirt_size": {
+        "short_description": "The t_shirt_size column specifies the t-shirt size for each member in text format.",
+        "long_description": "The t_shirt_size column specifies the t-shirt size for each member in text format. No NULLs; 4 distinct string values: 'Large', 'Medium', 'X-Large', 'Small'; all values contain only letters."
+      },
+      "phone": {
+        "short_description": "The phone column stores the unique contact phone number for each member, formatted as a 12-character text string.",
+        "long_description": "The phone column stores the unique contact phone number for each member, formatted as a 12-character text string. No NULLs; all values are unique; 12-character fixed length TEXT, likely in a 'XXX-XXX-XXXX' format; common prefixes include '954', '951', '942'."
+      },
+      "zip": {
+        "short_description": "The zip column stores the 5-digit numeric zip code for each member, referencing an external zip code table.",
+        "long_description": "The zip column stores the 5-digit numeric zip code for each member, referencing an external zip code table. No NULLs; all unique 5-digit numeric values; range 1020\u201398290; common prefixes include 600, 982, 923."
+      },
+      "link_to_major": {
+        "short_description": "The link_to_major column stores the foreign key identifier linking a member to their declared academic major.",
+        "long_description": "The link_to_major column stores the foreign key identifier linking a member to their declared academic major. Roughly 3% NULLs; 26 distinct 17-character values; alphanumeric strings referencing major.major_id."
+      }
+    }
+  }
+]

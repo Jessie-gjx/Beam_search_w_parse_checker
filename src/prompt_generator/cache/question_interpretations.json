@@ -1,0 +1,38 @@
+{
+  "967": {
+    "original_question": "State code numbers of top 3 yougest drivers. How many Netherlandic drivers among them?",
+    "interpretations": [
+      {
+        "interpreted_question": "List the `code` for the top 3 youngest drivers, ordered by their `dob` in ascending order, and then state how many of these top 3 drivers have a `nationality` of 'Dutch'.",
+        "reasoning": "This interpretation resolves the typo 'yougest' to 'youngest' by sorting on `drivers.dob` ascending. It interprets 'code numbers' as referring to the `drivers.code` column, which is a three-letter identifier. It also clarifies 'Netherlandic' as 'Dutch' for the `drivers.nationality` column, which is a common representation for nationalities. Finally, it combines the two parts of the question into a single, two-part answer, assuming the count refers specifically to the top 3 drivers identified.",
+        "confidence_score": 0.95
+      },
+      {
+        "interpreted_question": "List the `code` for the top 3 youngest drivers, ordered by their `dob` in ascending order, and then state how many of these top 3 drivers have a `nationality` of 'Netherlands'.",
+        "reasoning": "Similar to the first interpretation, this resolves the 'yougest' typo and uses `drivers.code`. However, it interprets 'Netherlandic' as 'Netherlands' for the `drivers.nationality` column, offering an alternative common country name for the nationality. The output structure remains a combined, two-part answer.",
+        "confidence_score": 0.85
+      },
+      {
+        "interpreted_question": "List the `number` for the top 3 youngest drivers, ordered by their `dob` in ascending order, and then state how many of these top 3 drivers have a `nationality` of 'Dutch'.",
+        "reasoning": "This interpretation resolves the 'yougest' typo and clarifies 'Netherlandic' as 'Dutch'. It addresses the ambiguity of 'code numbers' by selecting the `drivers.number` column (the two-digit racing number) instead of `drivers.code`. This is a plausible alternative for 'numbers' in the context of drivers.",
+        "confidence_score": 0.75
+      },
+      {
+        "interpreted_question": "List the `code`, `forename`, and `surname` for the top 3 youngest drivers, ordered by their `dob` in ascending order. Additionally, state how many of these top 3 drivers have a `nationality` of 'Dutch'.",
+        "reasoning": "This interpretation resolves the 'yougest' typo and uses `drivers.code` for 'code numbers' and 'Dutch' for 'Netherlandic'. It further clarifies the output format by including the driver's `forename` and `surname` alongside their `code`, assuming the user might want more identifying information for the 'top 3 youngest drivers'.",
+        "confidence_score": 0.7
+      },
+      {
+        "interpreted_question": "Provide a comma-separated list of the `code` for the top 3 youngest drivers, ordered by their `dob` in ascending order. Then, state how many of these drivers have a `nationality` of 'Dutch'.",
+        "reasoning": "This interpretation resolves the 'yougest' typo, uses `drivers.code` for 'code numbers', and 'Dutch' for 'Netherlandic'. It specifically addresses the output format ambiguity for the 'code numbers' by requesting them as a single comma-separated string, a common aggregated format for lists.",
+        "confidence_score": 0.65
+      }
+    ],
+    "overall_reasoning": "The original question contained several ambiguities, primarily the misspelling of 'youngest', the specific column intended by 'code numbers' (drivers.code vs. drivers.number), the exact string for 'Netherlandic' nationality (e.g., 'Dutch' vs. 'Netherlands'), and the desired output format for the list of codes and how the two parts of the question should be combined. The interpretations explore these reasonable possibilities, prioritizing the most common and direct interpretations while also offering plausible alternatives for column selection and string values.",
+    "metadata": {
+      "total_interpretations": 5,
+      "average_confidence": 0.78,
+      "timestamp": "2025-07-13T16:58:56.226968"
+    }
+  }
+}

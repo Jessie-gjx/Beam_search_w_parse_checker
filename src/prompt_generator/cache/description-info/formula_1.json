@@ -1,0 +1,443 @@
+[
+  {
+    "table_name": "circuits",
+    "columns": {
+      "circuitId": {
+        "short_description": "The circuitId column serves as the unique primary key for each racing circuit in the circuits table.",
+        "long_description": "The circuitId column serves as the unique primary key for each racing circuit in the circuits table. PRIMARY KEY; no NULLs; unique integers ranging from 2 to 73; always 1 digit long and numeric."
+      },
+      "circuitRef": {
+        "short_description": "The circuitRef column provides a unique, textual reference string for each motor racing circuit listed in the circuits table, serving as a distinct identifier.",
+        "long_description": "The circuitRef column provides a unique, textual reference string for each motor racing circuit listed in the circuits table, serving as a distinct identifier. No NULL values; all values are unique and contain only letters; common prefixes include 'mon', 'ain', 'zol'."
+      },
+      "name": {
+        "short_description": "The name column stores the official name of each racing circuit, providing a unique human-readable identifier for entries in the circuits table.",
+        "long_description": "The name column stores the official name of each racing circuit, providing a unique human-readable identifier for entries in the circuits table. No NULL values; all values are unique strings 6\u201323 characters long; contains letters and digits; common prefixes include 'Cir', 'Aut', 'Mon'."
+      },
+      "location": {
+        "short_description": "The location column identifies the city or region where a racing circuit is situated.",
+        "long_description": "The location column identifies the city or region where a racing circuit is situated. No NULLs; 69 distinct text values, e.g., 'Abu Dhabi' to 'Zandvoort'; only letters, length 9-14 characters; common prefixes: 'Mon', 'Spi', 'New'."
+      },
+      "country": {
+        "short_description": "The country column specifies the country where each racing circuit is geographically located.",
+        "long_description": "The country column specifies the country where each racing circuit is geographically located. No NULLs; 32 distinct values; all values contain only letters, with examples like 'USA', 'Fra', 'Spa'."
+      },
+      "lat": {
+        "short_description": "The 'lat' column stores the geographical latitude (north-south position) of a circuit location in decimal degrees.",
+        "long_description": "The 'lat' column stores the geographical latitude (north-south position) of a circuit location in decimal degrees. No NULLs; REAL type with 71 distinct values; range from -34.9272 to 57.2653; always 7 characters long, often starting with '47.' or '52.'."
+      },
+      "lng": {
+        "short_description": "The 'lng' column stores the longitude, a geographic coordinate, for each racing circuit, representing its east-west position.",
+        "long_description": "The 'lng' column stores the longitude, a geographic coordinate, for each racing circuit, representing its east-west position. No NULLs; 71 distinct REAL values; range from -118.189 to 138.927; always 7 characters long."
+      },
+      "alt": {
+        "short_description": "The 'alt' column in the 'circuits' table is intended to store the altitude of the circuit, but it is currently entirely null.",
+        "long_description": "The 'alt' column in the 'circuits' table is intended to store the altitude of the circuit, but it is currently entirely null. 100% NULL values across all 72 records; defined as an INTEGER type but contains no data."
+      },
+      "url": {
+        "short_description": "The url column stores a unique web address for each racing circuit, providing a link to more information.",
+        "long_description": "The url column stores a unique web address for each racing circuit, providing a link to more information. No NULLs; all values unique; TEXT format with lengths ranging from 33 to 57 characters, containing letters and digits."
+      }
+    }
+  },
+  {
+    "table_name": "constructors",
+    "columns": {
+      "constructorId": {
+        "short_description": "The constructorId column serves as the unique primary key, providing a distinct integer identifier for each constructor listed in the 'constructors' table.",
+        "long_description": "The constructorId column serves as the unique primary key, providing a distinct integer identifier for each constructor listed in the 'constructors' table. PRIMARY KEY; no NULLs; all unique integer values; range from 1 to 210; numeric only."
+      },
+      "constructorRef": {
+        "short_description": "The constructorRef column provides a unique textual identifier or reference string for each constructor.",
+        "long_description": "The constructorRef column provides a unique textual identifier or reference string for each constructor. No NULLs; all values are unique strings containing letters and digits; common prefixes include 'coo', 'lot', 'bra'."
+      },
+      "name": {
+        "short_description": "The name column stores the unique text name of each constructor, serving as a human-readable identifier for entries in the \"constructors\" table.",
+        "long_description": "The name column stores the unique text name of each constructor, serving as a human-readable identifier for entries in the \"constructors\" table. No NULLs; all values are unique text strings, 3-10 characters long, containing letters and digits; common prefixes include 'Coo', 'Lot', 'Bra'."
+      },
+      "nationality": {
+        "short_description": "The nationality column specifies the country of origin for each constructor listed in the constructors table.",
+        "long_description": "The nationality column specifies the country of origin for each constructor listed in the constructors table. No NULLs; 24 distinct values, such as 'British', 'American', and 'Italian'; all values contain only letters."
+      },
+      "url": {
+        "short_description": "The url column provides a unique web address, typically a Wikipedia link, for each racing constructor.",
+        "long_description": "The url column provides a unique web address, typically a Wikipedia link, for each racing constructor. No NULLs; 171 distinct text values; lengths 36-47 characters; contain letters and digits."
+      }
+    }
+  },
+  {
+    "table_name": "drivers",
+    "columns": {
+      "driverId": {
+        "short_description": "The driverId column serves as the primary key for the drivers table, uniquely identifying each driver with an integer.",
+        "long_description": "The driverId column serves as the primary key for the drivers table, uniquely identifying each driver with an integer. Primary key; no NULLs; all values unique; numeric integers ranging from 1 to 841."
+      },
+      "driverRef": {
+        "short_description": "The \"driverRef\" column provides a unique textual reference identifier for each driver within the \"drivers\" table.",
+        "long_description": "The \"driverRef\" column provides a unique textual reference identifier for each driver within the \"drivers\" table. No NULLs; all values are unique, alphabetic strings ranging from 'Cannoc' to 'zunino'; common prefixes include 'sch', 'mar', 'cha'."
+      },
+      "number": {
+        "short_description": "The number column stores the unique racing number assigned to a driver in the drivers table. These are two-digit integer values.",
+        "long_description": "The number column stores the unique racing number assigned to a driver in the drivers table. These are two-digit integer values. Highly nullable (~95.7% NULLs); when present, values are unique 2-digit integers ranging from '2' to '99' (e.g., 99, 98)."
+      },
+      "code": {
+        "short_description": "The code column provides a unique three-letter identifier for each driver, often an abbreviation of their name, within the drivers table.",
+        "long_description": "The code column provides a unique three-letter identifier for each driver, often an abbreviation of their name, within the drivers table. Highly null (757 of 840 records); 80 distinct values; always 3 uppercase letters (e.g., 'VER', 'MAG', 'ALB')."
+      },
+      "forename": {
+        "short_description": "The forename column stores the first name of each driver listed in the 'drivers' table.",
+        "long_description": "The forename column stores the first name of each driver listed in the 'drivers' table. No NULLs; 465 distinct text values; ranges alphabetically from 'Adolf' to '\u00d3scar'; common prefixes include 'Joh', 'Mik', 'Rob'."
+      },
+      "surname": {
+        "short_description": "The surname column contains the last name for each driver in the drivers table, complementing the forename to identify individuals.",
+        "long_description": "The surname column contains the last name for each driver in the drivers table, complementing the forename to identify individuals. No NULLs; 784 distinct text values; common prefixes include 'de ', 'Sch', 'Bra'."
+      },
+      "dob": {
+        "short_description": "The dob column stores the date of birth for each driver, formatted as a standard date.",
+        "long_description": "The dob column stores the date of birth for each driver, formatted as a standard date. Only 1 NULL out of 840 records; dates range from '1896-12-28' to '1998-10-29'; always 10-character numeric dates (YYYY-MM-DD format)."
+      },
+      "nationality": {
+        "short_description": "The nationality column indicates the country of origin for each driver in the drivers table.",
+        "long_description": "The nationality column indicates the country of origin for each driver in the drivers table. No NULLs; 41 distinct text values, containing only letters; common examples include 'British', 'American', 'Italian'."
+      },
+      "url": {
+        "short_description": "The url column in the drivers table stores a unique web address for each racing driver, providing an external link related to their profile.",
+        "long_description": "The url column in the drivers table stores a unique web address for each racing driver, providing an external link related to their profile. No NULLs; all values are unique text strings, with lengths ranging from 0 to 59 characters."
+      }
+    }
+  },
+  {
+    "table_name": "seasons",
+    "columns": {
+      "year": {
+        "short_description": "The year column serves as the primary key for the seasons table, uniquely identifying each season by its four-digit year.",
+        "long_description": "The year column serves as the primary key for the seasons table, uniquely identifying each season by its four-digit year. PRIMARY KEY; no NULLs; unique 4-digit integers ranging from 1950 to 2017."
+      },
+      "url": {
+        "short_description": "The url column stores a unique 52-character alphanumeric identifier, likely representing a web resource associated with each season.",
+        "long_description": "The url column stores a unique 52-character alphanumeric identifier, likely representing a web resource associated with each season. No NULLs; all values are unique; fixed length of 52 alphanumeric characters."
+      }
+    }
+  },
+  {
+    "table_name": "races",
+    "columns": {
+      "raceId": {
+        "short_description": "The \"raceId\" column serves as the unique primary key for the \"races\" table, uniquely identifying each individual race event.",
+        "long_description": "The \"raceId\" column serves as the unique primary key for the \"races\" table, uniquely identifying each individual race event. PRIMARY KEY; no NULLs; all values unique; integers ranging from 2 to 988 (e.g., 988, 987, 986)."
+      },
+      "year": {
+        "short_description": "The year column indicates the calendar year in which a race took place, referencing the season data.",
+        "long_description": "The year column indicates the calendar year in which a race took place, referencing the season data. No NULLs; 68 distinct integer values from 1950 to 2017; always 4-digit numeric; common values include 2016, 2017."
+      },
+      "round": {
+        "short_description": "The \"round\" column specifies the sequential number of a race within a given racing season.",
+        "long_description": "The \"round\" column specifies the sequential number of a race within a given racing season. No NULLs; 21 distinct integer values ranging from 1 to 21; always 1 character long and numeric."
+      },
+      "circuitId": {
+        "short_description": "The circuitId column is an integer identifier that links each race in the races table to a specific racing circuit, referencing the circuitId in the circuits table.",
+        "long_description": "The circuitId column is an integer identifier that links each race in the races table to a specific racing circuit, referencing the circuitId in the circuits table. No NULLs; 71 distinct integer values from 2 to 73; common values include 14, 6, 9, 13, 20; references circuits.circuitId."
+      },
+      "name": {
+        "short_description": "The name column provides the official name for each Grand Prix race, identifying the specific event within the 'races' table.",
+        "long_description": "The name column provides the official name for each Grand Prix race, identifying the specific event within the 'races' table. No NULLs; 42 distinct values; text format, 17-18 characters long, containing letters and digits; e.g., 'Italian Grand Prix', 'British Grand Prix'."
+      },
+      "date": {
+        "short_description": "The date column stores the official date on which each race occurred, in a YYYY-MM-DD format.",
+        "long_description": "The date column stores the official date on which each race occurred, in a YYYY-MM-DD format. No NULLs; unique date values ranging from '1950-05-13' to '2017-11-26'; fixed 10-character 'YYYY-MM-DD' numeric format."
+      },
+      "time": {
+        "short_description": "The time column in the races table records the scheduled start time of each race in HH:MM:SS format.",
+        "long_description": "The time column in the races table records the scheduled start time of each race in HH:MM:SS format. Approx. 76% NULL; 19 distinct values; TEXT in 'HH:MM:SS' format, 8 characters long; values range from '04:30:00' to '20:00:00'; common examples '12:00:00', '14:00:00'."
+      },
+      "url": {
+        "short_description": "The url column provides a unique web address for each race, linking to an external source of information.",
+        "long_description": "The url column provides a unique web address for each race, linking to an external source of information. No NULLs; all values are unique text strings; 50-52 characters long; contain letters and digits."
+      }
+    }
+  },
+  {
+    "table_name": "constructorResults",
+    "columns": {
+      "constructorResultsId": {
+        "short_description": "The constructorResultsId column serves as the unique integer identifier (primary key) for each record detailing a constructor's performance in a specific race.",
+        "long_description": "The constructorResultsId column serves as the unique integer identifier (primary key) for each record detailing a constructor's performance in a specific race. No NULL values; unique integer PRIMARY KEY; values range from 1 to 15,579; numeric only."
+      },
+      "raceId": {
+        "short_description": "The raceId column is an integer that uniquely identifies a specific race, acting as a foreign key that links constructor results to the respective race entries.",
+        "long_description": "The raceId column is an integer that uniquely identifies a specific race, acting as a foreign key that links constructor results to the respective race entries. No NULLs; 907 distinct integer values ranging from 1 to 982; common values include 371, 370, 369."
+      },
+      "constructorId": {
+        "short_description": "The constructorId column uniquely identifies the racing constructor associated with a specific race result, referencing the primary key in the constructors table.",
+        "long_description": "The constructorId column uniquely identifies the racing constructor associated with a specific race result, referencing the primary key in the constructors table. No NULLs; 172 distinct integer values ranging from 1 to 210; common examples are 1, 3, 6, 25."
+      },
+      "points": {
+        "short_description": "The 'points' column records the real-valued points awarded to a constructor for their performance in a specific race, as part of the constructorResults table.",
+        "long_description": "The 'points' column records the real-valued points awarded to a constructor for their performance in a specific race, as part of the constructorResults table. No NULLs; 45 distinct real values ranging from 0.0 to 66.0. Common values include 0.0, 1.0, and 2.0. Values should be used as numeric literals (e.g., 5.5) in SQL."
+      },
+      "status": {
+        "short_description": "The status column in constructorResults is a single-character text field that flags a specific outcome or status for a constructor in a race, with most records having no specific status indicated.",
+        "long_description": "The status column in constructorResults is a single-character text field that flags a specific outcome or status for a constructor in a race, with most records having no specific status indicated. Over 99% of values are NULL; when not NULL, the value is always 'D', which is a 1-character alphabetical text flag."
+      }
+    }
+  },
+  {
+    "table_name": "constructorStandings",
+    "columns": {
+      "constructorStandingsId": {
+        "short_description": "The constructorStandingsId column serves as the unique primary key for each record in the constructorStandings table, identifying specific constructor standings entries.",
+        "long_description": "The constructorStandingsId column serves as the unique primary key for each record in the constructorStandings table, identifying specific constructor standings entries. No NULLs; unique integers ranging from 1 to 26,872; numeric only; Primary Key."
+      },
+      "raceId": {
+        "short_description": "The raceId column serves as a foreign key within the constructorStandings table, uniquely identifying a specific race and linking to race information in the races table.",
+        "long_description": "The raceId column serves as a foreign key within the constructorStandings table, uniquely identifying a specific race and linking to race information in the races table. No NULLs; 906 distinct numeric values ranging from 1 to 982; values are always 3 characters long; references races.raceId. Common values include 728, 575, 559."
+      },
+      "constructorId": {
+        "short_description": "The constructorId column uniquely identifies each racing constructor (team) in the constructor standings, linking to the constructors table. It represents the specific team associated with a given standing.",
+        "long_description": "The constructorId column uniquely identifies each racing constructor (team) in the constructor standings, linking to the constructors table. It represents the specific team associated with a given standing. No NULLs; foreign key referencing constructors.constructorId; 156 distinct integer values ranging from 1 to 210; common values include 1, 3, 6."
+      },
+      "points": {
+        "short_description": "The points column in the constructorStandings table records the total points accumulated by a constructor during a specific race season.",
+        "long_description": "The points column in the constructorStandings table records the total points accumulated by a constructor during a specific race season. No NULLs; 436 distinct REAL values ranging from 0.0 to 765.0; common values (e.g., 0.0, 1.0, 3.0) are typically 3 characters long."
+      },
+      "position": {
+        "short_description": "The position column indicates the final rank of a constructor within the standings for a specific race.",
+        "long_description": "The position column indicates the final rank of a constructor within the standings for a specific race. No NULL values; 22 distinct integer values ranging from 1 to 22; common values include 1, 2, 3; numeric."
+      },
+      "positionText": {
+        "short_description": "The positionText column in the constructorStandings table represents a constructor's final standing using a single character, which can be a numeric rank or a letter indicating a special status.",
+        "long_description": "The positionText column in the constructorStandings table represents a constructor's final standing using a single character, which can be a numeric rank or a letter indicating a special status. No NULLs; 23 distinct values; always 1 character; values include digits ('1'-'9') and letters (e.g., 'E')."
+      },
+      "wins": {
+        "short_description": "The wins column records the total number of race victories achieved by a constructor for a specific entry in the standings.",
+        "long_description": "The wins column records the total number of race victories achieved by a constructor for a specific entry in the standings. No NULLs; 20 distinct integer values ranging from 0 to 19; common values include 0, 1, 2, 3, and 4."
+      }
+    }
+  },
+  {
+    "table_name": "driverStandings",
+    "columns": {
+      "driverStandingsId": {
+        "short_description": "The driverStandingsId column serves as the unique primary key for the driverStandings table, identifying each specific record of a driver's standing in a race.",
+        "long_description": "The driverStandingsId column serves as the unique primary key for the driverStandings table, identifying each specific record of a driver's standing in a race. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 68,460; numeric only."
+      },
+      "raceId": {
+        "short_description": "The \"raceId\" column links driver standings records to specific races, acting as a foreign key that references the \"races\" table.",
+        "long_description": "The \"raceId\" column links driver standings records to specific races, acting as a foreign key that references the \"races\" table. No NULLs; 970 distinct numeric values ranging from 1 to 982; always 3 characters long; common values include 816 and 824."
+      },
+      "driverId": {
+        "short_description": "The driverId column uniquely identifies a driver within the driverStandings table, serving as a foreign key that links to the drivers table.",
+        "long_description": "The driverId column uniquely identifies a driver within the driverStandings table, serving as a foreign key that links to the drivers table. No NULLs; 833 distinct numeric integers ranging from 1 to 841. References drivers.driverId."
+      },
+      "points": {
+        "short_description": "The \"points\" column stores the total points earned by a driver, reflecting their performance in a specific race or overall in the driver standings.",
+        "long_description": "The \"points\" column stores the total points earned by a driver, reflecting their performance in a specific race or overall in the driver standings. No NULLs; 337 distinct real numbers ranging from 0.0 to 397.0; values are always 3 characters long and numeric (e.g., '0.0', '1.0', '2.0')."
+      },
+      "position": {
+        "short_description": "The position column indicates a driver's numerical rank or standing in the championship for a given race.",
+        "long_description": "The position column indicates a driver's numerical rank or standing in the championship for a given race. No NULLs; numeric integers ranging from 1 to 108; common values include 7, 6, 5; 108 distinct values."
+      },
+      "positionText": {
+        "short_description": "The positionText column indicates the final textual position or ranking of a driver within the driver standings, which can include both numerical and non-numerical (e.g., 'D' for disqualified) indicators.",
+        "long_description": "The positionText column indicates the final textual position or ranking of a driver within the driver standings, which can include both numerical and non-numerical (e.g., 'D' for disqualified) indicators. No NULLs; 109 distinct values; always 1 character long; values contain letters and digits, ranging from '1' to 'D'; common values include '7', '6'."
+      },
+      "wins": {
+        "short_description": "The wins column indicates the total number of race victories a driver has achieved, reported within their overall standing.",
+        "long_description": "The wins column indicates the total number of race victories a driver has achieved, reported within their overall standing. No NULLs; integer values range from 0 to 13 (always 1 character long); common values are 0, 1, 2, 3, 4."
+      }
+    }
+  },
+  {
+    "table_name": "lapTimes",
+    "columns": {
+      "raceId": {
+        "short_description": "The raceId column serves as a foreign key linking each lap time record to its corresponding race, uniquely identifying the race in which a particular lap was recorded.",
+        "long_description": "The raceId column serves as a foreign key linking each lap time record to its corresponding race, uniquely identifying the race in which a particular lap was recorded. No NULLs; foreign key to races.raceId; 367 distinct numeric values ranging from 2 to 982; common values include 354, 870, 846."
+      },
+      "driverId": {
+        "short_description": "The driverId column identifies the specific race car driver associated with a lap time in the lapTimes table, referencing the drivers table.",
+        "long_description": "The driverId column identifies the specific race car driver associated with a lap time in the lapTimes table, referencing the drivers table. No NULLs; integer primary key referencing drivers.driverId; 121 distinct values ranging from 1 to 841; numeric only. Common values include 18, 4."
+      },
+      "lap": {
+        "short_description": "The lap column records the sequential number of a lap completed by a driver in a specific race, acting as a component of the primary key for the lapTimes table.",
+        "long_description": "The lap column records the sequential number of a lap completed by a driver in a specific race, acting as a component of the primary key for the lapTimes table. No NULLs; part of the primary key; 78 distinct numeric integers ranging from 1 to 78; common values include 1, 2, 3, 4, 5."
+      },
+      "position": {
+        "short_description": "The position column records a driver's ranking at the completion of a specific lap during a race, indicating their standing at that point.",
+        "long_description": "The position column records a driver's ranking at the completion of a specific lap during a race, indicating their standing at that point. No NULLs; 24 distinct integer values ranging from 1 to 24; always single-digit numeric (e.g., 1, 2, 3)."
+      },
+      "time": {
+        "short_description": "The time column records the duration taken for a specific lap in a race, formatted as minutes:seconds.milliseconds.",
+        "long_description": "The time column records the duration taken for a specific lap in a race, formatted as minutes:seconds.milliseconds. No NULLs; 66,694 distinct values; values are always 8 characters long, using a M:SS.mmm format (e.g., '1:23.794')."
+      },
+      "milliseconds": {
+        "short_description": "The milliseconds column stores the recorded duration of a lap in milliseconds for each entry in the lapTimes table.",
+        "long_description": "The milliseconds column stores the recorded duration of a lap in milliseconds for each entry in the lapTimes table. No NULL values; 66,694 distinct numeric values ranging from 67,411 to 7,507,547; common values include 83,794 and 81,571."
+      }
+    }
+  },
+  {
+    "table_name": "pitStops",
+    "columns": {
+      "raceId": {
+        "short_description": "The raceId column in the pitStops table uniquely identifies the race during which a pit stop occurred, serving as a foreign key to the races table.",
+        "long_description": "The raceId column in the pitStops table uniquely identifies the race during which a pit stop occurred, serving as a foreign key to the races table. No NULLs; 124 distinct 3-character numeric integers ranging from 842 to 982 (e.g., 936, 851, 982); serves as a foreign key to races.raceId."
+      },
+      "driverId": {
+        "short_description": "The driverId column identifies the specific driver associated with each pit stop record in the pitStops table, serving as a foreign key to the drivers table.",
+        "long_description": "The driverId column identifies the specific driver associated with each pit stop record in the pitStops table, serving as a foreign key to the drivers table. No NULLs; integer values ranging from 1 to 841; 54 distinct values; common examples are 1, 4, 13, 20, 817."
+      },
+      "stop": {
+        "short_description": "The \"stop\" column serves as a primary key, uniquely identifying each pit stop by its sequential order within a race for a given driver.",
+        "long_description": "The \"stop\" column serves as a primary key, uniquely identifying each pit stop by its sequential order within a race for a given driver. Primary Key; no NULL values; 6 distinct numeric values, always single-digit integers ranging from 1 to 6."
+      },
+      "lap": {
+        "short_description": "The lap column indicates the specific lap number during a race when a pit stop (for a given driver) occurred.",
+        "long_description": "The lap column indicates the specific lap number during a race when a pit stop (for a given driver) occurred. No NULLs; 73 distinct numeric integers ranging from 1 to 74; values are always 2 characters long, implying zero-padding for single-digit numbers (e.g., '01')."
+      },
+      "time": {
+        "short_description": "The time column records the specific time of day when a pit stop occurred during a race, typically in an HH:MM:SS format.",
+        "long_description": "The time column records the specific time of day when a pit stop occurred during a race, typically in an HH:MM:SS format. No NULLs; 4650 distinct values; 8-character text strings (e.g., '13:04:51') ranging from '13:04:51' to '21:53:08'."
+      },
+      "duration": {
+        "short_description": "The duration column in the pitStops table records the elapsed time of each pit stop, expressed as a fixed-length numeric string representing seconds with milliseconds.",
+        "long_description": "The duration column in the pitStops table records the elapsed time of each pit stop, expressed as a fixed-length numeric string representing seconds with milliseconds. No NULLs; 4580 distinct values; text values range from '12.897' to '59.555'; always 6 characters long and numeric, including a decimal point."
+      },
+      "milliseconds": {
+        "short_description": "The milliseconds column records the precise duration of a pit stop in milliseconds, complementing the other time-related fields in the pitStops table.",
+        "long_description": "The milliseconds column records the precise duration of a pit stop in milliseconds, complementing the other time-related fields in the pitStops table. No NULLs; 4,580 distinct numeric integer values; ranges from 12,897 to 2,011,266."
+      }
+    }
+  },
+  {
+    "table_name": "qualifying",
+    "columns": {
+      "qualifyId": {
+        "short_description": "The qualifyId column serves as the unique primary key for each qualification record in the qualifying table, uniquely identifying individual qualification sessions.",
+        "long_description": "The qualifyId column serves as the unique primary key for each qualification record in the qualifying table, uniquely identifying individual qualification sessions. PRIMARY KEY; no NULLs; unique integers ranging from 23 to 7419; numeric only."
+      },
+      "raceId": {
+        "short_description": "The raceId column is a foreign key in the 'qualifying' table that uniquely identifies a specific race, linking qualifying session data to the corresponding race information.",
+        "long_description": "The raceId column is a foreign key in the 'qualifying' table that uniquely identifies a specific race, linking qualifying session data to the corresponding race information. No NULLs; 319 distinct numeric values; always 3 characters long, ranging from '2' to '982'; examples include 259, 272."
+      },
+      "driverId": {
+        "short_description": "The driverId column in the qualifying table is an integer identifier that links each qualifying record to a specific driver, referencing the driverId in the drivers table.",
+        "long_description": "The driverId column in the qualifying table is an integer identifier that links each qualifying record to a specific driver, referencing the driverId in the drivers table. No NULLs; 151 distinct integer values ranging from 1 to 841; common values include 4, 18, 13, 8, 22. It serves as a foreign key."
+      },
+      "constructorId": {
+        "short_description": "The constructorId column uniquely identifies the constructor associated with a qualifying record, linking to the constructors table to specify the team for which a driver qualified.",
+        "long_description": "The constructorId column uniquely identifies the constructor associated with a qualifying record, linking to the constructors table to specify the team for which a driver qualified. No NULLs; numeric integers ranging from 1 to 210; 41 distinct values; common values include 1, 3, 6, 9, 15."
+      },
+      "number": {
+        "short_description": "The number column in the qualifying table stores the assigned car or driver number for a given session. It is an integer value.",
+        "long_description": "The number column in the qualifying table stores the assigned car or driver number for a given session. It is an integer value. No NULLs; 48 distinct integer values; range 0-99; common examples include 8, 3, 14."
+      },
+      "position": {
+        "short_description": "The position column records the final grid position achieved by a driver during a qualifying session in the qualifying table.",
+        "long_description": "The position column records the final grid position achieved by a driver during a qualifying session in the qualifying table. No NULLs; 28 distinct integer values ranging from 1 to 28; always 2 characters long and numeric."
+      },
+      "q1": {
+        "short_description": "The q1 column records the fastest lap time achieved by a driver during the first qualifying session (Q1) of a Formula 1 event.",
+        "long_description": "The q1 column records the fastest lap time achieved by a driver during the first qualifying session (Q1) of a Formula 1 event. Approx. 1.5% NULLs; highly distinct (6283 values); always 8 characters long, storing numeric time values formatted as strings (e.g., '1:23.456')."
+      },
+      "q2": {
+        "short_description": "The q2 column stores the lap time recorded by a driver in the second segment of a qualifying session, typically in a 'minutes:seconds.milliseconds' text format.",
+        "long_description": "The q2 column stores the lap time recorded by a driver in the second segment of a qualifying session, typically in a 'minutes:seconds.milliseconds' text format. About 51% NULL; 3222 distinct text values; common format is 'M:SS.mmm' (e.g., '1:30.123')."
+      },
+      "q3": {
+        "short_description": "The q3 column stores the fastest lap time achieved by a driver in the third and final qualifying session of a Formula 1 race.",
+        "long_description": "The q3 column stores the fastest lap time achieved by a driver in the third and final qualifying session of a Formula 1 race. Highly nullable (\u224871% NULLs); 1959 distinct text values formatted as lap times (e.g., '1:30.123'); typically starts with '1:'. "
+      }
+    }
+  },
+  {
+    "table_name": "status",
+    "columns": {
+      "statusId": {
+        "short_description": "The statusId column serves as the primary key for the 'status' table, uniquely identifying each distinct status entry with an integer value.",
+        "long_description": "The statusId column serves as the primary key for the 'status' table, uniquely identifying each distinct status entry with an integer value. Primary Key; no NULLs; all values unique; numeric integers ranging from 1 to 136."
+      },
+      "status": {
+        "short_description": "The status column provides a unique text description for each statusId, representing distinct states or conditions within the system.",
+        "long_description": "The status column provides a unique text description for each statusId, representing distinct states or conditions within the system. No NULLs; all values are unique TEXT strings, with lengths ranging from 5 to 13 characters. Examples of values include those starting with 'Fue', 'Oil', or 'Whe'."
+      }
+    }
+  },
+  {
+    "table_name": "results",
+    "columns": {
+      "resultId": {
+        "short_description": "The resultId column provides a unique integer identifier for each specific race outcome or record in the results table.",
+        "long_description": "The resultId column provides a unique integer identifier for each specific race outcome or record in the results table. No NULL values; unique primary key integers ranging from 23 to 23661; numeric only."
+      },
+      "raceId": {
+        "short_description": "The raceId column in the results table serves as a foreign key, identifying the specific race to which a result belongs by referencing races.raceId.",
+        "long_description": "The raceId column in the results table serves as a foreign key, identifying the specific race to which a result belongs by referencing races.raceId. No NULLs; 948 distinct integers ranging from 2 to 982; always 3 characters long and numeric; common values include 800, 809, 744."
+      },
+      "driverId": {
+        "short_description": "The driverId column is a foreign key linking each race result to a specific driver in the 'drivers' table.",
+        "long_description": "The driverId column is a foreign key linking each race result to a specific driver in the 'drivers' table. No NULLs; 839 distinct integer values ranging from 1 to 841; common values include 22, 30, 18."
+      },
+      "constructorId": {
+        "short_description": "The constructorId column in the results table identifies the racing team (constructor) associated with a specific race result, linking to the constructors table.",
+        "long_description": "The constructorId column in the results table identifies the racing team (constructor) associated with a specific race result, linking to the constructors table. No NULLs; 207 distinct numeric integers ranging from 1 to 210; common values include 1, 3, 6."
+      },
+      "number": {
+        "short_description": "The number column indicates the car number used by a driver in a specific race result.",
+        "long_description": "The number column indicates the car number used by a driver in a specific race result. Very few NULLs (6 out of 23179 records); 128 distinct integer values; range from 0 to 208; common values include 6, 8, 12."
+      },
+      "grid": {
+        "short_description": "The grid column indicates the starting position of a driver in a race. Values represent the order from which a driver began the competition.",
+        "long_description": "The grid column indicates the starting position of a driver in a race. Values represent the order from which a driver began the competition. No NULLs; 35 distinct integer values ranging from 0 to 34; common values include 0, 7, 1, 11, 10."
+      },
+      "position": {
+        "short_description": "The position column records a driver's final finishing rank in a race within the results table.",
+        "long_description": "The position column records a driver's final finishing rank in a race within the results table. Approximately 45% NULL values; when present, it contains numeric integers ranging from 1 to 33. Common values include 2, 3, 4, and 5."
+      },
+      "positionText": {
+        "short_description": "The positionText column stores the final text representation of a driver's position in a race, which can be a numeric rank or a character indicating a special status.",
+        "long_description": "The positionText column stores the final text representation of a driver's position in a race, which can be a numeric rank or a character indicating a special status. No NULLs; 39 distinct single-character values; includes digits (e.g., '1', '4') and letters (e.g., 'R', 'F', 'W')."
+      },
+      "positionOrder": {
+        "short_description": "The positionOrder column in the results table stores the official finishing position of a driver in a race, representing their overall rank.",
+        "long_description": "The positionOrder column in the results table stores the official finishing position of a driver in a race, representing their overall rank. No NULL values; 39 distinct numeric integers; values range from 1 to 39, with common values including 1, 2, 3, 4, 8, and 11."
+      },
+      "points": {
+        "short_description": "The points column records the numerical points awarded to a driver or constructor as part of their race result.",
+        "long_description": "The points column records the numerical points awarded to a driver or constructor as part of their race result. No NULLs; 33 distinct numeric values, ranging from 0.0 to 50.0; values are always 3 characters long, e.g., 0.0, 1.0, 2.0."
+      },
+      "laps": {
+        "short_description": "The laps column records the total number of laps completed by a driver in a given race, representing an integer count of race laps.",
+        "long_description": "The laps column records the total number of laps completed by a driver in a given race, representing an integer count of race laps. No NULLs; 172 distinct integers ranging from 0 to 200; common values are 0, 70, 53."
+      },
+      "time": {
+        "short_description": "The time column stores the recorded finish time for a driver in a race, often indicating a duration or a time offset from the leader.",
+        "long_description": "The time column stores the recorded finish time for a driver in a race, often indicating a duration or a time offset from the leader. ~75% NULL; when present, it is a TEXT field with 5,588 distinct values, commonly formatted as 'MM:SS.ms' or '+MM:SS.ms', with common prefixes like '+1:', '1:3', and '1:4'."
+      },
+      "milliseconds": {
+        "short_description": "The \"milliseconds\" column in the \"results\" table records the total time for a race result in milliseconds.",
+        "long_description": "The \"milliseconds\" column in the \"results\" table records the total time for a race result in milliseconds. Approximately 75% NULL; when present, values are numeric (integers) ranging from 1,474,899 to 15,090,540."
+      },
+      "fastestLap": {
+        "short_description": "The fastestLap column indicates the specific lap number within a race during which a driver recorded their fastest lap time.",
+        "long_description": "The fastestLap column indicates the specific lap number within a race during which a driver recorded their fastest lap time. Approximately 78% NULLs; 77 distinct integer values ranging from 2 to 78; always 2 characters long and numeric. Common values include 50, 51, 52, 53."
+      },
+      "rank": {
+        "short_description": "The rank column indicates a specific performance rank achieved by a driver in a race, distinct from their final position, and often relates to metrics like fastest laps.",
+        "long_description": "The rank column indicates a specific performance rank achieved by a driver in a race, distinct from their final position, and often relates to metrics like fastest laps. Approximately 78% NULLs; when present, single-digit integers ranging from 0 to 24; 25 distinct numeric values."
+      },
+      "fastestLapTime": {
+        "short_description": "The fastestLapTime column records the fastest lap time achieved by a driver in a race, stored as a text string in MM:SS.mmm format.",
+        "long_description": "The fastestLapTime column records the fastest lap time achieved by a driver in a race, stored as a text string in MM:SS.mmm format. Highly null (~78%); when present, 4,709 distinct text values, always 8 characters long (MM:SS.mmm), ranging from '1:07.411' to '3:22.300'."
+      },
+      "fastestLapSpeed": {
+        "short_description": "The fastestLapSpeed column records the speed achieved during the fastest lap in a race, stored as a numeric string, as part of the overall race results.",
+        "long_description": "The fastestLapSpeed column records the speed achieved during the fastest lap in a race, stored as a numeric string, as part of the overall race results. Approximately 78% NULLs (18185 of 23179); 4794 distinct values; values are 7-character numeric strings ranging from '91.610' to '100.615'; requires quoting in SQL literals."
+      },
+      "statusId": {
+        "short_description": "The statusId column in the results table indicates the outcome or status of a race result, referencing detailed status information from the status table.",
+        "long_description": "The statusId column in the results table indicates the outcome or status of a race result, referencing detailed status information from the status table. No NULLs; 131 distinct numeric values ranging from 1 to 136; common values include 1, 5, 11, 12, 81."
+      }
+    }
+  }
+]

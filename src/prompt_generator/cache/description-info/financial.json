@@ -1,0 +1,262 @@
+[
+  {
+    "table_name": "account",
+    "columns": {
+      "account_id": {
+        "short_description": "The account_id column serves as the primary key, providing a unique integer identifier for each account in the 'account' table.",
+        "long_description": "The account_id column serves as the primary key, providing a unique integer identifier for each account in the 'account' table. PRIMARY KEY; no NULLs; all unique; integers ranging from 1 to 11382; numeric only; common values include those starting with '106', '100', '110'."
+      },
+      "district_id": {
+        "short_description": "The district_id column in the account table serves as a foreign key, identifying the specific district to which each account belongs.",
+        "long_description": "The district_id column in the account table serves as a foreign key, identifying the specific district to which each account belongs. No NULL values; integer foreign key referencing district.district_id; 77 distinct values ranging from 1 to 77."
+      },
+      "frequency": {
+        "short_description": "The frequency column in the account table indicates the recurring fee or payment schedule associated with an account, specifying how often a charge is applied.",
+        "long_description": "The frequency column in the account table indicates the recurring fee or payment schedule associated with an account, specifying how often a charge is applied. No NULLs; 3 distinct text values: 'POPLATEK MESICNE', 'POPLATEK TYDNE', 'POPLATEK PO OBRATU'; values contain only letters."
+      },
+      "date": {
+        "short_description": "The date column records the opening date for each account. These dates are stored in a standard YYYY-MM-DD format.",
+        "long_description": "The date column records the opening date for each account. These dates are stored in a standard YYYY-MM-DD format. No NULLs; 1,535 distinct values; dates range from '1993-01-01' to '1997-12-29'; always 10 characters long in 'YYYY-MM-DD' format."
+      }
+    }
+  },
+  {
+    "table_name": "card",
+    "columns": {
+      "card_id": {
+        "short_description": "The card_id column is the primary key for the card table, uniquely identifying each card record with an integer.",
+        "long_description": "The card_id column is the primary key for the card table, uniquely identifying each card record with an integer. No NULLs; unique integers ranging from 1 to 1247; numeric only; common prefixes include '119', '100', '117'."
+      },
+      "disp_id": {
+        "short_description": "The disp_id column is a foreign key linking each card to its associated disposition in the disp table, providing a unique identifier for that relationship.",
+        "long_description": "The disp_id column is a foreign key linking each card to its associated disposition in the disp table, providing a unique identifier for that relationship. No NULLs; all unique integers ranging from 9 to 13,660; numeric only; foreign key to disp.disp_id."
+      },
+      "type": {
+        "short_description": "The type column in the card table indicates the specific class of card issued, such as classic, junior, or gold.",
+        "long_description": "The type column in the card table indicates the specific class of card issued, such as classic, junior, or gold. No NULL values; 3 distinct values: 'classic', 'junior', 'gold'; all values contain only letters."
+      },
+      "issued": {
+        "short_description": "The \"issued\" column in the \"card\" table records the date when a specific card was issued to a customer.",
+        "long_description": "The \"issued\" column in the \"card\" table records the date when a specific card was issued to a customer. No NULLs; 607 distinct date values ranging from '1993-11-07' to '1998-12-29'; always in 'YYYY-MM-DD' format."
+      }
+    }
+  },
+  {
+    "table_name": "client",
+    "columns": {
+      "client_id": {
+        "short_description": "The client_id column serves as the unique integer identifier for each client in the 'client' table.",
+        "long_description": "The client_id column serves as the unique integer identifier for each client in the 'client' table. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 13,998; numeric only."
+      },
+      "gender": {
+        "short_description": "The gender column specifies the client's gender using a single character, either 'M' for male or 'F' for female.",
+        "long_description": "The gender column specifies the client's gender using a single character, either 'M' for male or 'F' for female. No NULLs; acts as a boolean flag with only 'M' or 'F' values; always 1 character and alphabetic."
+      },
+      "birth_date": {
+        "short_description": "The birth_date column stores the date of birth for each client, formatted as a standard YYYY-MM-DD date.",
+        "long_description": "The birth_date column stores the date of birth for each client, formatted as a standard YYYY-MM-DD date. No NULLs; 4,738 distinct dates ranging from '1911-08-20' to '1987-09-27'; always 10 characters long, numeric (YYYY-MM-DD)."
+      },
+      "district_id": {
+        "short_description": "The district_id column links each client in the client table to their corresponding district, serving as a foreign key that references the district.district_id field.",
+        "long_description": "The district_id column links each client in the client table to their corresponding district, serving as a foreign key that references the district.district_id field. No NULLs; integer foreign key with 77 distinct values; ranges from 1 to 77; common values include 1, 74, 70, 54, 64."
+      }
+    }
+  },
+  {
+    "table_name": "disp",
+    "columns": {
+      "disp_id": {
+        "short_description": "The disp_id column uniquely identifies each dispensation record within the 'disp' table, serving as its primary key.",
+        "long_description": "The disp_id column uniquely identifies each dispensation record within the 'disp' table, serving as its primary key. PRIMARY KEY; no NULLs; all unique integers ranging from 1 to 13690; numeric only."
+      },
+      "client_id": {
+        "short_description": "The client_id column in the disp table uniquely identifies the client associated with each disposition record, referencing the client.client_id.",
+        "long_description": "The client_id column in the disp table uniquely identifies the client associated with each disposition record, referencing the client.client_id. No NULLs; all values unique; integers from 1 to 13998; always 5-character numeric values; foreign key to client.client_id."
+      },
+      "account_id": {
+        "short_description": "The account_id column is a foreign key that uniquely identifies the account associated with each disposition record in the disp table.",
+        "long_description": "The account_id column is a foreign key that uniquely identifies the account associated with each disposition record in the disp table. No NULLs; 4500 distinct 5-character numeric integers (1\u201311382); references account.account_id."
+      },
+      "type": {
+        "short_description": "The \"type\" column in the \"disp\" table functions as a text-based flag, specifying whether an entry's role is \"OWNER\" or \"DISPONENT\".",
+        "long_description": "The \"type\" column in the \"disp\" table functions as a text-based flag, specifying whether an entry's role is \"OWNER\" or \"DISPONENT\". No NULLs; only two text values are present: \"OWNER\" or \"DISPONENT\"; values contain only letters."
+      }
+    }
+  },
+  {
+    "table_name": "district",
+    "columns": {
+      "district_id": {
+        "short_description": "The district_id column serves as the unique integer identifier for each district in the table.",
+        "long_description": "The district_id column serves as the unique integer identifier for each district in the table. PRIMARY KEY; No NULLs; unique integers 1\u201377; numeric only."
+      },
+      "A2": {
+        "short_description": "The A2 column serves as a unique, short textual identifier for each district in the district table.",
+        "long_description": "The A2 column serves as a unique, short textual identifier for each district in the district table. No NULLs; all unique text values consisting only of letters; lengths range from 4 to 16 characters; common prefixes include 'Pra', 'Plz', 'Ces'."
+      },
+      "A3": {
+        "short_description": "The A3 column identifies the administrative region or province to which a district belongs, such as 'south Moravia' or 'central Bohemia'.",
+        "long_description": "The A3 column identifies the administrative region or province to which a district belongs, such as 'south Moravia' or 'central Bohemia'. No NULLs; 8 distinct values; text strings 12\u201315 characters long, composed entirely of letters; examples include 'south Moravia', 'north Moravia'."
+      },
+      "A4": {
+        "short_description": "The A4 column in the \"district\" table serves as a unique, 5-character numeric identifier for each district.",
+        "long_description": "The A4 column in the \"district\" table serves as a unique, 5-character numeric identifier for each district. No NULLs; all values are unique and are fixed 5-character numeric strings. Common prefixes include '161', '887', and '779'."
+      },
+      "A5": {
+        "short_description": "The A5 column in the district table stores a numeric code as text, representing a category or sub-identifier within the district.",
+        "long_description": "The A5 column in the district table stores a numeric code as text, representing a category or sub-identifier within the district. No NULLs; 53 distinct values; values are numeric text ranging from '0' to '99'."
+      },
+      "A6": {
+        "short_description": "A6 is a 2-character numeric code within the 'district' table. Its specific real-world meaning is not provided, but it likely serves as an identifier or category.",
+        "long_description": "A6 is a 2-character numeric code within the 'district' table. Its specific real-world meaning is not provided, but it likely serves as an identifier or category. No NULL values; 36 distinct numeric strings; all values are exactly 2 characters long."
+      },
+      "A7": {
+        "short_description": "The A7 column in the district table is a single-character numeric code, likely indicating a specific category or attribute of the district.",
+        "long_description": "The A7 column in the district table is a single-character numeric code, likely indicating a specific category or attribute of the district. No NULLs; 17 distinct values are always 1-character numeric digits, ranging from '0' to '9'."
+      },
+      "A8": {
+        "short_description": "The A8 column represents a categorical integer code associated with each district, with values ranging from 0 to 5.",
+        "long_description": "The A8 column represents a categorical integer code associated with each district, with values ranging from 0 to 5. No NULL values; exactly 6 distinct integer values (0, 1, 2, 3, 4, 5); always single-digit numeric."
+      },
+      "A9": {
+        "short_description": "The A9 column in the district table is an integer field, likely representing a categorical attribute or a count associated with each district, with values ranging from 1 to 11.",
+        "long_description": "The A9 column in the district table is an integer field, likely representing a categorical attribute or a count associated with each district, with values ranging from 1 to 11. No NULLs; 11 distinct integer values ranging from 1 to 11 (e.g., 6, 4, 7, 5, 10)."
+      },
+      "A10": {
+        "short_description": "The A10 column stores a numeric metric or percentage for each district, with values ranging from 33.9 to 100.0.",
+        "long_description": "The A10 column stores a numeric metric or percentage for each district, with values ranging from 33.9 to 100.0. No NULLs; 70 distinct real numeric values ranging from 33.9 to 100.0."
+      },
+      "A11": {
+        "short_description": "The A11 column in the 'district' table stores a numeric code or identifier related to district characteristics.",
+        "long_description": "The A11 column in the 'district' table stores a numeric code or identifier related to district characteristics. No NULLs; 76 distinct integer values ranging from 8110 to 12541; always numeric."
+      },
+      "A12": {
+        "short_description": "A12 appears to be a real-valued column within the 'district' table, possibly representing a percentage, ratio, or measurement, given its numeric nature and limited range.",
+        "long_description": "A12 appears to be a real-valued column within the 'district' table, possibly representing a percentage, ratio, or measurement, given its numeric nature and limited range. 1 NULL (\u22481.3%); 41 distinct values, ranging from 0.2 to 7.3; always 3-character numeric reals (e.g., '3.3', '1.7')."
+      },
+      "A13": {
+        "short_description": "The A13 column stores a real-valued numeric indicator or ratio for a specific district.",
+        "long_description": "The A13 column stores a real-valued numeric indicator or ratio for a specific district. No NULLs; 73 distinct real numbers ranging from 0.43 to 9.4, like '3.6' and '4.4'."
+      },
+      "A14": {
+        "short_description": "The A14 column likely represents a numeric classification or code associated with districts in the 'district' table.",
+        "long_description": "The A14 column likely represents a numeric classification or code associated with districts in the 'district' table. No NULLs; 44 distinct numeric values ranging from 81 to 167; all values are 3 characters long; common prefixes include '131', '100', '124'."
+      },
+      "A15": {
+        "short_description": "The A15 column in the district table stores a unique numeric code or identifier, possibly related to geographic areas or postal codes, for each district.",
+        "long_description": "The A15 column in the district table stores a unique numeric code or identifier, possibly related to geographic areas or postal codes, for each district. 1 NULL (out of 77 records); 75 distinct integer values ranging from 818 to 85677; all values are numeric, with common prefixes including '187', '298', '285'."
+      },
+      "A16": {
+        "short_description": "The A16 column represents a numeric code or identifier associated with each district record in the 'district' table.",
+        "long_description": "The A16 column represents a numeric code or identifier associated with each district record in the 'district' table. No NULLs; 76 distinct numeric values ranging from 888 to 99107; common prefixes include '450', '389', '280'."
+      }
+    }
+  },
+  {
+    "table_name": "loan",
+    "columns": {
+      "loan_id": {
+        "short_description": "The loan_id column serves as the unique integer identifier for each loan record within the 'loan' table.",
+        "long_description": "The loan_id column serves as the unique integer identifier for each loan record within the 'loan' table. PRIMARY KEY; no NULLs; unique 4-character numeric integers ranging from 4959 to 7308."
+      },
+      "account_id": {
+        "short_description": "The account_id column uniquely identifies the customer account to which a loan is associated, referencing the account.account_id.",
+        "long_description": "The account_id column uniquely identifies the customer account to which a loan is associated, referencing the account.account_id. No NULLs; all values are unique; 5-character numeric IDs ranging from 2 to 11362."
+      },
+      "date": {
+        "short_description": "The date column records the effective date for each loan entry in the 'loan' table, typically indicating when the loan was issued.",
+        "long_description": "The date column records the effective date for each loan entry in the 'loan' table, typically indicating when the loan was issued. No NULLs; 559 distinct date values; ranges from '1993-07-05' to '1998-12-08'; always 10-character numeric strings in 'YYYY-MM-DD' format."
+      },
+      "amount": {
+        "short_description": "The amount column specifies the principal value for each loan record.",
+        "long_description": "The amount column specifies the principal value for each loan record. No NULL values; 645 distinct numeric values ranging from 4,980 to 590,820."
+      },
+      "duration": {
+        "short_description": "The duration column specifies the repayment period for a loan, typically measured in months.",
+        "long_description": "The duration column specifies the repayment period for a loan, typically measured in months. No NULLs; contains only 5 distinct integer values (12, 24, 36, 48, 60), ranging from 12 to 60."
+      },
+      "payments": {
+        "short_description": "The payments column represents the regular payment amount for a given loan, likely in a currency unit, and is stored as a real number.",
+        "long_description": "The payments column represents the regular payment amount for a given loan, likely in a currency unit, and is stored as a real number. No NULLs; 577 distinct real values ranging from 304.0 to 9910.0; always 6-character numerics."
+      },
+      "status": {
+        "short_description": "The status column indicates the current state of a loan using a single-character alphabetic code.",
+        "long_description": "The status column indicates the current state of a loan using a single-character alphabetic code. No NULLs; 4 distinct single-letter values (A, B, C, D); always 1 character long and alphabetic."
+      }
+    }
+  },
+  {
+    "table_name": "order",
+    "columns": {
+      "order_id": {
+        "short_description": "The order_id column serves as the primary key, uniquely identifying each transaction record within the 'order' table.",
+        "long_description": "The order_id column serves as the primary key, uniquely identifying each transaction record within the 'order' table. Primary Key; no NULLs; all values unique; integers ranging from 29401 to 46338; always 5-digit numeric."
+      },
+      "account_id": {
+        "short_description": "The account_id column links each order to the specific customer account it belongs to, referencing the account.account_id.",
+        "long_description": "The account_id column links each order to the specific customer account it belongs to, referencing the account.account_id. No NULLs; 3,758 distinct numeric values ranging from 1 to 11,362; always 5 characters long."
+      },
+      "bank_to": {
+        "short_description": "The bank_to column identifies the destination bank using a two-letter code for each order.",
+        "long_description": "The bank_to column identifies the destination bank using a two-letter code for each order. No NULLs; 13 distinct two-letter codes; values are alphabetic, always 2 characters long, and range from 'AB' to 'YZ' (e.g., 'QR', 'YZ')."
+      },
+      "account_to": {
+        "short_description": "The account_to column in the 'order' table indicates the destination account number for a transaction.",
+        "long_description": "The account_to column in the 'order' table indicates the destination account number for a transaction. No NULLs; 6446 distinct values; 8-digit numeric integers ranging from '399' to '99994199'; common prefixes include '698', '285', '282'."
+      },
+      "amount": {
+        "short_description": "The amount column specifies the monetary value of a transaction associated with an order.",
+        "long_description": "The amount column specifies the monetary value of a transaction associated with an order. No NULLs; 4412 distinct real numbers, ranging from 1.0 to 14882.0; numeric values without special formatting."
+      },
+      "k_symbol": {
+        "short_description": "The k_symbol column stores a symbolic code that categorizes the type of a financial order or transaction.",
+        "long_description": "The k_symbol column stores a symbolic code that categorizes the type of a financial order or transaction. No NULLs; 5 distinct text values: 'SIPO', '', 'UVER', 'POJISTNE', 'LEASING'."
+      }
+    }
+  },
+  {
+    "table_name": "trans",
+    "columns": {
+      "trans_id": {
+        "short_description": "The trans_id column provides a unique integer identifier for each transaction record within the 'trans' table, acting as its primary key.",
+        "long_description": "The trans_id column provides a unique integer identifier for each transaction record within the 'trans' table, acting as its primary key. Primary key; no NULLs; unique, numeric integers ranging from 1 to 3,682,987."
+      },
+      "account_id": {
+        "short_description": "The account_id column is an integer foreign key linking each transaction record in the 'trans' table to its corresponding account in the 'account' table.",
+        "long_description": "The account_id column is an integer foreign key linking each transaction record in the 'trans' table to its corresponding account in the 'account' table. No NULLs; integer foreign key to account.account_id; values are numeric, distinct, and range from 1 to 11382 (e.g., 8261, 3834)."
+      },
+      "date": {
+        "short_description": "The date column in the 'trans' table records the date each financial transaction occurred, formatted as YYYY-MM-DD.",
+        "long_description": "The date column in the 'trans' table records the date each financial transaction occurred, formatted as YYYY-MM-DD. No NULLs; 2,191 distinct dates ranging from '1993-01-01' to '1998-12-31'; always 10 characters, YYYY-MM-DD format."
+      },
+      "type": {
+        "short_description": "The type column categorizes each financial transaction in the 'trans' table, indicating its nature as either an income, expense, or withdrawal.",
+        "long_description": "The type column categorizes each financial transaction in the 'trans' table, indicating its nature as either an income, expense, or withdrawal. No NULLs; 3 distinct TEXT values: 'VYDAJ', 'PRIJEM', 'VYBER'; all values contain only letters."
+      },
+      "operation": {
+        "short_description": "The \"operation\" column in the \"trans\" table specifies the type of transaction, such as deposits, withdrawals, or transfers, stored as text strings.",
+        "long_description": "The \"operation\" column in the \"trans\" table specifies the type of transaction, such as deposits, withdrawals, or transfers, stored as text strings. Approximately 17% of values are NULL. There are 5 distinct text values, including 'VYBER', 'PREVOD NA UCET', 'VKLAD', and 'PREVOD Z UCTU', each containing only letters and ranging from 5 to 14 characters."
+      },
+      "amount": {
+        "short_description": "The amount column in the trans table stores the integer monetary value associated with each transaction.",
+        "long_description": "The amount column in the trans table stores the integer monetary value associated with each transaction. No NULLs; 35,890 distinct integers; values range from 0 to 87,400; common values include 15, 100, 1200."
+      },
+      "balance": {
+        "short_description": "The balance column represents the current account balance after a specific transaction.",
+        "long_description": "The balance column represents the current account balance after a specific transaction. No NULLs; integer values ranging from -41,126 to 209,637; common values include 900 and 1100."
+      },
+      "k_symbol": {
+        "short_description": "The k_symbol column categorizes a bank transaction by its specific type of payment or service, using a short text code.",
+        "long_description": "The k_symbol column categorizes a bank transaction by its specific type of payment or service, using a short text code. Nearly half (\u224845.6%) of values are NULL; only 8 distinct text values, including 'UROK', 'SLUZBY', 'SIPO', and potentially an empty string or single space; lengths range from 1 to 6 characters."
+      },
+      "bank": {
+        "short_description": "The bank column in the trans table identifies the bank involved in the financial transaction.",
+        "long_description": "The bank column in the trans table identifies the bank involved in the financial transaction. Approximately 74% NULL values; 13 distinct values, always two-character letter strings (e.g., 'QR', 'AB')."
+      },
+      "account": {
+        "short_description": "The account column stores a numeric identifier for an account relevant to the transaction, potentially representing a counterparty's account number.",
+        "long_description": "The account column stores a numeric identifier for an account relevant to the transaction, potentially representing a counterparty's account number. Approx 72% NULL; 7,665 distinct numeric integers ranging from 0 to 99,994,199, with 0 being a common value."
+      }
+    }
+  }
+]

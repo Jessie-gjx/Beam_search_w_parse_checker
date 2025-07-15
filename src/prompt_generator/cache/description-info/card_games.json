@@ -1,0 +1,492 @@
+[
+  {
+    "table_name": "cards",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the unique primary key for each card entry in the cards table, providing a distinct integer identifier for every card.",
+        "long_description": "The id column serves as the unique primary key for each card entry in the cards table, providing a distinct integer identifier for every card. PRIMARY KEY; no NULLs; all values unique; integers ranging from 1 to 56,832; numeric only."
+      },
+      "artist": {
+        "short_description": "The artist column specifies the name of the artist who created the artwork for each Magic: The Gathering card.",
+        "long_description": "The artist column specifies the name of the artist who created the artwork for each Magic: The Gathering card. Very few NULLs (3 out of 56822); 991 distinct text values; lengths 9\u201312 characters; common examples include 'John Avon', 'Kev Walker', 'Dan Frazier'."
+      },
+      "asciiName": {
+        "short_description": "The \"asciiName\" column provides an ASCII-only version of a card's name from the 'cards' table, likely for simplified searching or indexing.",
+        "long_description": "The \"asciiName\" column provides an ASCII-only version of a card's name from the 'cards' table, likely for simplified searching or indexing. Nearly all records (~99.9%) are NULL; when present, there are only 26 distinct text values, ranging 9-20 characters long and containing only letters. Examples include 'El-Hajjaj' and 'Lim-Dul's High Guard'."
+      },
+      "availability": {
+        "short_description": "The availability column indicates the platforms (e.g., Magic Online, physical paper, Arena) on which a Magic: The Gathering card is available. It typically stores a comma-separated list of these platforms.",
+        "long_description": "The availability column indicates the platforms (e.g., Magic Online, physical paper, Arena) on which a Magic: The Gathering card is available. It typically stores a comma-separated list of these platforms. Only 1 NULL (negligible); 9 distinct comma-separated text values; examples include 'mtgo', 'paper', 'arena', and 'arena,mtgo,paper'."
+      },
+      "borderColor": {
+        "short_description": "The \"borderColor\" column specifies the visual border color of a Magic: The Gathering card.",
+        "long_description": "The \"borderColor\" column specifies the visual border color of a Magic: The Gathering card. No NULLs; 5 distinct text values: 'black', 'white', 'gold', 'silver', 'borderless'; all values contain only letters."
+      },
+      "cardKingdomFoilId": {
+        "short_description": "The cardKingdomFoilId column stores a unique 5-digit numeric identifier used by the Card Kingdom online store specifically for foil versions of Magic: The Gathering cards.",
+        "long_description": "The cardKingdomFoilId column stores a unique 5-digit numeric identifier used by the Card Kingdom online store specifically for foil versions of Magic: The Gathering cards. Approximately 49% of records are NULL; all non-NULL values are unique, fixed-length 5-character numeric strings (e.g., '110299')."
+      },
+      "cardKingdomId": {
+        "short_description": "The cardKingdomId column stores a unique 5-character numeric identifier assigned to each Magic: The Gathering card by the online retailer Card Kingdom. It serves as an external reference ID for product listings on their platform.",
+        "long_description": "The cardKingdomId column stores a unique 5-character numeric identifier assigned to each Magic: The Gathering card by the online retailer Card Kingdom. It serves as an external reference ID for product listings on their platform. Approximately 24% NULL values; non-NULL values are unique, 5-character numeric strings ranging from '10000' to '72285'."
+      },
+      "colorIdentity": {
+        "short_description": "The colorIdentity column in the cards table represents the color or set of colors defining a card's identity, which dictates which colors of mana can be included in a deck using that card.",
+        "long_description": "The colorIdentity column in the cards table represents the color or set of colors defining a card's identity, which dictates which colors of mana can be included in a deck using that card. Approximately 11% of records have NULL color identities. There are 31 distinct text values, which are either single letters ('G', 'B', 'R', 'U', 'W') for single-color cards or comma-separated combinations of these letters ('B,G', 'B,R') for multi-color identities. All values contain only letters."
+      },
+      "colorIndicator": {
+        "short_description": "The colorIndicator column on the cards table specifies the intrinsic color(s) of a Magic: The Gathering card, particularly for cards that may not have a mana cost but still possess a color identity.",
+        "long_description": "The colorIndicator column on the cards table specifies the intrinsic color(s) of a Magic: The Gathering card, particularly for cards that may not have a mana cost but still possess a color identity. Highly sparse (over 99% NULLs); when populated, values are single uppercase letters (e.g., 'R', 'G', 'U', 'B', 'W'), always 1 character long and containing only letters, indicating a card's color."
+      },
+      "colors": {
+        "short_description": "The colors column indicates the specific color or combination of colors of a Magic: The Gathering card, such as green (G), blue (B), red (R), or white (W). These values are crucial for understanding a card's identity and gameplay mechanics.",
+        "long_description": "The colors column indicates the specific color or combination of colors of a Magic: The Gathering card, such as green (G), blue (B), red (R), or white (W). These values are crucial for understanding a card's identity and gameplay mechanics. Approximately 22% of values are NULL. There are 39 distinct text values, always containing only letters. Common values are single characters like 'G', 'B', 'R', 'W', or comma-separated combinations like 'B,G' and 'B,R'."
+      },
+      "convertedManaCost": {
+        "short_description": "The convertedManaCost column represents the total mana value of a Magic: The Gathering card, effectively summing its cost regardless of color. It is stored as a real number.",
+        "long_description": "The convertedManaCost column represents the total mana value of a Magic: The Gathering card, effectively summing its cost regardless of color. It is stored as a real number. No NULLs; 19 distinct real values ranging from 0.0 to 1,000,000.0. Common values include 0.0, 1.0, 2.0, 3.0, and 4.0."
+      },
+      "duelDeck": {
+        "short_description": "The duelDeck column is a flag indicating a specific characteristic of a card related to its inclusion in \"Duel Deck\" products. When populated, it contains a single character ('a' or 'b') representing one of two states.",
+        "long_description": "The duelDeck column is a flag indicating a specific characteristic of a card related to its inclusion in \"Duel Deck\" products. When populated, it contains a single character ('a' or 'b') representing one of two states. Approximately 97% of records are NULL. When not NULL, values are always a single character, either 'a' or 'b'."
+      },
+      "edhrecRank": {
+        "short_description": "The edhrecRank column stores a card's popularity or power ranking within the EDHREC (Commander) community, where lower numbers indicate a higher or more popular rank.",
+        "long_description": "The edhrecRank column stores a card's popularity or power ranking within the EDHREC (Commander) community, where lower numbers indicate a higher or more popular rank. Approximately 8.4% of records are NULL; when present, values are numeric integers ranging from 1 to 20900, with 20660 distinct ranks."
+      },
+      "faceConvertedManaCost": {
+        "short_description": "The faceConvertedManaCost column stores the numeric converted mana cost (CMC) for the front face of a Magic: The Gathering card, representing the total mana required to cast it.",
+        "long_description": "The faceConvertedManaCost column stores the numeric converted mana cost (CMC) for the front face of a Magic: The Gathering card, representing the total mana required to cast it. Nearly all values are NULL (~98%); only 8 distinct real numbers exist, ranging from 0.0 to 7.0 (e.g., 0.0, 2.0, 3.0, 4.0); values are always 3 characters long, formatted with one decimal place."
+      },
+      "faceName": {
+        "short_description": "The faceName column stores the specific name given to one face of a card, particularly relevant for double-faced cards or alternative versions.",
+        "long_description": "The faceName column stores the specific name given to one face of a card, particularly relevant for double-faced cards or alternative versions. Almost all values (\u224897.5%) are NULL; when present, it contains one of 607 distinct text values (3\u201324 characters long) consisting only of letters, such as \"Fire\" or \"Nighteyes the Desecrator\"."
+      },
+      "flavorName": {
+        "short_description": "The flavorName column stores unique, descriptive names for specific alternate versions or special printings of cards, often associated with crossover sets or special events.",
+        "long_description": "The flavorName column stores unique, descriptive names for specific alternate versions or special printings of cards, often associated with crossover sets or special events. Almost entirely NULL (~99.9%); when present, values are unique strings of 24-27 characters containing only letters, such as 'Spacegodzilla, Void Invader'."
+      },
+      "flavorText": {
+        "short_description": "The flavorText column stores the narrative or thematic text found on Magic: The Gathering cards, providing lore or context beyond the rules text.",
+        "long_description": "The flavorText column stores the narrative or thematic text found on Magic: The Gathering cards, providing lore or context beyond the rules text. ~46% NULL; 17,295 distinct text values; lengths range from 69 to 96 characters; common prefixes include 'The' or starting quotes."
+      },
+      "frameEffects": {
+        "short_description": "The frameEffects column describes specific visual or thematic frame effects applied to Magic: The Gathering cards, such as extended art or legendary frames.",
+        "long_description": "The frameEffects column describes specific visual or thematic frame effects applied to Magic: The Gathering cards, such as extended art or legendary frames. Approximately 95% of records are NULL; otherwise, there are 36 distinct text values containing only letters, like 'legendary' or 'extendedart'."
+      },
+      "frameVersion": {
+        "short_description": "The frameVersion column indicates the visual design or template style used for the card, often corresponding to the year the frame design was introduced.",
+        "long_description": "The frameVersion column indicates the visual design or template style used for the card, often corresponding to the year the frame design was introduced. No NULLs; exactly 5 distinct text values: '2015', '2003', '1997', '1993', or 'future'."
+      },
+      "hand": {
+        "short_description": "The \"hand\" column indicates a numerical property or modifier related to a card's interaction with a player's hand, such as an adjustment to hand size. It contains integer values when present, but is mostly unpopulated.",
+        "long_description": "The \"hand\" column indicates a numerical property or modifier related to a card's interaction with a player's hand, such as an adjustment to hand size. It contains integer values when present, but is mostly unpopulated. Nearly all values (99.8%) are NULL. When not NULL, there are 8 distinct values, which are small integers ranging from -2 to 3 (e.g., -2, -1, 0, 1, 3) stored as TEXT."
+      },
+      "hasAlternativeDeckLimit": {
+        "short_description": "This column indicates whether a card has an alternative deck limit, acting as a boolean flag to specify special rules for its inclusion in a deck.",
+        "long_description": "This column indicates whether a card has an alternative deck limit, acting as a boolean flag to specify special rules for its inclusion in a deck. No NULLs; behaves as a boolean flag, with only 0 (false) or 1 (true) as integer values; always 1 character long."
+      },
+      "hasContentWarning": {
+        "short_description": "The hasContentWarning column is a boolean flag that indicates whether a specific card has an associated content warning.",
+        "long_description": "The hasContentWarning column is a boolean flag that indicates whether a specific card has an associated content warning. No NULLs; behaves as a boolean flag with values 0 (false) or 1 (true); always a single numeric character."
+      },
+      "hasFoil": {
+        "short_description": "The hasFoil column is a boolean flag indicating whether a card has a foil version. It stores 1 if a foil version exists, and 0 if it does not.",
+        "long_description": "The hasFoil column is a boolean flag indicating whether a card has a foil version. It stores 1 if a foil version exists, and 0 if it does not. No NULL values; behaves as a boolean flag with only 0 or 1 as possible integer values."
+      },
+      "hasNonFoil": {
+        "short_description": "The hasNonFoil column is a boolean flag indicating whether a specific card has a non-foil version available.",
+        "long_description": "The hasNonFoil column is a boolean flag indicating whether a specific card has a non-foil version available. No NULLs; behaves as a boolean, with only 0 (false) or 1 (true) as possible integer values."
+      },
+      "isAlternative": {
+        "short_description": "The \"isAlternative\" column is a boolean flag that indicates whether a given card is an alternative version, potentially signifying a special printing or unique variant within the 'cards' table.",
+        "long_description": "The \"isAlternative\" column is a boolean flag that indicates whether a given card is an alternative version, potentially signifying a special printing or unique variant within the 'cards' table. No NULL values; acts as a boolean flag, accepting only integer values of 0 or 1; values are always 1 character long."
+      },
+      "isFullArt": {
+        "short_description": "The isFullArt column indicates whether a Magic: The Gathering card features a full-art illustration, acting as a boolean flag for cards in the 'cards' table.",
+        "long_description": "The isFullArt column indicates whether a Magic: The Gathering card features a full-art illustration, acting as a boolean flag for cards in the 'cards' table. No NULLs; behaves as a boolean flag with integer values 0 (false) or 1 (true); always 1 digit long and numeric."
+      },
+      "isOnlineOnly": {
+        "short_description": "The isOnlineOnly column indicates whether a card is exclusively available in online versions of the game (e.g., Magic: The Gathering Online) and not in physical printings. It functions as a boolean flag.",
+        "long_description": "The isOnlineOnly column indicates whether a card is exclusively available in online versions of the game (e.g., Magic: The Gathering Online) and not in physical printings. It functions as a boolean flag. No NULLs; behaves as a boolean flag, using integer 0 for false and 1 for true; values are always a single digit."
+      },
+      "isOversized": {
+        "short_description": "The isOversized column is a boolean flag indicating whether a Magic: The Gathering card is printed in an oversized format.",
+        "long_description": "The isOversized column is a boolean flag indicating whether a Magic: The Gathering card is printed in an oversized format. No NULL values; acts as a boolean flag with only 0 (false) or 1 (true) as possible integer values."
+      },
+      "isPromo": {
+        "short_description": "The isPromo column is a boolean flag that indicates whether a particular card in the 'cards' table is a promotional version.",
+        "long_description": "The isPromo column is a boolean flag that indicates whether a particular card in the 'cards' table is a promotional version. No NULLs; acts as a boolean flag using integer values 0 (false) or 1 (true); always a single numeric character."
+      },
+      "isReprint": {
+        "short_description": "The isReprint column is a boolean flag indicating whether a Magic: The Gathering card is a reprint (1) or an original printing (0).",
+        "long_description": "The isReprint column is a boolean flag indicating whether a Magic: The Gathering card is a reprint (1) or an original printing (0). No NULLs; behaves as a boolean flag with only 0 or 1 as integer values; values are always 1 character long."
+      },
+      "isReserved": {
+        "short_description": "The \"isReserved\" column on the \"cards\" table is a boolean flag indicating whether a Magic: The Gathering card is on the official Reserved List. A value of 1 signifies the card is reserved, while 0 means it is not.",
+        "long_description": "The \"isReserved\" column on the \"cards\" table is a boolean flag indicating whether a Magic: The Gathering card is on the official Reserved List. A value of 1 signifies the card is reserved, while 0 means it is not. No NULL values; behaves as a boolean flag, with only integer values 0 or 1 allowed; values are always 1 character long."
+      },
+      "isStarter": {
+        "short_description": "The \"isStarter\" column indicates whether a Magic: The Gathering card is included in a starter deck or set, functioning as a boolean flag.",
+        "long_description": "The \"isStarter\" column indicates whether a Magic: The Gathering card is included in a starter deck or set, functioning as a boolean flag. No NULLs; behaves as a boolean flag with only the integer values 0 or 1, each being 1 character long."
+      },
+      "isStorySpotlight": {
+        "short_description": "The isStorySpotlight column serves as a boolean flag indicating whether a card is part of a 'Story Spotlight' within the game.",
+        "long_description": "The isStorySpotlight column serves as a boolean flag indicating whether a card is part of a 'Story Spotlight' within the game. No NULLs; an INTEGER column acting as a boolean flag, only containing values 0 or 1."
+      },
+      "isTextless": {
+        "short_description": "The isTextless column is a boolean flag indicating whether a Magic: The Gathering card has no text printed on its card face.",
+        "long_description": "The isTextless column is a boolean flag indicating whether a Magic: The Gathering card has no text printed on its card face. No NULLs; behaves as a boolean flag, with only integer values 0 or 1."
+      },
+      "isTimeshifted": {
+        "short_description": "The isTimeshifted column is a flag indicating whether a Magic: The Gathering card is a special 'timeshifted' variant. It helps identify cards from a specific reprint series characterized by an older card frame.",
+        "long_description": "The isTimeshifted column is a flag indicating whether a Magic: The Gathering card is a special 'timeshifted' variant. It helps identify cards from a specific reprint series characterized by an older card frame. No NULLs; behaves as a boolean (0 or 1); values are always 1-character numeric integers."
+      },
+      "keywords": {
+        "short_description": "The keywords column lists special abilities or attributes of a Magic: The Gathering card.",
+        "long_description": "The keywords column lists special abilities or attributes of a Magic: The Gathering card. ~64% NULL; 1,157 distinct values; values are text strings containing only letters (e.g., 'Flying', 'Enchant', 'Trample')."
+      },
+      "layout": {
+        "short_description": "The layout column specifies the physical or structural design of a Magic: The Gathering card, indicating unique card types like transform or split.",
+        "long_description": "The layout column specifies the physical or structural design of a Magic: The Gathering card, indicating unique card types like transform or split. No NULL values; 15 distinct text values that consist only of letters; common examples include 'normal', 'transform', 'modal_dfc', 'adventure', and 'split'."
+      },
+      "leadershipSkills": {
+        "short_description": "The leadershipSkills column in the 'cards' table indicates a Magic: The Gathering card's eligibility to serve as a commander in specific game formats, such as Brawl, Commander, or Oathbreaker, with this data stored as a JSON object.",
+        "long_description": "The leadershipSkills column in the 'cards' table indicates a Magic: The Gathering card's eligibility to serve as a commander in specific game formats, such as Brawl, Commander, or Oathbreaker, with this data stored as a JSON object. Approximately 93.4% of records are NULL; non-NULL values are 56-57 character long JSON objects, specifying boolean eligibility for 'brawl', 'commander', and 'oathbreaker' formats (e.g., {'brawl': false, 'commander': true, 'oathbreaker': false})."
+      },
+      "life": {
+        "short_description": "The life column represents a special life modifier value associated with certain Magic: The Gathering cards, typically affecting a player's life total or a card's own characteristics. It stores numeric values as text.",
+        "long_description": "The life column represents a special life modifier value associated with certain Magic: The Gathering cards, typically affecting a player's life total or a card's own characteristics. It stores numeric values as text. Nearly all records (56704 out of 56822) are NULL; when non-NULL, values are strings representing integers from '-1' to '9' (e.g., '-3', '-2', '-5', '4')."
+      },
+      "loyalty": {
+        "short_description": "The loyalty column on the cards table stores the starting loyalty value for specific card types, such as planeswalkers, or special characters for certain effects.",
+        "long_description": "The loyalty column on the cards table stores the starting loyalty value for specific card types, such as planeswalkers, or special characters for certain effects. Highly nullable (\u224898.5% NULL); non-NULL values are single-character strings, including numeric digits ('3', '4', '5', '7') and special characters ('*', 'X')."
+      },
+      "manaCost": {
+        "short_description": "The manaCost column indicates the resource cost required to cast a Magic: The Gathering card, represented by symbols enclosed in curly braces.",
+        "long_description": "The manaCost column indicates the resource cost required to cast a Magic: The Gathering card, represented by symbols enclosed in curly braces. Approximately 13% of values are NULL; there are 696 distinct mana costs, each consistently 6 characters long and formatted with symbols in curly braces, such as '{1}{W}' or '{2}{G}'."
+      },
+      "mcmId": {
+        "short_description": "The mcmId column stores a numeric identifier for a Magic: The Gathering card as assigned by MagicCardMarket (MCM). This ID helps link card records to their listings on the MCM platform.",
+        "long_description": "The mcmId column stores a numeric identifier for a Magic: The Gathering card as assigned by MagicCardMarket (MCM). This ID helps link card records to their listings on the MCM platform. Approx. 14% NULL values; 47,971 distinct numeric string IDs ranging from '1' to '9999'; stored as text but contains only digits."
+      },
+      "mcmMetaId": {
+        "short_description": "The mcmMetaId column stores a unique 4-character numeric identifier for card metadata, likely originating from a Magic Card Market (MCM) database.",
+        "long_description": "The mcmMetaId column stores a unique 4-character numeric identifier for card metadata, likely originating from a Magic Card Market (MCM) database. Approximately 31.5% NULLs; 20,902 distinct values; values are 4-character numeric strings ranging from '1' to '9999', such as '2100'."
+      },
+      "mtgArenaId": {
+        "short_description": "The mtgArenaId column contains a 5-digit numeric string that identifies a card within the Magic: The Gathering Arena online game platform.",
+        "long_description": "The mtgArenaId column contains a 5-digit numeric string that identifies a card within the Magic: The Gathering Arena online game platform. Almost 90% NULL; 5,654 distinct values among non-NULL records; always 5-character numeric strings, such as '76885'."
+      },
+      "mtgjsonV4Id": {
+        "short_description": "The mtgjsonV4Id column provides a unique 36-character identifier for each Magic: The Gathering card, sourced from the MTGJSON v4 dataset.",
+        "long_description": "The mtgjsonV4Id column provides a unique 36-character identifier for each Magic: The Gathering card, sourced from the MTGJSON v4 dataset. No NULL values; all values are unique; always 36 characters long, composed of letters and digits; common prefixes include '4e8', '922', '83d'."
+      },
+      "mtgoFoilId": {
+        "short_description": "The mtgoFoilId column stores a unique 5-character numeric identifier for the foil version of a Magic: The Gathering Online card within the cards table.",
+        "long_description": "The mtgoFoilId column stores a unique 5-character numeric identifier for the foil version of a Magic: The Gathering Online card within the cards table. Approximately 57% of values are NULL; non-NULL values are distinct and are always 5-character numeric strings, like '41023' or '10000'."
+      },
+      "mtgoId": {
+        "short_description": "The mtgoId column stores unique numeric identifiers for cards within the Magic: The Gathering Online (MTGO) system.",
+        "long_description": "The mtgoId column stores unique numeric identifiers for cards within the Magic: The Gathering Online (MTGO) system. Approximately 43% of records have NULL mtgoId values. Non-NULL values are distinct, 5-character numeric strings that represent numbers ranging from 10 to 9,999 (e.g., '00010' to '09999'). Common values include those starting with '405' or '406'."
+      },
+      "multiverseId": {
+        "short_description": "The multiverseId column provides a unique numeric identifier for specific printings of cards within the Multiverse system, distinct from other card identifiers.",
+        "long_description": "The multiverseId column provides a unique numeric identifier for specific printings of cards within the Multiverse system, distinct from other card identifiers. About 26% NULL values (14,753 out of 56,822 records); 41,871 distinct numeric values ranging from '1' to '999'."
+      },
+      "name": {
+        "short_description": "The name column stores the official title or name of each unique Magic: The Gathering card, which is a text string.",
+        "long_description": "The name column stores the official title or name of each unique Magic: The Gathering card, which is a text string. No NULL values; 21738 distinct text values; common prefixes include 'For', 'Pla', 'Swa', indicating names like 'Forest', 'Plains', 'Swamp'."
+      },
+      "number": {
+        "short_description": "The number column identifies each card within a set, functioning as a unique collector's number or catalog identifier that can be alphanumeric.",
+        "long_description": "The number column identifies each card within a set, functioning as a unique collector's number or catalog identifier that can be alphanumeric. No NULL values; 6621 distinct text values ranging from '*112' to 'we97', with common prefixes like '106' indicating alphanumeric strings."
+      },
+      "originalReleaseDate": {
+        "short_description": "The originalReleaseDate column records the initial release date of a Magic: The Gathering card, stored as text in a 'YYYY/MM/DD' format.",
+        "long_description": "The originalReleaseDate column records the initial release date of a Magic: The Gathering card, stored as text in a 'YYYY/MM/DD' format. Approximately 96% NULL; non-NULL values are dates in 'YYYY/MM/DD' text format, such as '2014/10/17', and consist only of numeric characters and slashes."
+      },
+      "originalText": {
+        "short_description": "The \"originalText\" column contains the raw, unparsed text of a Magic: The Gathering card's rules, abilities, or flavor text, reflecting its original appearance.",
+        "long_description": "The \"originalText\" column contains the raw, unparsed text of a Magic: The Gathering card's rules, abilities, or flavor text, reflecting its original appearance. Approximately 27.5% of records have NULL values. There are 27,607 distinct text values, which are free-form and may include special symbols like '{T}'; common examples start with 'Whe' (e.g., \"When...\"), 'Fly' (e.g., \"Flying\")."
+      },
+      "originalType": {
+        "short_description": "The originalType column specifies the full, original type line of a Magic: The Gathering card, such as 'Creature' or 'Land'.",
+        "long_description": "The originalType column specifies the full, original type line of a Magic: The Gathering card, such as 'Creature' or 'Land'. Approx. 26% NULLs; 2,992 distinct text values; common examples include 'Instant', 'Sorcery', 'Land', 'Enchantment'."
+      },
+      "otherFaceIds": {
+        "short_description": "The otherFaceIds column stores unique identifiers (UUIDs) that link a Magic: The Gathering card to its other faces, such as those found on transform or split cards.",
+        "long_description": "The otherFaceIds column stores unique identifiers (UUIDs) that link a Magic: The Gathering card to its other faces, such as those found on transform or split cards. Almost all (\u224897.6%) values are NULL; non-NULL values are 36-character text strings (UUIDs) like 'b3dc9b70-fe64-5370-841b-5282d00fb1a9', with 1361 distinct entries."
+      },
+      "power": {
+        "short_description": "The power column on cards indicates a creature's attack value, which can be a numeric or special textual representation.",
+        "long_description": "The power column on cards indicates a creature's attack value, which can be a numeric or special textual representation. Approximately 54% of records have NULL power values. The 28 distinct text values can range from '*' to '\u221e', including numeric examples like '1', '2', '3', '4', and special formats such as '1+*', '2+*', or '3.5'."
+      },
+      "printings": {
+        "short_description": "The \"printings\" column lists all the Magic: The Gathering set codes where a particular card has been printed, serving as a record of its various editions.",
+        "long_description": "The \"printings\" column lists all the Magic: The Gathering set codes where a particular card has been printed, serving as a record of its various editions. No NULL values; 6231 distinct text values. Each value is a comma-separated string of alphanumeric set codes, always 255 characters long, e.g., '10E,2ED,2XM,3ED,...'."
+      },
+      "promoTypes": {
+        "short_description": "The promoTypes column describes the specific categories or types of promotional releases a given card belongs to.",
+        "long_description": "The promoTypes column describes the specific categories or types of promotional releases a given card belongs to. Approximately 89% NULL; when present, it contains one of 64 distinct text values, such as 'mediainsert', 'setpromo', or 'prerelease'. Values consist solely of letters and range from 10 to 31 characters in length."
+      },
+      "purchaseUrls": {
+        "short_description": "The \"purchaseUrls\" column in the \"cards\" table stores a unique, structured string (likely JSON-like) containing various purchase URLs associated with each Magic: The Gathering card.",
+        "long_description": "The \"purchaseUrls\" column in the \"cards\" table stores a unique, structured string (likely JSON-like) containing various purchase URLs associated with each Magic: The Gathering card. Approximately 11% NULL; all non-NULL values are unique strings, always 59 characters long, and appear to be structured data (e.g., JSON) often beginning with '{'c' or '{'t'."
+      },
+      "rarity": {
+        "short_description": "The rarity column indicates how frequently a card appears, affecting its availability and value within the \"cards\" table.",
+        "long_description": "The rarity column indicates how frequently a card appears, affecting its availability and value within the \"cards\" table. No NULLs; 4 distinct text values: 'common', 'rare', 'uncommon', 'mythic'; values contain only letters."
+      },
+      "scryfallId": {
+        "short_description": "The scryfallId column stores a unique 36-character alphanumeric identifier for each card, serving as Scryfall's internal ID for the card.",
+        "long_description": "The scryfallId column stores a unique 36-character alphanumeric identifier for each card, serving as Scryfall's internal ID for the card. No NULLs; 56,144 distinct values; always 36-character alphanumeric strings; examples include IDs starting with '985', 'a32', 'fd8'."
+      },
+      "scryfallIllustrationId": {
+        "short_description": "The scryfallIllustrationId column stores a unique text identifier for the specific artwork or illustration of a Magic: The Gathering card as cataloged by the Scryfall database.",
+        "long_description": "The scryfallIllustrationId column stores a unique text identifier for the specific artwork or illustration of a Magic: The Gathering card as cataloged by the Scryfall database. Only 2 NULLs (negligible); 27,250 distinct values; always 36 characters long; values are alphanumeric strings, often starting with prefixes like 'f9a' or '93a'."
+      },
+      "scryfallOracleId": {
+        "short_description": "The scryfallOracleId column is a unique identifier from Scryfall that groups together all printings of a Magic: The Gathering card sharing the same functional identity or oracle text.",
+        "long_description": "The scryfallOracleId column is a unique identifier from Scryfall that groups together all printings of a Magic: The Gathering card sharing the same functional identity or oracle text. No NULLs; 21769 distinct values; always 36-character strings composed of letters and digits, with common prefixes like 'b34', '567', 'b2c'."
+      },
+      "setCode": {
+        "short_description": "The setCode column identifies the Magic: The Gathering card set (e.g., expansion, core set, promo set) to which a specific card belongs. It is a text field containing a short alphanumeric code.",
+        "long_description": "The setCode column identifies the Magic: The Gathering card set (e.g., expansion, core set, promo set) to which a specific card belongs. It is a text field containing a short alphanumeric code. No NULLs; 536 distinct alphanumeric text values; ranges from '10E' to 'ZNR'; common examples include 'MB1', 'PRM', 'CMR'."
+      },
+      "side": {
+        "short_description": "The side column identifies the specific \"side\" or part of a multi-faced or split Magic: The Gathering card, differentiating between distinct parts like a front/back or halves.",
+        "long_description": "The side column identifies the specific \"side\" or part of a multi-faced or split Magic: The Gathering card, differentiating between distinct parts like a front/back or halves. Highly nullable (~97.5% NULL); when present, single-character alphabetic values ('a', 'b', 'c', 'e') indicating different card parts."
+      },
+      "subtypes": {
+        "short_description": "The \"subtypes\" column categorizes Magic: The Gathering cards with specific characteristics, such as creature races or spell classifications, further defining their card type.",
+        "long_description": "The \"subtypes\" column categorizes Magic: The Gathering cards with specific characteristics, such as creature races or spell classifications, further defining their card type. Approximately 39% of records are NULL. There are 1505 distinct text values, which contain only letters. Common examples include 'Aura', 'Human', and 'Wizard', sometimes appearing as comma-separated lists (e.g., 'Human,Soldier')."
+      },
+      "supertypes": {
+        "short_description": "The supertypes column categorizes a Magic: The Gathering card's fundamental nature, such such as whether it's a basic land or a legendary permanent.",
+        "long_description": "The supertypes column categorizes a Magic: The Gathering card's fundamental nature, such such as whether it's a basic land or a legendary permanent. Highly nullable (\u224886% NULLs); 8 distinct text values (e.g., 'Basic', 'Legendary', 'Snow', 'World'); all values contain only letters."
+      },
+      "tcgplayerProductId": {
+        "short_description": "The tcgplayerProductId column stores a unique text identifier assigned by TCGplayer for specific card products, serving as an external key within the 'cards' table.",
+        "long_description": "The tcgplayerProductId column stores a unique text identifier assigned by TCGplayer for specific card products, serving as an external key within the 'cards' table. Approx. 11.6% NULL values; 49,470 distinct numeric values (stored as TEXT); range from '100' to '99958'."
+      },
+      "text": {
+        "short_description": "The text column stores the rules text or ability description for each Magic: The Gathering card, detailing its effects and mechanics.",
+        "long_description": "The text column stores the rules text or ability description for each Magic: The Gathering card, detailing its effects and mechanics. 955 NULLs (~1.7%); 20,592 distinct text values; values are always 15 characters long and represent card abilities (e.g., 'When', 'Flying', '({T')."
+      },
+      "toughness": {
+        "short_description": "The toughness column represents a creature card's defensive stat, indicating the amount of damage it can take before being destroyed in a game like Magic: The Gathering.",
+        "long_description": "The toughness column represents a creature card's defensive stat, indicating the amount of damage it can take before being destroyed in a game like Magic: The Gathering. Roughly 54 % NULL; 32 distinct values. Values are always single characters, including digits (e.g., '1', '2', '3', '4') and special symbols like '*' and '?'."
+      },
+      "type": {
+        "short_description": "The type column describes the primary category of a Magic: The Gathering card, such as Instant, Sorcery, or Creature. These types define how the card interacts with game rules.",
+        "long_description": "The type column describes the primary category of a Magic: The Gathering card, such as Instant, Sorcery, or Creature. These types define how the card interacts with game rules. No NULLs; 2022 distinct text values composed only of letters; common examples include 'Instant', 'Sorcery', 'Artifact', 'Enchantment', 'Land'."
+      },
+      "types": {
+        "short_description": "The \"types\" column specifies the primary card type (e.g., Creature, Instant, Land) for Magic: The Gathering cards.",
+        "long_description": "The \"types\" column specifies the primary card type (e.g., Creature, Instant, Land) for Magic: The Gathering cards. No NULLs; 37 distinct text values composed only of letters; common examples include 'Creature', 'Instant', 'Land'."
+      },
+      "uuid": {
+        "short_description": "The uuid column serves as a unique, universal identifier for each card entry within the cards table, formatted as a standard UUID.",
+        "long_description": "The uuid column serves as a unique, universal identifier for each card entry within the cards table, formatted as a standard UUID. No NULLs; all values are unique; fixed 36-character string containing letters and digits; common prefixes include 'ae6', '0dc', 'aa0'."
+      },
+      "variations": {
+        "short_description": "The 'variations' column stores identifiers that link a card to other related versions or printings of that card, enabling the grouping of different releases or styles of the same base card.",
+        "long_description": "The 'variations' column stores identifiers that link a card to other related versions or printings of that card, enabling the grouping of different releases or styles of the same base card. Highly nullable (~85% NULL). When present, contains 8,256 distinct text values. Values are always 255 characters long, composed of letters and digits. Common examples are UUID-like strings such as '1c4da28c-6a4a-569e-ad97-5f3ed5e72a9c', used in single quotes. Common prefixes include '1c4', '965', 'e17'."
+      },
+      "watermark": {
+        "short_description": "The watermark column indicates a subtle image or symbol printed on a Magic: The Gathering card, often representing a faction, guild, or set affiliation. It is stored as text.",
+        "long_description": "The watermark column indicates a subtle image or symbol printed on a Magic: The Gathering card, often representing a faction, guild, or set affiliation. It is stored as text. Highly null (\u224892% NULL); 161 distinct text values; values contain letters and digits; common examples include 'mirran', 'phyrexian', 'golgari', 'dimir'."
+      }
+    }
+  },
+  {
+    "table_name": "foreign_data",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the primary key for the 'foreign_data' table, providing a unique integer identifier for each record.",
+        "long_description": "The id column serves as the primary key for the 'foreign_data' table, providing a unique integer identifier for each record. Primary key; no NULLs; all unique integers ranging from 1 to 229,205; numeric only."
+      },
+      "flavorText": {
+        "short_description": "The flavorText column in the foreign_data table provides concise descriptive text for entries, often in various non-English languages.",
+        "long_description": "The flavorText column in the foreign_data table provides concise descriptive text for entries, often in various non-English languages. No NULLs; 111,166 distinct values; text lengths range from 0 to 90 characters; common prefixes like 'La ', 'Les', '\u00ab L' suggest multilingual content."
+      },
+      "language": {
+        "short_description": "The language column specifies the language of the foreign data entry in the foreign_data table. It stores the name of the language as text.",
+        "long_description": "The language column specifies the language of the foreign data entry in the foreign_data table. It stores the name of the language as text. No NULLs; 16 distinct text values; values contain only letters (e.g., 'Japanese', 'French', 'German')."
+      },
+      "multiverseid": {
+        "short_description": "The multiverseid column stores a numeric identifier for records within the foreign_data table, likely linking foreign language entries to their original English-language counterparts or a central card database entry.",
+        "long_description": "The multiverseid column stores a numeric identifier for records within the foreign_data table, likely linking foreign language entries to their original English-language counterparts or a central card database entry. ~16.7% NULLs; 188464 distinct values; integers ranging from 73246 to 507640; always 6 characters long and numeric."
+      },
+      "name": {
+        "short_description": "The name column contains the textual name associated with each foreign data record, providing a unique identifier or title for the entry.",
+        "long_description": "The name column contains the textual name associated with each foreign data record, providing a unique identifier or title for the entry. No NULLs; 160,581 distinct text values; lengths range from 3 to 14 characters; common prefixes include 'Sch', 'Con', 'Dra'."
+      },
+      "text": {
+        "short_description": "The 'text' column in the 'foreign_data' table contains primary textual content for foreign entries, potentially in various languages or formatted with specific prefixes.",
+        "long_description": "The 'text' column in the 'foreign_data' table contains primary textual content for foreign entries, potentially in various languages or formatted with specific prefixes. No NULL values; 161,400 distinct text values; common prefixes include '{T}', 'Qua', 'La '."
+      },
+      "type": {
+        "short_description": "The type column in the foreign_data table classifies the kind of data entry, such as a spell or card type, often presented in multiple languages.",
+        "long_description": "The type column in the foreign_data table classifies the kind of data entry, such as a spell or card type, often presented in multiple languages. No NULL values; 16,575 distinct text values; includes multi-lingual examples like 'Spontanzauber', 'Hexerei', and '\u30a4\u30f3\u30b9\u30bf\u30f3\u30c8'; common prefixes include 'Cri', 'Cr\u00e9', 'Cre'."
+      },
+      "uuid": {
+        "short_description": "The \"uuid\" column in the \"foreign_data\" table stores a unique identifier for cards, serving as a foreign key that references \"cards.uuid\".",
+        "long_description": "The \"uuid\" column in the \"foreign_data\" table stores a unique identifier for cards, serving as a foreign key that references \"cards.uuid\". No NULL values; 34,056 distinct values; always 36 characters long, consisting of letters, digits, and hyphens in UUID format (e.g., 'fffa4546-e7ac-5291-b878-2e66ea1b1dfa')."
+      }
+    }
+  },
+  {
+    "table_name": "legalities",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the unique primary key for the legalities table, identifying each specific legality entry.",
+        "long_description": "The id column serves as the unique primary key for the legalities table, identifying each specific legality entry. PRIMARY KEY; no NULLs; all values are unique and numeric, ranging from 1 to 427,907."
+      },
+      "format": {
+        "short_description": "The format column specifies the game or play format (e.g., vintage, modern) relevant to a legal ruling or status within the legalities table. It categorizes different rule sets or contexts for game play.",
+        "long_description": "The format column specifies the game or play format (e.g., vintage, modern) relevant to a legal ruling or status within the legalities table. It categorizes different rule sets or contexts for game play. No NULLs; 15 distinct values; all values are alphabetic strings such as 'vintage', 'legacy', 'commander', 'duel', and 'modern'."
+      },
+      "status": {
+        "short_description": "The status column indicates the legality of an item (e.g., a card) within the legalities table, specifying whether it is permitted, banned, or restricted for use.",
+        "long_description": "The status column indicates the legality of an item (e.g., a card) within the legalities table, specifying whether it is permitted, banned, or restricted for use. No NULLs; only 3 distinct text values: 'Legal', 'Banned', 'Restricted'; values contain only letters."
+      },
+      "uuid": {
+        "short_description": "The uuid column uniquely identifies a card within the legalities table by referencing the cards.uuid field. It stores standard 36-character UUIDs.",
+        "long_description": "The uuid column uniquely identifies a card within the legalities table by referencing the cards.uuid field. It stores standard 36-character UUIDs. No NULLs; 55,608 distinct values; always 36-character alphanumeric UUID strings, such as 'fed8bfd4-eea9-5466-acf5-0421c83789fa'"
+      }
+    }
+  },
+  {
+    "table_name": "sets",
+    "columns": {
+      "id": {
+        "short_description": "The \"id\" column serves as the primary key for the \"sets\" table, uniquely identifying each set with an integer.",
+        "long_description": "The \"id\" column serves as the primary key for the \"sets\" table, uniquely identifying each set with an integer. No NULLs; unique integers ranging from 1 to 551; numeric only; PRIMARY KEY."
+      },
+      "baseSetSize": {
+        "short_description": "The baseSetSize column indicates the official number of cards in a given Magic: The Gathering set, typically referring to the core card count excluding extra cards. This is an integer value for each set.",
+        "long_description": "The baseSetSize column indicates the official number of cards in a given Magic: The Gathering set, typically referring to the core card count excluding extra cards. This is an integer value for each set. No NULL values; 166 distinct integer values ranging from 0 to 1694; numeric only."
+      },
+      "block": {
+        "short_description": "The block column categorizes Magic: The Gathering card sets into larger thematic or release groupings, providing a real-world context for how sets are related.",
+        "long_description": "The block column categorizes Magic: The Gathering card sets into larger thematic or release groupings, providing a real-world context for how sets are related. Approximately 50% NULLs (279 of 551 records); 33 distinct text values; values contain only letters and range from 8 to 18 characters; common examples include 'Core Set', 'Judge Gift Cards', and 'Commander'."
+      },
+      "booster": {
+        "short_description": "The booster column contains structured data, typically JSON, that specifies the contents and probabilities of booster packs available for a given Magic: The Gathering set.",
+        "long_description": "The booster column contains structured data, typically JSON, that specifies the contents and probabilities of booster packs available for a given Magic: The Gathering set. Approximately 75% of records are NULL. Non-NULL values are TEXT strings that appear to be JSON structures, but are always exactly 255 characters long, suggesting truncation if the full JSON is larger. There are 85 distinct booster configurations, often starting with '{''default':' or '{''a'."
+      },
+      "code": {
+        "short_description": "The code column stores a unique 3-character alphanumeric identifier for each Magic: The Gathering set.",
+        "long_description": "The code column stores a unique 3-character alphanumeric identifier for each Magic: The Gathering set. No NULLs; all values are unique, 3 characters long, and contain letters and digits (e.g., '10E', 'ZNR', 'PAL')."
+      },
+      "isFoilOnly": {
+        "short_description": "The isFoilOnly column is a boolean flag indicating whether a Magic: The Gathering set is exclusively available in foil. It helps differentiate sets that only contain foil cards from those that also include non-foil cards.",
+        "long_description": "The isFoilOnly column is a boolean flag indicating whether a Magic: The Gathering set is exclusively available in foil. It helps differentiate sets that only contain foil cards from those that also include non-foil cards. No NULLs; acts as a boolean flag, accepting only the integer values 0 or 1; always a single numeric character."
+      },
+      "isForeignOnly": {
+        "short_description": "The isForeignOnly column indicates whether a Magic: The Gathering set was released only in foreign markets.",
+        "long_description": "The isForeignOnly column indicates whether a Magic: The Gathering set was released only in foreign markets. No NULLs; behaves as a boolean flag, only values are 0 (false) or 1 (true); always a single-digit numeric."
+      },
+      "isNonFoilOnly": {
+        "short_description": "The isNonFoilOnly column indicates whether a given set contains only non-foil cards, serving as a boolean flag.",
+        "long_description": "The isNonFoilOnly column indicates whether a given set contains only non-foil cards, serving as a boolean flag. No NULL values; behaves as a boolean flag with only 0 or 1 allowed; values are single-digit numbers."
+      },
+      "isOnlineOnly": {
+        "short_description": "The isOnlineOnly column is a boolean flag indicating whether a set is exclusively available in online-only versions. It is part of the sets table.",
+        "long_description": "The isOnlineOnly column is a boolean flag indicating whether a set is exclusively available in online-only versions. It is part of the sets table. No NULLs; behaves as a boolean flag with only two possible integer values: 0 (false) or 1 (true)."
+      },
+      "isPartialPreview": {
+        "short_description": "The isPartialPreview column in the sets table indicates whether a given set is available only as a partial preview (1) or as a full release (0).",
+        "long_description": "The isPartialPreview column in the sets table indicates whether a given set is available only as a partial preview (1) or as a full release (0). No NULL values; behaves as a boolean flag with only 0 or 1 as possible integer values; single-digit numeric."
+      },
+      "keyruneCode": {
+        "short_description": "The keyruneCode column stores a unique alphanumeric code for each Magic: The Gathering set, often used for identifying and visually representing the set's symbol.",
+        "long_description": "The keyruneCode column stores a unique alphanumeric code for each Magic: The Gathering set, often used for identifying and visually representing the set's symbol. No NULLs; 249 distinct values ranging from '10E' to 'ZNR'; values consist of letters and digits, with common prefixes like 'PME', 'DEF', 'DCI'."
+      },
+      "mcmId": {
+        "short_description": "The mcmId column stores a unique integer identifier for sets in the Magic: The Gathering trading card game, referencing their ID on Magic Card Market (MCM).",
+        "long_description": "The mcmId column stores a unique integer identifier for sets in the Magic: The Gathering trading card game, referencing their ID on Magic Card Market (MCM). Approx. 63.5% NULLs; all non-NULL values are unique integers ranging from 4 to 3660."
+      },
+      "mcmIdExtras": {
+        "short_description": "The mcmIdExtras column provides a secondary integer identifier for Magic Card Market (MCM) sets, likely used for special cases or related entries not covered by the primary mcmId.",
+        "long_description": "The mcmIdExtras column provides a secondary integer identifier for Magic Card Market (MCM) sets, likely used for special cases or related entries not covered by the primary mcmId. Roughly 98% NULL; when present, unique 4-digit numeric integers ranging from 2371 to 3680; examples include 3680, 3474."
+      },
+      "mcmName": {
+        "short_description": "The mcmName column stores the name of a set as it is known on the Magic Card Market (MCM) platform, providing an alternative identifier.",
+        "long_description": "The mcmName column stores the name of a set as it is known on the Magic Card Market (MCM) platform, providing an alternative identifier. Highly nullable (~63.5% NULLs); all non-NULL values are unique text strings (8-27 characters long); contains letters and digits; common prefixes: 'Due', 'Com', 'Fro'."
+      },
+      "mtgoCode": {
+        "short_description": "The mtgoCode column stores the unique three-character code used to identify a Magic: The Gathering Online (MTGO) set, correlating it to a physical Magic: The Gathering set.",
+        "long_description": "The mtgoCode column stores the unique three-character code used to identify a Magic: The Gathering Online (MTGO) set, correlating it to a physical Magic: The Gathering set. Approximately 71% NULL; non-NULL values are unique, 3-character alphanumeric strings ranging from '10E' to 'ZNR', such as 'ZNR', 'ZEN', or 'XLN'."
+      },
+      "name": {
+        "short_description": "The name column stores the unique, official text name for each card set within the 'sets' table.",
+        "long_description": "The name column stores the unique, official text name for each card set within the 'sets' table. No NULLs; all values are unique text strings; lengths are 22-32 characters, containing letters and digits; common prefixes include 'Mag', 'Due', 'Jud'."
+      },
+      "parentCode": {
+        "short_description": "The parentCode column stores a three-character code that identifies the main or 'parent' set from which a given set is derived, often used for reprint sets or special releases.",
+        "long_description": "The parentCode column stores a three-character code that identifies the main or 'parent' set from which a given set is derived, often used for reprint sets or special releases. Approximately 72% of values are NULL. When present, values are unique, 3-character text codes consisting of letters and digits (e.g., '10E', 'ZNR', 'XLN'). There are 117 distinct non-NULL values."
+      },
+      "releaseDate": {
+        "short_description": "The releaseDate column stores the official launch date for each set, formatted as YYYY-MM-DD.",
+        "long_description": "The releaseDate column stores the official launch date for each set, formatted as YYYY-MM-DD. No NULLs; 342 distinct YYYY-MM-DD date values ranging from '1993-08-05' to '2021-03-19."
+      },
+      "tcgplayerGroupId": {
+        "short_description": "The tcgplayerGroupId column provides an integer identifier used by TCGplayer to group related Magic: The Gathering sets. It facilitates linking sets in this table to their corresponding product groups on TCGplayer.",
+        "long_description": "The tcgplayerGroupId column provides an integer identifier used by TCGplayer to group related Magic: The Gathering sets. It facilitates linking sets in this table to their corresponding product groups on TCGplayer. Approx. 53% NULLs (291 out of 551 records); 238 distinct non-NULL values; integers ranging from 1 to 2778."
+      },
+      "totalSetSize": {
+        "short_description": "The totalSetSize column indicates the complete number of cards released within a specific Magic: The Gathering set, including any special or bonus cards.",
+        "long_description": "The totalSetSize column indicates the complete number of cards released within a specific Magic: The Gathering set, including any special or bonus cards. No NULLs; 181 distinct integer values ranging from 0 to 1694; common values include 249, 143, and 165."
+      },
+      "type": {
+        "short_description": "The type column classifies each set by its category, such as 'promo' or 'expansion'.",
+        "long_description": "The type column classifies each set by its category, such as 'promo' or 'expansion'. No NULLs; 20 distinct values; text contains only letters; common examples include 'promo', 'expansion', 'box'."
+      }
+    }
+  },
+  {
+    "table_name": "set_translations",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the unique primary key for each translation entry within the set_translations table.",
+        "long_description": "The id column serves as the unique primary key for each translation entry within the set_translations table. No NULLs; unique integers ranging from 1 to 1210; numeric primary key."
+      },
+      "language": {
+        "short_description": "The language column specifies the language for a given set translation in the set_translations table.",
+        "long_description": "The language column specifies the language for a given set translation in the set_translations table. No NULL values; 10 distinct text values (6-19 chars, letters only); examples include 'Spanish', 'Russian', 'Portuguese (Brazil)'."
+      },
+      "setCode": {
+        "short_description": "The setCode column stores a unique three-character code that identifies a specific set, allowing translations to be linked to their respective sets.",
+        "long_description": "The setCode column stores a unique three-character code that identifies a specific set, allowing translations to be linked to their respective sets. No NULLs; 121 distinct, 3-character alphanumeric codes (e.g., 'WTH', 'WAR') ranging from '10E' to 'WTH'; references sets.code."
+      },
+      "translation": {
+        "short_description": "The translation column in the set_translations table stores the translated text for a specific set, associated with a language and set code.",
+        "long_description": "The translation column in the set_translations table stores the translated text for a specific set, associated with a language and set code. Approximately 19% of values are NULL; there are 504 distinct text values. Non-NULL values are strings 15\u201318 characters long, often starting with 'Fro', 'Com', or 'Con'."
+      }
+    }
+  },
+  {
+    "table_name": "rulings",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the unique primary key for the rulings table, providing a distinct integer identifier for each ruling record.",
+        "long_description": "The id column serves as the unique primary key for the rulings table, providing a distinct integer identifier for each ruling record. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 87769; numeric only."
+      },
+      "date": {
+        "short_description": "The date column records the specific date on which a ruling was issued, stored in 'YYYY-MM-DD' format.",
+        "long_description": "The date column records the specific date on which a ruling was issued, stored in 'YYYY-MM-DD' format. No NULL values; 109 distinct dates, ranging from '2004-10-04' to '2021-02-05'; always 10-character numeric 'YYYY-MM-DD' format."
+      },
+      "text": {
+        "short_description": "The text column in the rulings table stores the complete textual content for each individual ruling.",
+        "long_description": "The text column in the rulings table stores the complete textual content for each individual ruling. No NULLs; 19,593 distinct text values; lengths range from 169 to 255 characters; common prefixes include 'If ', 'The', 'You'."
+      },
+      "uuid": {
+        "short_description": "The uuid column serves as a foreign key linking each ruling to the unique UUID identifier of its corresponding card.",
+        "long_description": "The uuid column serves as a foreign key linking each ruling to the unique UUID identifier of its corresponding card. No NULL values; 26,141 distinct values; always 36-character alphanumeric strings (UUIDs), referencing cards.uuid; common prefixes include '270', 'eed'."
+      }
+    }
+  }
+]

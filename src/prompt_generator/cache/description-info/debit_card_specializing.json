@@ -1,0 +1,111 @@
+[
+  {
+    "table_name": "customers",
+    "columns": {
+      "CustomerID": {
+        "short_description": "CustomerID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are unique...",
+        "long_description": "CustomerID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are unique. Values range from '3' to '53314'. Values are always 1 characters long. Every value is numeric. Common prefixes include '486', '505', '485'."
+      },
+      "Segment": {
+        "short_description": "Segment - (TEXT). There are no NULL values in this column. There are 3 distinct values. Values range...",
+        "long_description": "Segment - (TEXT). There are no NULL values in this column. There are 3 distinct values. Values range from 'KAM' to 'SME'. Values include SME, LAM, KAM. Values are always 3 characters long. Every value contains only letters. Common prefixes include 'SME', 'LAM', 'KAM'."
+      },
+      "Currency": {
+        "short_description": "Currency - (TEXT). There are no NULL values in this column. This column behaves like a Boolean flag ...",
+        "long_description": "Currency - (TEXT). There are no NULL values in this column. This column behaves like a Boolean flag with values {CZK, EUR}. Values range from 'CZK' to 'EUR'. Values include CZK, EUR. Values are always 3 characters long. Every value contains only letters. Common prefixes include 'CZK', 'EUR'."
+      }
+    }
+  },
+  {
+    "table_name": "gasstations",
+    "columns": {
+      "GasStationID": {
+        "short_description": "GasStationID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are uniq...",
+        "long_description": "GasStationID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are unique. Values range from '44' to '5772'. Values are always 2 characters long. Every value is numeric. Common prefixes include '576', '575', '574'."
+      },
+      "ChainID": {
+        "short_description": "ChainID - (INTEGER). There are no NULL values in this column. There are 233 distinct values. Values ...",
+        "long_description": "ChainID - (INTEGER). There are no NULL values in this column. There are 233 distinct values. Values range from '1' to '290'. Common values include 3, 2, 33, 1, 4. Every value is numeric. Common prefixes include '130', '246', '190'."
+      },
+      "Country": {
+        "short_description": "Country - (TEXT). There are no NULL values in this column. This column behaves like a Boolean flag w...",
+        "long_description": "Country - (TEXT). There are no NULL values in this column. This column behaves like a Boolean flag with values {CZE, SVK}. Values range from 'CZE' to 'SVK'. Values include CZE, SVK. Values are always 3 characters long. Every value contains only letters. Common prefixes include 'CZE', 'SVK'."
+      },
+      "Segment": {
+        "short_description": "Segment - (TEXT). There are no NULL values in this column. There are 5 distinct values. Values inclu...",
+        "long_description": "Segment - (TEXT). There are no NULL values in this column. There are 5 distinct values. Values include Other, Premium, Noname, Value for money, Discount. Lengths range from 5 to 15 characters (avg 6.9). Every value contains only letters. Common prefixes include 'Oth', 'Pre', 'Non'."
+      }
+    }
+  },
+  {
+    "table_name": "products",
+    "columns": {
+      "ProductID": {
+        "short_description": "ProductID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are unique....",
+        "long_description": "ProductID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are unique. Values range from '1' to '630'. Values are always 1 characters long. Every value is numeric. Common prefixes include '630', '605', '604'."
+      },
+      "Description": {
+        "short_description": "Description - (TEXT). There are no NULL values in this column. There are 529 distinct values. Length...",
+        "long_description": "Description - (TEXT). There are no NULL values in this column. There are 529 distinct values. Lengths range from 12 to 17 characters (avg 17.4). Common prefixes include 'Tol', 'Ser', 'Par'."
+      }
+    }
+  },
+  {
+    "table_name": "transactions_1k",
+    "columns": {
+      "TransactionID": {
+        "short_description": "TransactionID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are uni...",
+        "long_description": "TransactionID - (INTEGER) - PRIMARY KEY. There are no NULL values in this column. All values are unique. Values range from '1' to '1000'. Values are always 1 characters long. Every value is numeric. Common prefixes include '100', '999', '998'."
+      },
+      "Date": {
+        "short_description": "Date - (DATE). There are no NULL values in this column. There are 4 distinct values. Date values ran...",
+        "long_description": "Date - (DATE). There are no NULL values in this column. There are 4 distinct values. Date values range from '2012-08-23' to '2012-08-26'. Values include 2012-08-24, 2012-08-25, 2012-08-26, 2012-08-23. Values are always 10 characters long. Every value is numeric."
+      },
+      "Time": {
+        "short_description": "Time - (TEXT). There are no NULL values in this column. There are 599 distinct values. Values range ...",
+        "long_description": "Time - (TEXT). There are no NULL values in this column. There are 599 distinct values. Values range from '00:07:00' to '23:20:00'. Values are always 8 characters long. Every value is numeric. Common prefixes include '08:', '09:', '14:'."
+      },
+      "CustomerID": {
+        "short_description": "CustomerID - (INTEGER). There are no NULL values in this column. There are 517 distinct values. Valu...",
+        "long_description": "CustomerID - (INTEGER). There are no NULL values in this column. There are 517 distinct values. Values range from '96' to '49838'. Every value is numeric. Common prefixes include '191', '308', '315'."
+      },
+      "CardID": {
+        "short_description": "CardID - (INTEGER). There are no NULL values in this column. There are 902 distinct values. Values r...",
+        "long_description": "CardID - (INTEGER). There are no NULL values in this column. There are 902 distinct values. Values range from '26228' to '775970'. Values are always 6 characters long. Every value is numeric. Common prefixes include '726', '735', '510'."
+      },
+      "GasStationID": {
+        "short_description": "GasStationID - (INTEGER). There are no NULL values in this column. There are 437 distinct values. Va...",
+        "long_description": "GasStationID - (INTEGER). There are no NULL values in this column. There are 437 distinct values. Values range from '48' to '5481'. Every value is numeric. Common prefixes include '339', '115', '530'."
+      },
+      "ProductID": {
+        "short_description": "ProductID - (INTEGER). There are no NULL values in this column. There are 28 distinct values. Values...",
+        "long_description": "ProductID - (INTEGER). There are no NULL values in this column. There are 28 distinct values. Values range from '2' to '352'. Common values include 2, 5, 317, 15, 9. Every value is numeric. Common prefixes include '317', '322', '341'."
+      },
+      "Amount": {
+        "short_description": "Amount - (INTEGER). There are no NULL values in this column. There are 83 distinct values. Values ra...",
+        "long_description": "Amount - (INTEGER). There are no NULL values in this column. There are 83 distinct values. Values range from '0' to '264'. Common values include 0, 5, 25, 1, 4. Every value is numeric. Common prefixes include '101', '264', '154'."
+      },
+      "Price": {
+        "short_description": "Price - (REAL). There are no NULL values in this column. There are 930 distinct values. Values range...",
+        "long_description": "Price - (REAL). There are no NULL values in this column. There are 930 distinct values. Values range from '1.76' to '5762.49'. Every value is numeric. Common prefixes include '16.', '123', '43.'."
+      }
+    }
+  },
+  {
+    "table_name": "yearmonth",
+    "columns": {
+      "CustomerID": {
+        "short_description": "CustomerID - (INTEGER) - PRIMARY KEY - references customers.None. There are no NULL values in this c...",
+        "long_description": "CustomerID - (INTEGER) - PRIMARY KEY - references customers.None. There are no NULL values in this column. There are 30566 distinct values. Values range from '5' to '52353'. Common values include 46987, 45554, 45354, 45348, 44480. Values are always 5 characters long. Every value is numeric. Common prefixes include '471', '305', '337'."
+      },
+      "Date": {
+        "short_description": "Date - (TEXT) - PRIMARY KEY. There are no NULL values in this column. There are 21 distinct values. ...",
+        "long_description": "Date - (TEXT) - PRIMARY KEY. There are no NULL values in this column. There are 21 distinct values. Values range from '201112' to '201311'. Common values include 201305, 201304, 201306, 201307, 201303. Values are always 6 characters long. Every value is numeric."
+      },
+      "Consumption": {
+        "short_description": "Consumption - (REAL). There are no NULL values in this column. There are 279091 distinct values. Val...",
+        "long_description": "Consumption - (REAL). There are no NULL values in this column. There are 279091 distinct values. Values range from '-582092.86' to '2052187.11'. Common prefixes include '109', '104', '101'."
+      }
+    }
+  }
+]

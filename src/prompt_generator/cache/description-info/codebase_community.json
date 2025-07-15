@@ -1,0 +1,326 @@
+[
+  {
+    "table_name": "badges",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column is the unique primary key for each badge entry in the 'badges' table.",
+        "long_description": "The Id column is the unique primary key for each badge entry in the 'badges' table. PRIMARY KEY; no NULLs; all values are unique; numeric values ranging from 1 to 92,240."
+      },
+      "UserId": {
+        "short_description": "The UserId column identifies the user who earned a specific badge, referencing the user's unique ID from the `users` table.",
+        "long_description": "The UserId column identifies the user who earned a specific badge, referencing the user's unique ID from the `users` table. No NULLs; 25,078 distinct numeric integers ranging from 2 to 55,746; acts as a foreign key to `users.Id`."
+      },
+      "Name": {
+        "short_description": "The Name column identifies the specific name of a badge awarded to a user, such as 'Student' or 'Editor'.",
+        "long_description": "The Name column identifies the specific name of a badge awarded to a user, such as 'Student' or 'Editor'. No NULLs; 153 distinct values; values are text containing only letters, e.g., 'Student', 'Supporter', 'Altruist'."
+      },
+      "Date": {
+        "short_description": "The Date column records the exact date and time a badge was awarded to a user.",
+        "long_description": "The Date column records the exact date and time a badge was awarded to a user. No NULLs; 65586 distinct DATETIME values, always 21 characters long and numeric; dates range from '2010-07-19 19:39:07.0' to '2014-09-14 02:31:28.0'."
+      }
+    }
+  },
+  {
+    "table_name": "comments",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column serves as the unique primary key, assigning a distinct integer identifier to each comment recorded in the table.",
+        "long_description": "The Id column serves as the unique primary key, assigning a distinct integer identifier to each comment recorded in the table. PRIMARY KEY; no NULLs; unique integers spanning from 1 to 221,292; numeric values only."
+      },
+      "PostId": {
+        "short_description": "The PostId column in the 'comments' table identifies the specific post to which each comment belongs, referencing the 'Id' column in the 'posts' table.",
+        "long_description": "The PostId column in the 'comments' table identifies the specific post to which each comment belongs, referencing the 'Id' column in the 'posts' table. No NULLs; 53,416 distinct integer values ranging from 1 to 115,376; numeric only; references posts.Id."
+      },
+      "Score": {
+        "short_description": "The Score column represents the numerical rating or upvote count for a comment in the comments table.",
+        "long_description": "The Score column represents the numerical rating or upvote count for a comment in the comments table. No NULLs; 36 distinct integers ranging from 0 to 90; common values include 0, 1, 2, 3, 4."
+      },
+      "Text": {
+        "short_description": "The Text column stores the actual content of each comment made on posts.",
+        "long_description": "The Text column stores the actual content of each comment made on posts. No NULLs; 173,644 distinct values; text length ranges from 20 to 205 characters, often starting with 'Tha', 'The', or 'You'."
+      },
+      "CreationDate": {
+        "short_description": "The CreationDate column records the exact date and time when a comment was created, in 'YYYY-MM-DD HH:MM:SS.0' format.",
+        "long_description": "The CreationDate column records the exact date and time when a comment was created, in 'YYYY-MM-DD HH:MM:SS.0' format. No NULLs; 174,100 distinct date-time values ranging from '2009-02-02 14:45:19.0' to '2014-09-14 02:04:27.0'; always 21 characters long and numeric."
+      },
+      "UserId": {
+        "short_description": "The UserId column identifies the user who made a specific comment, serving as a foreign key reference to the Id column in the users table. It stores integer values.",
+        "long_description": "The UserId column identifies the user who made a specific comment, serving as a foreign key reference to the Id column in the users table. It stores integer values. Approx. 1.6% NULLs; 13647 distinct integer values ranging from 3 to 55746; numeric only; common values include 919, 805."
+      },
+      "UserDisplayName": {
+        "short_description": "The UserDisplayName column stores the display name of the user who posted a comment. This field is frequently null, indicating that many comments are associated with anonymous or deleted users.",
+        "long_description": "The UserDisplayName column stores the display name of the user who posted a comment. This field is frequently null, indicating that many comments are associated with anonymous or deleted users. \u224898% NULL; 926 distinct text values when present; examples include 'user10525', 'DBR', '0xA3', with diverse character sets."
+      }
+    }
+  },
+  {
+    "table_name": "postHistory",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column provides a unique integer identifier for each entry in the postHistory table, serving as its primary key.",
+        "long_description": "The Id column provides a unique integer identifier for each entry in the postHistory table, serving as its primary key. No NULLs; primary key; all values are unique integers ranging from 1 to 386,848; numeric only."
+      },
+      "PostHistoryTypeId": {
+        "short_description": "The PostHistoryTypeId column categorizes the type of historical event recorded for a post within the postHistory table, using an integer identifier.",
+        "long_description": "The PostHistoryTypeId column categorizes the type of historical event recorded for a post within the postHistory table, using an integer identifier. No NULLs; 25 distinct integer values ranging from 1 to 38 (e.g., 1, 2, 3, 4, 5); always single-digit numeric."
+      },
+      "PostId": {
+        "short_description": "The PostId column identifies the post to which a history entry in the postHistory table belongs, referencing the posts.Id field.",
+        "long_description": "The PostId column identifies the post to which a history entry in the postHistory table belongs, referencing the posts.Id field. No NULLs; 91,976 distinct numeric values ranging from 1 to 115,378; references posts.Id."
+      },
+      "RevisionGUID": {
+        "short_description": "The RevisionGUID column serves as a unique 36-character identifier for each specific revision record within the postHistory table.",
+        "long_description": "The RevisionGUID column serves as a unique 36-character identifier for each specific revision record within the postHistory table. No NULLs; 193,951 distinct values; always 36-character text containing letters and digits; common prefixes include '000', '233', 'd6e'."
+      },
+      "CreationDate": {
+        "short_description": "The CreationDate column records the exact date and time when a specific historical change or event related to a post occurred in the postHistory table.",
+        "long_description": "The CreationDate column records the exact date and time when a specific historical change or event related to a post occurred in the postHistory table. No NULLs; 189,959 distinct DATETIME values; ranges from '2009-02-02 14:21:12.0' to '2014-09-14 02:54:13.0'; fixed 21-character length, numeric, like 'YYYY-MM-DD HH:MM:SS.0'."
+      },
+      "UserId": {
+        "short_description": "The UserId column identifies the user who performed a historical action recorded in the postHistory table, referencing the Id from the users table.",
+        "long_description": "The UserId column identifies the user who performed a historical action recorded in the postHistory table, referencing the Id from the users table. \u22487% NULL; 22,107 distinct integer values ranging from -1 to 55,746; references users.Id; common values include 7290, 919, 805."
+      },
+      "Text": {
+        "short_description": "The Text column in postHistory stores a short string that describes a specific event or content change associated with a post's revision history.",
+        "long_description": "The Text column in postHistory stores a short string that describes a specific event or content change associated with a post's revision history. No NULLs; 254,564 distinct text values; lengths range from 0 to 46 characters; common prefixes include 'I h', 'I a', 'The'."
+      },
+      "Comment": {
+        "short_description": "The Comment column in the postHistory table provides a short descriptive note for various post history events, often indicating the type of change made.",
+        "long_description": "The Comment column in the postHistory table provides a short descriptive note for various post history events, often indicating the type of change made. No NULLs; 43,353 distinct text values; lengths 0\u201326 characters; common values include 'edited title', 'edited tags', and 'added X characters in body'."
+      },
+      "UserDisplayName": {
+        "short_description": "The UserDisplayName column stores the display name of the user associated with a post history event, linking to the user's profile.",
+        "long_description": "The UserDisplayName column stores the display name of the user associated with a post history event, linking to the user's profile. No NULLs; TEXT data type with 1161 distinct values; common examples include 'user10525' and 'user28'."
+      }
+    }
+  },
+  {
+    "table_name": "postLinks",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column gives each post-to-post link a unique integer identifier.",
+        "long_description": "The Id column gives each post-to-post link a unique integer identifier. No NULLs; unique integers ranging from 108 to 3,356,789; numeric only."
+      },
+      "CreationDate": {
+        "short_description": "The CreationDate column stores the exact date and time a post-to-post link was created, formatted as a 21-character datetime string.",
+        "long_description": "The CreationDate column stores the exact date and time a post-to-post link was created, formatted as a 21-character datetime string. No NULLs; 9,450 distinct datetime values; ranges from '2010-07-21 14:47:33.0' to '2014-09-13 20:54:31.0'; values are always 21 characters long and numeric."
+      },
+      "PostId": {
+        "short_description": "The PostId column identifies one of the two posts involved in a link within the postLinks table, serving as a foreign key referencing the Id column in the posts table.",
+        "long_description": "The PostId column identifies one of the two posts involved in a link within the postLinks table, serving as a foreign key referencing the Id column in the posts table. No NULL values; 7,604 distinct integers ranging from 4 to 115,360; numeric only."
+      },
+      "RelatedPostId": {
+        "short_description": "The RelatedPostId column stores the integer ID of a post that is linked or related to another post within the 'postLinks' table, serving as a foreign key to the 'posts' table.",
+        "long_description": "The RelatedPostId column stores the integer ID of a post that is linked or related to another post within the 'postLinks' table, serving as a foreign key to the 'posts' table. No NULLs; 5,177 distinct integer values ranging from 1 to 115,163; numeric only and references posts.Id."
+      },
+      "LinkTypeId": {
+        "short_description": "The LinkTypeId column indicates the type of relationship between two posts, behaving as an integer flag.",
+        "long_description": "The LinkTypeId column indicates the type of relationship between two posts, behaving as an integer flag. No NULLs; accepts only integer values 1 or 3; always 1 character long."
+      }
+    }
+  },
+  {
+    "table_name": "posts",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column serves as the primary key, uniquely identifying each post within the 'posts' table.",
+        "long_description": "The Id column serves as the primary key, uniquely identifying each post within the 'posts' table. No NULLs; unique integers ranging from 1 to 115,378; numeric only; primary key."
+      },
+      "PostTypeId": {
+        "short_description": "The PostTypeId column categorizes each entry in the 'posts' table by the type of content it represents, such as a question or an answer.",
+        "long_description": "The PostTypeId column categorizes each entry in the 'posts' table by the type of content it represents, such as a question or an answer. No NULLs; an integer-based enumerated type with 7 distinct values (1-7), including 1, 2, 4, 5, 6; always a single digit."
+      },
+      "AcceptedAnswerId": {
+        "short_description": "The AcceptedAnswerId column stores the Id of the post that was accepted as the answer to a question. This column establishes a link from a question post to its designated answer post within the 'posts' table.",
+        "long_description": "The AcceptedAnswerId column stores the Id of the post that was accepted as the answer to a question. This column establishes a link from a question post to its designated answer post within the 'posts' table. Approximately 84% of records are NULL. When not NULL, values are unique, numeric integers ranging from 5 to 115345, always 6 characters long. These values serve as foreign keys, referencing 'posts.Id'."
+      },
+      "CreaionDate": {
+        "short_description": "The CreaionDate column records the exact date and time when a post was created.",
+        "long_description": "The CreaionDate column records the exact date and time when a post was created. No NULLs; 91,255 distinct datetime values ranging from '2009-02-02 14:21:12.0' to '2014-09-14 02:09:23.0'; values are always 21 characters long, numeric, and commonly start with '200' or '201'."
+      },
+      "Score": {
+        "short_description": "The Score column indicates the net score of a post, calculated from upvotes and downvotes, representing its overall community rating.",
+        "long_description": "The Score column indicates the net score of a post, calculated from upvotes and downvotes, representing its overall community rating. No NULL values; 130 distinct integer values ranging from -19 to 192; common values include 0, 1, 2, 3, and 4."
+      },
+      "ViewCount": {
+        "short_description": "The ViewCount column stores the total number of times a post has been viewed, indicating its popularity on the site.",
+        "long_description": "The ViewCount column stores the total number of times a post has been viewed, indicating its popularity on the site. Approximately 53% of records are NULL; contains 3,714 distinct integer values ranging from 1 to 175,495. Common values include 31, 38, 27, 37."
+      },
+      "Body": {
+        "short_description": "The Body column stores the full HTML content of each post.",
+        "long_description": "The Body column stores the full HTML content of each post. 220 NULLs (\u22480.2%); text length 129\u20131374 chars; typically starts with an HTML tag like <p>."
+      },
+      "OwnerUserId": {
+        "short_description": "The OwnerUserId column identifies the user who created or owns a given post, acting as a foreign key to the users.Id table.",
+        "long_description": "The OwnerUserId column identifies the user who created or owns a given post, acting as a foreign key to the users.Id table. Approximately 1.5% NULLs; 21,979 distinct integer values ranging from -1 (likely an anonymous or system owner) to 55,746; references users.Id."
+      },
+      "LasActivityDate": {
+        "short_description": "The LasActivityDate column records the timestamp of the most recent activity on a post, such as an edit or a new comment. These are precise datetime values.",
+        "long_description": "The LasActivityDate column records the timestamp of the most recent activity on a post, such as an edit or a new comment. These are precise datetime values. No NULLs; 72,647 distinct datetime values; range from '2009-02-02 14:24:31.0' to '2014-09-14 02:54:13.0'; always 21 characters long and numeric."
+      },
+      "Title": {
+        "short_description": "The Title column contains the concise textual heading for each post, summarizing its content.",
+        "long_description": "The Title column contains the concise textual heading for each post, summarizing its content. Approximately 53% NULL values; 42877 distinct titles when present; text length ranges from 22 to 106 characters; common prefixes include 'How', 'Wha', and 'Is '."
+      },
+      "Tags": {
+        "short_description": "The Tags column stores one or more topic tags for a post, each surrounded by angle brackets.",
+        "long_description": "The Tags column stores one or more topic tags for a post, each surrounded by angle brackets. \u224853 % NULL; distinct tag strings, 3\u201320 chars; examples include '<reactjs>', '<machine-learning>'."
+      },
+      "AnswerCount": {
+        "short_description": "The AnswerCount column indicates how many answers a specific post, typically a question, has received. It stores this count as an integer.",
+        "long_description": "The AnswerCount column indicates how many answers a specific post, typically a question, has received. It stores this count as an integer. Approximately 53% NULL; 31 distinct integer values ranging from 0 to 136; common values are 0, 1, 2, 3."
+      },
+      "CommentCount": {
+        "short_description": "The CommentCount column indicates the total number of comments associated with a specific post, providing a numerical measure of engagement for each post in the posts table.",
+        "long_description": "The CommentCount column indicates the total number of comments associated with a specific post, providing a numerical measure of engagement for each post in the posts table. No NULL values; 39 distinct integer values ranging from 0 to 45; common values include 0, 1, 2, 3, 4; always numeric."
+      },
+      "FavoriteCount": {
+        "short_description": "The FavoriteCount column indicates the total number of times a post has been added to a user's favorites list.",
+        "long_description": "The FavoriteCount column indicates the total number of times a post has been added to a user's favorites list. Approximately 86% NULL; when present, contains 77 distinct integer values ranging from 0 to 233, with common values being 0, 1, 2, and 3."
+      },
+      "LastEditorUserId": {
+        "short_description": "The LastEditorUserId column stores the integer ID of the user who last edited a post, referencing the Id column in the users table.",
+        "long_description": "The LastEditorUserId column stores the integer ID of the user who last edited a post, referencing the Id column in the users table. Approximately 51.5% NULLs; when present, it's an integer foreign key to users.Id, with values ranging from -1 to 55733."
+      },
+      "LastEditDate": {
+        "short_description": "The LastEditDate column records the specific date and time a post in the 'posts' table was last modified.",
+        "long_description": "The LastEditDate column records the specific date and time a post in the 'posts' table was last modified. About 51% NULL; date-time values range from '2010-07-19 19:21:15.0' to '2014-09-14 02:54:13.0', always 21 characters long and numeric."
+      },
+      "CommunityOwnedDate": {
+        "short_description": "The CommunityOwnedDate column indicates the specific date and time when a post transitions to community ownership.",
+        "long_description": "The CommunityOwnedDate column indicates the specific date and time when a post transitions to community ownership. Highly nullable (89,499 of 91,966 records are NULL); when present, values are DATETIME, ranging from '2010-07-19 19:13:28.0' to '2014-09-11 14:06:19.0', and are typically formatted as 'YYYY-MM-DD HH:MM:SS.0'."
+      },
+      "ParentId": {
+        "short_description": "The ParentId column links a post to its parent post by referencing the Id of another record within the \"posts\" table itself.",
+        "long_description": "The ParentId column links a post to its parent post by referencing the Id of another record within the \"posts\" table itself. Approximately 48% of values are NULL; non-NULL values are integers ranging from 1 to 115,375, serving as a foreign key to \"posts.Id\"."
+      },
+      "ClosedDate": {
+        "short_description": "The ClosedDate column records the exact date and time a post in the 'posts' table was closed.",
+        "long_description": "The ClosedDate column records the exact date and time a post in the 'posts' table was closed. ~98% NULL; non-NULL values are unique DATETIME strings, 21 characters long (YYYY-MM-DD HH:MI:SS.0 format), ranging from 2010-07-19 to 2014-09-13."
+      },
+      "OwnerDisplayName": {
+        "short_description": "The OwnerDisplayName column stores a text string representing the display name of the post's owner, typically used when an explicit OwnerUserId is not available.",
+        "long_description": "The OwnerDisplayName column stores a text string representing the display name of the post's owner, typically used when an explicit OwnerUserId is not available. Nearly 97% NULL; when present, it's a text string with 1,613 distinct values, often generic placeholder names like 'user28' or 'user25658'."
+      },
+      "LastEditorDisplayName": {
+        "short_description": "The LastEditorDisplayName column stores the textual display name of the user who performed the most recent edit on a post.",
+        "long_description": "The LastEditorDisplayName column stores the textual display name of the user who performed the most recent edit on a post. Highly nullable (approx 99.5% NULL); only 59 distinct non-NULL text values, which are strings of letters and digits like 'user10525' or 'DBR'."
+      }
+    }
+  },
+  {
+    "table_name": "tags",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column provides a unique integer identifier for each record in the tags table.",
+        "long_description": "The Id column provides a unique integer identifier for each record in the tags table. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 1869; numeric only."
+      },
+      "TagName": {
+        "short_description": "The TagName column stores the unique text name for each tag in the 'tags' table, serving as its primary identifier.",
+        "long_description": "The TagName column stores the unique text name for each tag in the 'tags' table, serving as its primary identifier. No NULL values; all values are unique text strings containing letters and digits, ranging from '2sls' to 'zipf'; common prefixes include 'con', 'mul', 'sta'."
+      },
+      "Count": {
+        "short_description": "The Count column indicates the number of times a specific tag (from the tags table) has been associated with posts.",
+        "long_description": "The Count column indicates the number of times a specific tag (from the tags table) has been associated with posts. No NULL values; numeric integers ranging from 1 to 7,244; 272 distinct values."
+      },
+      "ExcerptPostId": {
+        "short_description": "The ExcerptPostId column stores the unique integer identifier of the Stack Overflow post that serves as a short excerpt for a specific tag.",
+        "long_description": "The ExcerptPostId column stores the unique integer identifier of the Stack Overflow post that serves as a short excerpt for a specific tag. ~42% NULL; unique integers ranging from 2331 to 114058; always 6-digit numeric values referencing posts.Id."
+      },
+      "WikiPostId": {
+        "short_description": "The WikiPostId column uniquely identifies a wiki post that provides a detailed description or explanation for the associated tag.",
+        "long_description": "The WikiPostId column uniquely identifies a wiki post that provides a detailed description or explanation for the associated tag. ~42% NULL; all non-NULL values are unique, 6-character numeric integers ranging from 2254 to 114057."
+      }
+    }
+  },
+  {
+    "table_name": "users",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column serves as the primary key for the 'users' table, uniquely identifying each user with an integer value.",
+        "long_description": "The Id column serves as the primary key for the 'users' table, uniquely identifying each user with an integer value. Primary Key; No NULLs; all unique integers from -1 to 55747."
+      },
+      "Reputation": {
+        "short_description": "The Reputation column stores an integer value representing a user's reputation score within the platform.",
+        "long_description": "The Reputation column stores an integer value representing a user's reputation score within the platform. No NULLs; 965 distinct integers ranging from 1 to 87,393; common values include 1, 101, 6."
+      },
+      "CreationDate": {
+        "short_description": "The CreationDate column records the exact date and time when a user account was created within the 'users' table.",
+        "long_description": "The CreationDate column records the exact date and time when a user account was created within the 'users' table. No NULL values; contains 40,315 distinct datetime values ranging from '2010-07-19 06:55:26.0' to '2014-09-14 01:01:44.0', always 21 characters long."
+      },
+      "DisplayName": {
+        "short_description": "The DisplayName column stores the chosen public name or handle for each user in the 'users' table.",
+        "long_description": "The DisplayName column stores the chosen public name or handle for each user in the 'users' table. No NULLs; 35,644 distinct text values; common prefixes include 'use', 'Mar', 'And'."
+      },
+      "LastAccessDate": {
+        "short_description": "The LastAccessDate column indicates the most recent date and time a user accessed the site, providing insight into user activity.",
+        "long_description": "The LastAccessDate column indicates the most recent date and time a user accessed the site, providing insight into user activity. No NULLs; 40,287 distinct datetime values ranging from '2010-07-19 06:55:26.0' to '2014-09-14 03:05:57.0'; always 21 characters long."
+      },
+      "WebsiteUrl": {
+        "short_description": "The WebsiteUrl column stores the URL of a user's personal website or online presence.",
+        "long_description": "The WebsiteUrl column stores the URL of a user's personal website or online presence. ~80% NULL; 7,787 distinct text values; lengths 10\u201321 characters; common values include \"http://none\", \"http://www.google.com\", \"http://N/A\"; values often start with \"http\" or \"Htt\"."
+      },
+      "Location": {
+        "short_description": "The Location column stores the general geographic location provided by a user in their profile.",
+        "long_description": "The Location column stores the general geographic location provided by a user in their profile. ~71% NULL; 2464 distinct text values; lengths 7\u201322 chars; common examples: 'United States', 'London'."
+      },
+      "AboutMe": {
+        "short_description": "The AboutMe column contains a user's self-introduction or biography, providing personal details for their profile.",
+        "long_description": "The AboutMe column contains a user's self-introduction or biography, providing personal details for their profile. Approximately 77% are NULL values; there are 9140 distinct text values, averaging around 219 characters in length. Content often includes HTML formatting, indicated by common prefixes like '<p>' or '<ul>', but can also start with plain text like 'I\\'m'."
+      },
+      "Views": {
+        "short_description": "The Views column tracks the total number of times a user's profile has been viewed, storing this as an integer count.",
+        "long_description": "The Views column tracks the total number of times a user's profile has been viewed, storing this as an integer count. No NULL values; integers ranging from 0 to 20,932; numeric only; common values include 0, 1, 2, 3, 4."
+      },
+      "UpVotes": {
+        "short_description": "The UpVotes column stores the total number of upvotes a user has received on their contributions.",
+        "long_description": "The UpVotes column stores the total number of upvotes a user has received on their contributions. No NULLs; integer values ranging from 0 to 11,442; 332 distinct values; common values include 0, 1, 2, 3, 4."
+      },
+      "DownVotes": {
+        "short_description": "The DownVotes column records the total number of downvotes a user has received on their posts and content.",
+        "long_description": "The DownVotes column records the total number of downvotes a user has received on their posts and content. No NULLs; numeric integers ranging from 0 to 1920, with common values being 0, 1, 2, 3, 4."
+      },
+      "AccountId": {
+        "short_description": "The AccountId column provides a unique integer identifier for each user's account within the system.",
+        "long_description": "The AccountId column provides a unique integer identifier for each user's account within the system. No NULLs; all unique integers ranging from -1 to 5,027,354; values are always 7 characters long (when represented as a string); common prefixes are '509', '842', '510'."
+      },
+      "Age": {
+        "short_description": "The Age column stores the self-reported integer age of a user in the users table.",
+        "long_description": "The Age column stores the self-reported integer age of a user in the users table. Approx 79% NULL; 70 distinct integer values ranging from 13 to 94; common values are 25, 27, 28, 29."
+      },
+      "ProfileImageUrl": {
+        "short_description": "The ProfileImageUrl column stores the URL for a user's profile picture within the 'users' table.",
+        "long_description": "The ProfileImageUrl column stores the URL for a user's profile picture within the 'users' table. Approximately 59% NULL; 13,115 distinct text values; lengths range from 59 to 99 characters, containing letters and digits."
+      }
+    }
+  },
+  {
+    "table_name": "votes",
+    "columns": {
+      "Id": {
+        "short_description": "The Id column serves as the unique integer primary key, identifying each individual vote record in the 'votes' table.",
+        "long_description": "The Id column serves as the unique integer primary key, identifying each individual vote record in the 'votes' table. No NULLs; all values are unique integers ranging from 1 to 43,538; numeric only; common prefixes include '421', '246', '231'."
+      },
+      "PostId": {
+        "short_description": "The PostId column identifies the specific post to which each vote belongs, acting as a foreign key to the 'posts' table.",
+        "long_description": "The PostId column identifies the specific post to which each vote belongs, acting as a foreign key to the 'posts' table. No NULLs; 8,584 distinct numeric integers ranging from 1 to 16,921; references posts.Id."
+      },
+      "VoteTypeId": {
+        "short_description": "The VoteTypeId column categorizes the type of vote activity recorded in the 'votes' table, such as an upvote, downvote, or favorite, using integer codes.",
+        "long_description": "The VoteTypeId column categorizes the type of vote activity recorded in the 'votes' table, such as an upvote, downvote, or favorite, using integer codes. No NULLs; 10 distinct integer values ranging from 1 to 16; examples include 1, 2, 3, 5, 16."
+      },
+      "CreationDate": {
+        "short_description": "The CreationDate column records the specific date when a vote was cast or created, stored in 'YYYY-MM-DD' format.",
+        "long_description": "The CreationDate column records the specific date when a vote was cast or created, stored in 'YYYY-MM-DD' format. No NULLs; 287 distinct date values ranging from '2010-07-19' to '2011-05-01'; values are always 10-character 'YYYY-MM-DD' strings; common examples include '2010-07-20', '2010-07-27'."
+      },
+      "UserId": {
+        "short_description": "The UserId column in the votes table identifies the user who cast a specific vote, linking to the users.Id table.",
+        "long_description": "The UserId column in the votes table identifies the user who cast a specific vote, linking to the users.Id table. Highly nullable (~91% NULL); 509 distinct integer values from 5 to 11954; references users.Id. Examples include 253, 3911, 71."
+      },
+      "BountyAmount": {
+        "short_description": "The BountyAmount column stores the integer value of a bounty offered, likely associated with a specific vote or a related post.",
+        "long_description": "The BountyAmount column stores the integer value of a bounty offered, likely associated with a specific vote or a related post. Almost all values (38,829 out of 38,930) are NULL. When present, it's one of 6 distinct integers ranging from 0 to 200, with examples like 25, 50, 100, and 150."
+      }
+    }
+  }
+]

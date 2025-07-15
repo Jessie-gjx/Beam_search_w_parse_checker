@@ -1,0 +1,373 @@
+[
+  {
+    "table_name": "frpm",
+    "columns": {
+      "CDSCode": {
+        "short_description": "The CDSCode column serves as the primary key for the frpm table, uniquely identifying each school based on a 14-digit numeric code, and references the schools.CDSCode table.",
+        "long_description": "The CDSCode column serves as the primary key for the frpm table, uniquely identifying each school based on a 14-digit numeric code, and references the schools.CDSCode table. No NULLs; all values unique; 14-character numeric strings; ranges from '01100170109835' to '58727695838305'."
+      },
+      "Academic Year": {
+        "short_description": "The \"Academic Year\" column indicates the specific school year for which the data in the frpm table is relevant.",
+        "long_description": "The \"Academic Year\" column indicates the specific school year for which the data in the frpm table is relevant. No NULLs; the only value present is '2014-2015'; always a 9-character text string."
+      },
+      "County Code": {
+        "short_description": "The County Code column provides a unique two-digit numeric identifier for each county, complementing the 'County Name' field in the frpm table.",
+        "long_description": "The County Code column provides a unique two-digit numeric identifier for each county, complementing the 'County Name' field in the frpm table. No NULLs; 58 distinct values; two-digit numeric strings ranging from '01' to '58'; common examples include '19', '37'."
+      },
+      "District Code": {
+        "short_description": "The District Code identifies individual school districts in the frpm table, serving as a unique numeric identifier for each district.",
+        "long_description": "The District Code identifies individual school districts in the frpm table, serving as a unique numeric identifier for each district. No NULLs; 1012 distinct, 5-digit numeric integers ranging from '10017' to '76901'; common values include 64733, 68338."
+      },
+      "School Code": {
+        "short_description": "The School Code column provides a 7-character numeric identifier for each school in the frpm table, helping to uniquely identify and track school-specific data.",
+        "long_description": "The School Code column provides a 7-character numeric identifier for each school in the frpm table, helping to uniquely identify and track school-specific data. No NULLs; 9942 distinct, 7-character numeric values; ranges from '0000000' to '9010745'; common prefixes include '601', '603', '605'."
+      },
+      "County Name": {
+        "short_description": "The County Name column identifies the specific county in California where the school or district data in the frpm table is located. It stores the official name of each county.",
+        "long_description": "The County Name column identifies the specific county in California where the school or district data in the frpm table is located. It stores the official name of each county. No NULLs; 58 distinct values; text strings 6-14 characters long, containing only letters; examples include 'Los Angeles' and 'San Diego'."
+      },
+      "District Name": {
+        "short_description": "The District Name column provides the full name of the school district associated with the 'frpm' record.",
+        "long_description": "The District Name column provides the full name of the school district associated with the 'frpm' record. No NULLs; 1,000 distinct text values; 14-21 characters long, containing only letters; e.g., 'Los Angeles Unified', 'San Diego Unified'."
+      },
+      "School Name": {
+        "short_description": "The School Name column provides the official name for each educational institution listed in the frpm table.",
+        "long_description": "The School Name column provides the official name for each educational institution listed in the frpm table. No NULL values; 8,652 distinct text values; lengths range from 15 to 21 characters, containing letters and digits. Common examples start with 'San', 'Mar', or 'Wil'."
+      },
+      "District Type": {
+        "short_description": "The District Type column in the frpm table categorizes the administrative structure of an educational entity, such as a unified, elementary, or high school district.",
+        "long_description": "The District Type column in the frpm table categorizes the administrative structure of an educational entity, such as a unified, elementary, or high school district. No NULL values; 8 distinct text values, including 'Unified School District' and 'County Office of Education (COE)'; values contain only letters and range from 20 to 32 characters in length."
+      },
+      "School Type": {
+        "short_description": "The School Type column categorizes schools based on their educational level and public/private status, such as \"Elementary Schools (Public)\" or \"Continuation High Schools\". It helps differentiate various school types within the frpm dataset.",
+        "long_description": "The School Type column categorizes schools based on their educational level and public/private status, such as \"Elementary Schools (Public)\" or \"Continuation High Schools\". It helps differentiate various school types within the frpm dataset. Few NULL values (\u22480.45%); 17 distinct text values, typically 21-36 characters long; examples include \"Elementary Schools (Public)\" and \"High Schools (Public)\"."
+      },
+      "Educational Option Type": {
+        "short_description": "The Educational Option Type column classifies a school based on its educational model, such as a Traditional school or a Continuation School.",
+        "long_description": "The Educational Option Type column classifies a school based on its educational model, such as a Traditional school or a Continuation School. 45 NULLs (~0.45%); 12 distinct text values; examples include 'Traditional', 'Continuation School', 'Alternative School of Choice'; values contain only letters and range from 11 to 28 characters."
+      },
+      "NSLP Provision Status": {
+        "short_description": "The NSLP Provision Status column indicates the type of National School Lunch Program provision status, such as \"Provision 2\" or \"CEP\", applicable to schools or districts listed in the frpm table.",
+        "long_description": "The NSLP Provision Status column indicates the type of National School Lunch Program provision status, such as \"Provision 2\" or \"CEP\", applicable to schools or districts listed in the frpm table. Approximately 81.5% of values are NULL; when present, there are 7 distinct text values including 'Provision 2', 'Breakfast Provision 2', and 'CEP', ranging from 3 to 24 characters."
+      },
+      "Charter School (Y/N)": {
+        "short_description": "The Charter School (Y/N) column indicates whether a school in the 'frpm' table is a charter school, with '1' representing Yes and '0' representing No.",
+        "long_description": "The Charter School (Y/N) column indicates whether a school in the 'frpm' table is a charter school, with '1' representing Yes and '0' representing No. 45 NULL values (\u22480.5%); behaves as a boolean flag; accepts only two integer values: 0 or 1."
+      },
+      "Charter School Number": {
+        "short_description": "The Charter School Number column provides a unique alphanumeric identifier for charter schools listed in the frpm table, indicating specific details related to their free or reduced-price meal eligibility.",
+        "long_description": "The Charter School Number column provides a unique alphanumeric identifier for charter schools listed in the frpm table, indicating specific details related to their free or reduced-price meal eligibility. ~88% NULL; when present, values are always 4-character alphanumeric codes (e.g., '00D2', '0756') with 1152 distinct entries."
+      },
+      "Charter Funding Type": {
+        "short_description": "The Charter Funding Type column specifies how a charter school receives its funding, indicating whether it's directly funded, locally funded, or not part of the standard charter school funding model. This field is relevant for records where 'Charter School (Y/N)' is 'Y'.",
+        "long_description": "The Charter Funding Type column specifies how a charter school receives its funding, indicating whether it's directly funded, locally funded, or not part of the standard charter school funding model. This field is relevant for records where 'Charter School (Y/N)' is 'Y'. ~88% NULL; when present, only 3 distinct string values appear: 'Directly funded', 'Locally funded', or 'Not in CS funding model'. Values are text, 14-23 characters long."
+      },
+      "IRC": {
+        "short_description": "The IRC column serves as a boolean flag, indicating a specific status for the school records within the frpm table, where values are either 0 or 1.",
+        "long_description": "The IRC column serves as a boolean flag, indicating a specific status for the school records within the frpm table, where values are either 0 or 1. 45 NULLs (~0.45%); behaves as a boolean flag with only integer values 0 or 1; values are always single-digit numeric."
+      },
+      "Low Grade": {
+        "short_description": "The Low Grade column indicates the lowest grade level offered at a school, part of the frpm table related to school enrollment data.",
+        "long_description": "The Low Grade column indicates the lowest grade level offered at a school, part of the frpm table related to school enrollment data. No NULLs; 15 distinct values; single-character strings (e.g., '1' to 'P'); common values include K, 9, 6, 7, P."
+      },
+      "High Grade": {
+        "short_description": "The High Grade column specifies the highest grade level or program type offered by a school or educational entity within the frpm table.",
+        "long_description": "The High Grade column specifies the highest grade level or program type offered by a school or educational entity within the frpm table. No NULLs; 17 distinct text values; common values include numeric grades like '12', '5', '8' and special programs indicated by prefixes like 'Adu' (Adult) or 'Pos' (Postsecondary)."
+      },
+      "Enrollment (K-12)": {
+        "short_description": "This column records the total K-12 student enrollment for schools, representing a real numeric count. It is typically used in conjunction with other enrollment and meal count figures in the 'frpm' table.",
+        "long_description": "This column records the total K-12 student enrollment for schools, representing a real numeric count. It is typically used in conjunction with other enrollment and meal count figures in the 'frpm' table. No NULL values; real numbers from 1.0 to 5333.0; common values include 1.0, 4.0, 7.0, 9.0, 10.0."
+      },
+      "Free Meal Count (K-12)": {
+        "short_description": "The \"Free Meal Count (K-12)\" column quantifies the number of K-12 students who are eligible for free meals at a specific school or district, as reported in the 'frpm' table.",
+        "long_description": "The \"Free Meal Count (K-12)\" column quantifies the number of K-12 students who are eligible for free meals at a specific school or district, as reported in the 'frpm' table. Contains 56 NULL values (approx. 0.6%); numeric REAL values, appearing as whole numbers (counts), ranging from 1.0 to 3927.0; common values include 1.0, 6.0, 8.0, 12.0."
+      },
+      "Percent (%) Eligible Free (K-12)": {
+        "short_description": "This column represents the proportion of K-12 students who are eligible for free meals at a given school or district, based on the Free and Reduced-Price Meal (FRPM) program data.",
+        "long_description": "This column represents the proportion of K-12 students who are eligible for free meals at a given school or district, based on the Free and Reduced-Price Meal (FRPM) program data. ~0.6% NULLs; high distinctness with 8658 values; numeric proportion ranging from 0.0018 to 1.0, typically found as values like 0.7 or 0.8."
+      },
+      "FRPM Count (K-12)": {
+        "short_description": "The \"FRPM Count (K-12)\" column specifies the total number of K-12 students eligible for Free or Reduced-Price Meals at a given school or district. This real-valued count serves as a key indicator of the socioeconomic demographics of the student population.",
+        "long_description": "The \"FRPM Count (K-12)\" column specifies the total number of K-12 students eligible for Free or Reduced-Price Meals at a given school or district. This real-valued count serves as a key indicator of the socioeconomic demographics of the student population. Approximately 0.5% NULLs; contains 1361 distinct numeric values ranging from 1.0 to 4419.0. Common values like 1.0, 5.0, 6.0, and 8.0 are observed."
+      },
+      "Percent (%) Eligible FRPM (K-12)": {
+        "short_description": "The Percent (%) Eligible FRPM (K-12) column represents the proportion of K-12 students at a school or district who are eligible for the Free and Reduced-Price Meal program, expressed as a decimal.",
+        "long_description": "The Percent (%) Eligible FRPM (K-12) column represents the proportion of K-12 students at a school or district who are eligible for the Free and Reduced-Price Meal program, expressed as a decimal. 50 NULLs (~0.5%); real numbers ranging from 0.0022 to 1.0; represents percentages as decimals."
+      },
+      "Enrollment (Ages 5-17)": {
+        "short_description": "The Enrollment (Ages 5-17) column records the total number of students aged 5-17 enrolled, likely for free and reduced-price meal (FRPM) program eligibility reporting.",
+        "long_description": "The Enrollment (Ages 5-17) column records the total number of students aged 5-17 enrolled, likely for free and reduced-price meal (FRPM) program eligibility reporting. Only 14 NULL values; values are real numbers ranging from 1.0 to 5271.0; common values like '1.0', '4.0', or '102' are typically three characters long."
+      },
+      "Free Meal Count (Ages 5-17)": {
+        "short_description": "The \"Free Meal Count (Ages 5-17)\" column in the frpm table records the number of students aged 5 to 17 who are eligible for free meals at a given school.",
+        "long_description": "The \"Free Meal Count (Ages 5-17)\" column in the frpm table records the number of students aged 5 to 17 who are eligible for free meals at a given school. Approximately 0.8% of records are NULL. When present, values are numeric (REAL type), ranging from 1.0 to 3864.0, with 1205 distinct entries. Common values include 1.0, 4.0, 5.0, and 6.0."
+      },
+      "Percent (%) Eligible Free (Ages 5-17)": {
+        "short_description": "This column indicates the proportion of enrolled students aged 5-17 who are eligible for free school meals, expressed as a decimal between 0 and 1.",
+        "long_description": "This column indicates the proportion of enrolled students aged 5-17 who are eligible for free school meals, expressed as a decimal between 0 and 1. 78 NULLs (~0.78%); real numbers ranging from 0.00179856 to 1.0, representing a proportion; common values cluster around 0.6, 0.7, and 0.8."
+      },
+      "FRPM Count (Ages 5-17)": {
+        "short_description": "The FRPM Count (Ages 5-17) column specifies the number of students aged 5-17 who are eligible for Free or Reduced Price Meals within a specific school or district.",
+        "long_description": "The FRPM Count (Ages 5-17) column specifies the number of students aged 5-17 who are eligible for Free or Reduced Price Meals within a specific school or district. 72 NULL values (approx. 0.7%); numeric (REAL) values ranging from 1.0 to 4347.0; 1330 distinct counts; common values include 1.0, 2.0, 5.0, 6.0."
+      },
+      "Percent (%) Eligible FRPM (Ages 5-17)": {
+        "short_description": "This column represents the percentage of students aged 5-17 who are eligible for Free or Reduced Price Meals (FRPM) in a given school or district, as recorded in the frpm table.",
+        "long_description": "This column represents the percentage of students aged 5-17 who are eligible for Free or Reduced Price Meals (FRPM) in a given school or district, as recorded in the frpm table. Approximately 0.7% NULLs; values are real numbers ranging from 0.0022 to 1.0; high distinctness (8557 values); examples include values starting with '0.7', '0.8', '0.9'."
+      },
+      "2013-14 CALPADS Fall 1 Certification Status": {
+        "short_description": "This column indicates the certification status for the 2013-14 CALPADS Fall 1 data, acting as a boolean flag to confirm that the data in the 'frpm' table for that academic year has been certified.",
+        "long_description": "This column indicates the certification status for the 2013-14 CALPADS Fall 1 data, acting as a boolean flag to confirm that the data in the 'frpm' table for that academic year has been certified. No NULL values; always contains the integer 1, acting as a boolean flag for certification; single-digit numeric."
+      }
+    }
+  },
+  {
+    "table_name": "satscores",
+    "columns": {
+      "cds": {
+        "short_description": "The cds column serves as the primary key for the satscores table, uniquely identifying a school or district with a 14-digit numeric code, and links to the schools.CDSCode field.",
+        "long_description": "The cds column serves as the primary key for the satscores table, uniquely identifying a school or district with a 14-digit numeric code, and links to the schools.CDSCode field. No NULLs; all values unique; 14-digit numeric string from '01100170000000' to '58727695838305'; primary key referencing schools.CDSCode."
+      },
+      "rtype": {
+        "short_description": "The rtype column in the satscores table acts as a flag, indicating the type of record (e.g., school vs. district).",
+        "long_description": "The rtype column in the satscores table acts as a flag, indicating the type of record (e.g., school vs. district). No NULLs; single-character text field that only contains 'S' or 'D'."
+      },
+      "sname": {
+        "short_description": "The sname column identifies the specific school for which the SAT score data is provided in the satscores table.",
+        "long_description": "The sname column identifies the specific school for which the SAT score data is provided in the satscores table. Approximately 23% of values are NULL; it's a text field with 1,665 distinct entries, typically 13\u201320 characters long, containing letters and digits; common prefixes include 'San', 'Nor', 'Cal'."
+      },
+      "dname": {
+        "short_description": "The dname column stores the full name of the school district associated with the SAT scores.",
+        "long_description": "The dname column stores the full name of the school district associated with the SAT scores. No NULLs; 520 distinct values; contains only letters, with lengths ranging from 9 to 21 characters; common prefixes include 'San', 'Los', 'Oak'."
+      },
+      "cname": {
+        "short_description": "The cname column in the satscores table contains the name of the county associated with the SAT score data. It lists the official county names.",
+        "long_description": "The cname column in the satscores table contains the name of the county associated with the SAT score data. It lists the official county names. No NULLs; 57 distinct text values; 6\u201314 characters long and contain only letters. Common examples include 'Los Angeles' and 'San Diego'."
+      },
+      "enroll12": {
+        "short_description": "The enroll12 column in the satscores table indicates the number of 12th-grade students enrolled at a school or district, providing a measure of school size relevant to the SAT data.",
+        "long_description": "The enroll12 column in the satscores table indicates the number of 12th-grade students enrolled at a school or district, providing a measure of school size relevant to the SAT data. No NULL values; integers ranging from 0 to 43,324; values are always numeric."
+      },
+      "NumTstTakr": {
+        "short_description": "The NumTstTakr column indicates the number of students who took the SAT in a given context.",
+        "long_description": "The NumTstTakr column indicates the number of students who took the SAT in a given context. No NULLs; 547 distinct numeric integers ranging from 0 to 24305."
+      },
+      "AvgScrRead": {
+        "short_description": "The AvgScrRead column represents the average reading score achieved by students on the SAT. It is an integer value recorded for each school or district in the satscores table.",
+        "long_description": "The AvgScrRead column represents the average reading score achieved by students on the SAT. It is an integer value recorded for each school or district in the satscores table. Approximately 26% are NULL; non-NULL values are 3-digit integers ranging from 308 to 653; common values include 498, 516, 451."
+      },
+      "AvgScrMath": {
+        "short_description": "The AvgScrMath column stores the average SAT Math score for a specific school or district, as part of the satscores dataset.",
+        "long_description": "The AvgScrMath column stores the average SAT Math score for a specific school or district, as part of the satscores dataset. approx. 26% NULL; 295 distinct integer values ranging from 289 to 699; always 3 numeric characters long; e.g., 462, 451."
+      },
+      "AvgScrWrite": {
+        "short_description": "The AvgScrWrite column records the average SAT writing score for a given entry, providing integer values for the scores.",
+        "long_description": "The AvgScrWrite column records the average SAT writing score for a given entry, providing integer values for the scores. Approx 26% NULLs (596 out of 2269); 267 distinct values; integers ranging from 312 to 671; always 3 characters long; examples include 489, 442, 468."
+      },
+      "NumGE1500": {
+        "short_description": "The NumGE1500 column represents the number of students who achieved a combined SAT score greater than or equal to 1500.",
+        "long_description": "The NumGE1500 column represents the number of students who achieved a combined SAT score greater than or equal to 1500. About 26% NULLs; integer values ranging from 0 to 5837; common values include 11, 6, 15, 16."
+      }
+    }
+  },
+  {
+    "table_name": "schools",
+    "columns": {
+      "CDSCode": {
+        "short_description": "The CDSCode column serves as the primary key for the schools table, providing a unique 14-digit numeric identifier for each school, likely conforming to a standard California Department of Education format.",
+        "long_description": "The CDSCode column serves as the primary key for the schools table, providing a unique 14-digit numeric identifier for each school, likely conforming to a standard California Department of Education format. PRIMARY KEY; no NULLs; all unique; values are always 14-character numeric strings, ranging from '01100170000000' to '58727695838305'; common prefixes include '196', '376', '306'."
+      },
+      "NCESDist": {
+        "short_description": "The NCESDist column contains a 7-character numeric code that uniquely identifies the school district associated with each school, following the National Center for Education Statistics (NCES) classification.",
+        "long_description": "The NCESDist column contains a 7-character numeric code that uniquely identifies the school district associated with each school, following the National Center for Education Statistics (NCES) classification. ~6% NULL values; 1193 distinct values; always 7-character numeric strings ranging from '0600001' to '0691137'; common prefixes include '062', '063', '060'."
+      },
+      "NCESSchool": {
+        "short_description": "The NCESSchool column stores a 5-character numeric identifier for schools, likely originating from the National Center for Education Statistics (NCES), used in conjunction with other identifiers in the schools table.",
+        "long_description": "The NCESSchool column stores a 5-character numeric identifier for schools, likely originating from the National Center for Education Statistics (NCES), used in conjunction with other identifiers in the schools table. Approximately 28.5% NULL; 12,321 distinct values; always 5-character numeric strings, ranging from '00001' to '14003'."
+      },
+      "StatusType": {
+        "short_description": "The StatusType column indicates the current operational status of a school listed in the schools table.",
+        "long_description": "The StatusType column indicates the current operational status of a school listed in the schools table. No NULLs; only 4 distinct text values: 'Active', 'Closed', 'Merged', 'Pending'; all values contain only letters."
+      },
+      "County": {
+        "short_description": "The County column specifies the county where each school is physically located, using the full county name.",
+        "long_description": "The County column specifies the county where each school is physically located, using the full county name. No NULL values; 58 distinct county names; values are text containing only letters and range from 6 to 14 characters; common examples include 'Los Angeles', 'San Diego', 'Orange'."
+      },
+      "District": {
+        "short_description": "The \"District\" column identifies the school district to which each school belongs, providing the administrative affiliation for each entry in the schools table.",
+        "long_description": "The \"District\" column identifies the school district to which each school belongs, providing the administrative affiliation for each entry in the schools table. No NULLs; 1,411 distinct text values (15-29 characters, letters only); common examples include \"Los Angeles Unified\" and \"San Diego Unified\"."
+      },
+      "School": {
+        "short_description": "The School column stores the official name of each educational institution in the \"schools\" table.",
+        "long_description": "The School column stores the official name of each educational institution in the \"schools\" table. 1369 NULLs (~7.7%); 13875 distinct text values; lengths primarily 18\u201321 characters; common values start with 'San', 'Mar', 'Wil'."
+      },
+      "Street": {
+        "short_description": "The Street column stores the physical street address for each school record in the 'schools' table.",
+        "long_description": "The Street column stores the physical street address for each school record in the 'schools' table. Few NULLs (\u22481.7%); text values 10-22 characters long, containing letters and digits; common prefixes include '100', '140', '200'."
+      },
+      "StreetAbr": {
+        "short_description": "The StreetAbr column stores an abbreviated street name for the school's physical address, likely a condensed version of the full street name.",
+        "long_description": "The StreetAbr column stores an abbreviated street name for the school's physical address, likely a condensed version of the full street name. ~1.7% NULLs; 13,633 distinct values; text ranging from 8-21 characters, containing letters and digits; common prefixes include '100', '140', '200'."
+      },
+      "City": {
+        "short_description": "The City column specifies the city where each school is physically located, providing geographical context for the school record.",
+        "long_description": "The City column specifies the city where each school is physically located, providing geographical context for the school record. Approximately 1.7% NULLs; 1,165 distinct city names; text values 8-11 characters long, containing letters and digits; common examples include 'Los Angeles', 'San Diego'."
+      },
+      "Zip": {
+        "short_description": "The Zip column stores the United States ZIP+4 postal code for the physical address of the school, indicating its precise geographic location.",
+        "long_description": "The Zip column stores the United States ZIP+4 postal code for the physical address of the school, indicating its precise geographic location. 293 NULLs (approx. 1.6%); 11184 distinct text values. Values are typically 10-character strings in 'DDDDD-DDDD' format (e.g., '82025-1703' to '97635-0084'), and should be treated as such despite other profile notes. Common base prefixes include '945', '900', '917'."
+      },
+      "State": {
+        "short_description": "The State column indicates the primary state for the school's physical location. Based on the data, it currently only contains values for California.",
+        "long_description": "The State column indicates the primary state for the school's physical location. Based on the data, it currently only contains values for California. Approximately 1.6% NULL values; when not NULL, the only value present is 'CA'; values are always 2-character alphabetic strings."
+      },
+      "MailStreet": {
+        "short_description": "The MailStreet column stores the street address for the mailing location of a school, which may differ from its physical street address.",
+        "long_description": "The MailStreet column stores the street address for the mailing location of a school, which may differ from its physical street address. ~1.65% NULL; 12,395 distinct text values; lengths from 9 to 28 characters; common prefixes include 'PO ', '100', '140'."
+      },
+      "MailStrAbr": {
+        "short_description": "The MailStrAbr column stores an abbreviated version of the mailing street address for each school.",
+        "long_description": "The MailStrAbr column stores an abbreviated version of the mailing street address for each school. 292 NULLs (approx 1.6%); 12,429 distinct text values 9-22 characters long; common prefixes include 'PO ' and '100'."
+      },
+      "MailCity": {
+        "short_description": "The MailCity column stores the city component of a school's mailing address.",
+        "long_description": "The MailCity column stores the city component of a school's mailing address. 292 NULLs (~1.6%); 1,132 distinct text values, 8-11 characters long, containing letters and digits; common values include 'Los Angeles', 'San Diego'."
+      },
+      "MailZip": {
+        "short_description": "The MailZip column specifies the standard postal code for the mailing address associated with each school.",
+        "long_description": "The MailZip column specifies the standard postal code for the mailing address associated with each school. Contains some NULL values (292 out of 17686 records); 10298 distinct numeric values; common prefixes include '945', '900', '917'."
+      },
+      "MailState": {
+        "short_description": "The MailState column indicates the state for a school's mailing address. Although it has been profiled as a boolean-like flag, its only non-NULL value observed is 'CA'.",
+        "long_description": "The MailState column indicates the state for a school's mailing address. Although it has been profiled as a boolean-like flag, its only non-NULL value observed is 'CA'. Approximately 1.65% are NULL; the only non-NULL value observed is 'CA'; values are 2-character alphabetic text."
+      },
+      "Phone": {
+        "short_description": "The Phone column stores the primary contact phone number for each school, consistently formatted as a 14-character text string.",
+        "long_description": "The Phone column stores the primary contact phone number for each school, consistently formatted as a 14-character text string. Approximately 34% of values are NULL; non-NULL values are distinct, always 14 characters long, and commonly start with '(53', '(55', or '(20', suggesting a (XXX) XXX-XXXX format."
+      },
+      "Ext": {
+        "short_description": "The Ext column likely represents a numeric phone extension for the school, supplementing the main Phone number.",
+        "long_description": "The Ext column likely represents a numeric phone extension for the school, supplementing the main Phone number. Nearly all values (~97%) are NULL; when present, values are unique 3-character numeric strings (e.g., '200', '111') ranging from '0' to '9100'."
+      },
+      "Website": {
+        "short_description": "The Website column stores the primary web address for each school in the 'schools' table.",
+        "long_description": "The Website column stores the primary web address for each school in the 'schools' table. Over 60% NULL (10,722 out of 17,686 records); 4,082 distinct non-NULL text strings; 12\u201321 characters long, containing letters and digits; often starting with 'www' or 'http'."
+      },
+      "OpenDate": {
+        "short_description": "The OpenDate column records the official opening date for each school in the database.",
+        "long_description": "The OpenDate column records the official opening date for each school in the database. Approximately 7.7% NULL; 1406 distinct date values ranging from '1850-07-01' to '2017-09-22'; values are always 10 characters long and numeric, such as '1980-07-01'."
+      },
+      "ClosedDate": {
+        "short_description": "The ClosedDate column records the date when a school was officially closed, stored in YYYY-MM-DD format.",
+        "long_description": "The ClosedDate column records the date when a school was officially closed, stored in YYYY-MM-DD format. Approx. 68% NULLs; 899 distinct dates; range '1980-07-01' to '2016-09-01'; stored as 10-character 'YYYY-MM-DD' strings."
+      },
+      "Charter": {
+        "short_description": "The Charter column indicates whether a school is a charter school (1) or not (0), serving as a boolean flag within the schools table.",
+        "long_description": "The Charter column indicates whether a school is a charter school (1) or not (0), serving as a boolean flag within the schools table. Approximately 7.7% NULLs; when present, it is a one-character integer, acting as a boolean flag with values restricted to 0 or 1."
+      },
+      "CharterNum": {
+        "short_description": "The CharterNum column stores a four-character alphanumeric identifier used to distinguish charter schools within the schools table.",
+        "long_description": "The CharterNum column stores a four-character alphanumeric identifier used to distinguish charter schools within the schools table. Nearly 90% NULL; when present, it contains 1,763 distinct 4-character alphanumeric values, ranging from '0000' to '1838'; common examples include '00D2' and '0756'."
+      },
+      "FundingType": {
+        "short_description": "The FundingType column indicates how a school is financially supported, specifying whether its funding is direct, local, or outside the standard CS funding model.",
+        "long_description": "The FundingType column indicates how a school is financially supported, specifying whether its funding is direct, local, or outside the standard CS funding model. Almost 91% NULL; when present, it contains one of three specific text values: 'Directly funded', 'Locally funded', or 'Not in CS funding model'. Values are between 14 and 23 characters and contain only letters."
+      },
+      "DOC": {
+        "short_description": "DOC - (TEXT). There are no NULL values in this column. There are 12 distinct values. Values range fr...",
+        "long_description": "DOC - (TEXT). There are no NULL values in this column. There are 12 distinct values. Values range from '00' to '99'. Common values include 54, 52, 00, 56, 98. Values are always 2 characters long. Every value is numeric."
+      },
+      "DOCType": {
+        "short_description": "DOCType - (TEXT). There are no NULL values in this column. There are 12 distinct values. Common valu...",
+        "long_description": "DOCType - (TEXT). There are no NULL values in this column. There are 12 distinct values. Common values include Unified School District, Elementary School District, County Office of Education (COE), High School District, Regional Occupation Center/Program (ROC/P). Lengths range from 20 to 42 characters (avg 24.6). Every value contains only letters. Common prefixes include 'Uni', 'Ele', 'Cou'."
+      },
+      "SOC": {
+        "short_description": "SOC - (TEXT). 1369 NULL values out of 17686 records. There are 20 distinct values. Values range from...",
+        "long_description": "SOC - (TEXT). 1369 NULL values out of 17686 records. There are 20 distinct values. Values range from '08' to '98'. Common values include 60, 66, 62, 68. Values are always 2 characters long. Every value is numeric."
+      },
+      "SOCType": {
+        "short_description": "SOCType - (TEXT). 1369 NULL values out of 17686 records. There are 20 distinct values. Common values...",
+        "long_description": "SOCType - (TEXT). 1369 NULL values out of 17686 records. There are 20 distinct values. Common values include Elementary Schools (Public), High Schools (Public), Intermediate/Middle Schools (Public), Continuation High Schools. Lengths range from 21 to 36 characters (avg 26.7). Values contain letters and digits. Common prefixes include 'Ele', 'Hig', 'Int'."
+      },
+      "EdOpsCode": {
+        "short_description": "EdOpsCode - (TEXT). 5711 NULL values out of 17686 records. There are 13 distinct values. Common valu...",
+        "long_description": "EdOpsCode - (TEXT). 5711 NULL values out of 17686 records. There are 13 distinct values. Common values include TRAD, CON, COMMDAY, ALTSOC. Every value contains only letters. Common prefixes include 'TRA', 'COM', 'CON'."
+      },
+      "EdOpsName": {
+        "short_description": "EdOpsName - (TEXT). 5711 NULL values out of 17686 records. There are 13 distinct values. Common valu...",
+        "long_description": "EdOpsName - (TEXT). 5711 NULL values out of 17686 records. There are 13 distinct values. Common values include Traditional, Continuation School, Community Day School, Alternative School of Choice. Lengths range from 11 to 28 characters (avg 12.7). Every value contains only letters. Common prefixes include 'Tra', 'Con', 'Com'."
+      },
+      "EILCode": {
+        "short_description": "EILCode - (TEXT). 1369 NULL values out of 17686 records. There are 7 distinct values. Values include...",
+        "long_description": "EILCode - (TEXT). 1369 NULL values out of 17686 records. There are 7 distinct values. Values include ELEM, HS, UG, INTMIDJR. Every value contains only letters. Common prefixes include 'ELE', 'INT'."
+      },
+      "EILName": {
+        "short_description": "EILName - (TEXT). 1369 NULL values out of 17686 records. There are 7 distinct values. Values include...",
+        "long_description": "EILName - (TEXT). 1369 NULL values out of 17686 records. There are 7 distinct values. Values include Elementary, High School, Ungraded, Intermediate/Middle/Junior High. Lengths range from 8 to 31 characters (avg 13.0). Every value contains only letters. Common prefixes include 'Ele', 'Hig', 'Ung'."
+      },
+      "GSoffered": {
+        "short_description": "GSoffered - (TEXT). 3882 NULL values out of 17686 records. There are 94 distinct values. Common valu...",
+        "long_description": "GSoffered - (TEXT). 3882 NULL values out of 17686 records. There are 94 distinct values. Common values include K-5, 9-12, K-6, K-8. Values contain letters and digits. Common prefixes include 'K-5', '9-1', 'K-6'."
+      },
+      "GSserved": {
+        "short_description": "GSserved - (TEXT). 5743 NULL values out of 17686 records. There are 81 distinct values. Common value...",
+        "long_description": "GSserved - (TEXT). 5743 NULL values out of 17686 records. There are 81 distinct values. Common values include K-5, K-6, 9-12, K-8. Values contain letters and digits. Common prefixes include 'K-5', 'K-6', '9-1'."
+      },
+      "Virtual": {
+        "short_description": "Virtual - (TEXT). 6868 NULL values out of 17686 records. There are 3 distinct values. Values range f...",
+        "long_description": "Virtual - (TEXT). 6868 NULL values out of 17686 records. There are 3 distinct values. Values range from 'F' to 'P'. Values include N, P, F. Values are always 1 characters long. Every value contains only letters."
+      },
+      "Magnet": {
+        "short_description": "Magnet - (INTEGER). 7076 NULL values out of 17686 records. This column behaves like a Boolean flag w...",
+        "long_description": "Magnet - (INTEGER). 7076 NULL values out of 17686 records. This column behaves like a Boolean flag with values {0}. Values range from '0' to '1'. Values include 0, 1. Values are always 1 characters long. Every value is numeric."
+      },
+      "Latitude": {
+        "short_description": "Latitude - (REAL). 4823 NULL values out of 17686 records. There are 11436 distinct values. Values ra...",
+        "long_description": "Latitude - (REAL). 4823 NULL values out of 17686 records. There are 11436 distinct values. Values range from '32.547737' to '44.219305'. Values are always 9 characters long. Every value is numeric. Common prefixes include '34.', '33.', '37.'."
+      },
+      "Longitude": {
+        "short_description": "Longitude - (REAL). 4823 NULL values out of 17686 records. There are 11278 distinct values. Values r...",
+        "long_description": "Longitude - (REAL). 4823 NULL values out of 17686 records. There are 11278 distinct values. Values range from '-124.28481' to '-83.781133'. Values are always 10 characters long. Common prefixes include '-11', '-12', '-83'."
+      },
+      "AdmFName1": {
+        "short_description": "AdmFName1 - (TEXT). 5986 NULL values out of 17686 records. There are 2327 distinct values. Values ra...",
+        "long_description": "AdmFName1 - (TEXT). 5986 NULL values out of 17686 records. There are 2327 distinct values. Values range from 'Aaron' to 'Ziggy'. Common values include David, Michael, John, Jennifer. Every value contains only letters. Common prefixes include 'Mar', 'Mic', 'Chr'."
+      },
+      "AdmLName1": {
+        "short_description": "AdmLName1 - (TEXT). 5986 NULL values out of 17686 records. There are 6394 distinct values. Every val...",
+        "long_description": "AdmLName1 - (TEXT). 5986 NULL values out of 17686 records. There are 6394 distinct values. Every value contains only letters. Common prefixes include 'Mar', 'Gar', 'Wil'."
+      },
+      "AdmEmail1": {
+        "short_description": "AdmEmail1 - (TEXT). 6012 NULL values out of 17686 records. There are 10492 distinct values. Lengths ...",
+        "long_description": "AdmEmail1 - (TEXT). 6012 NULL values out of 17686 records. There are 10492 distinct values. Lengths range from 22 to 40 characters (avg 22.3). Values contain letters and digits. Common prefixes include 'mar', 'car', 'mic'."
+      },
+      "AdmFName2": {
+        "short_description": "AdmFName2 - (TEXT). 17255 NULL values out of 17686 records. There are 285 distinct values. Values ra...",
+        "long_description": "AdmFName2 - (TEXT). 17255 NULL values out of 17686 records. There are 285 distinct values. Values range from 'Adam' to 'Zuzy'. Common values include Steve, Delphine, Tim, Michael. Every value contains only letters. Common prefixes include 'Ste', 'Mic', 'Del'."
+      },
+      "AdmLName2": {
+        "short_description": "AdmLName2 - (TEXT). 17255 NULL values out of 17686 records. There are 363 distinct values. Common va...",
+        "long_description": "AdmLName2 - (TEXT). 17255 NULL values out of 17686 records. There are 363 distinct values. Common values include Sherman, Jones, Wilson, Petersen. Every value contains only letters. Common prefixes include 'She', 'Wil', 'Lan'."
+      },
+      "AdmEmail2": {
+        "short_description": "AdmEmail2 - (TEXT). 17262 NULL values out of 17686 records. There are 382 distinct values. Common va...",
+        "long_description": "AdmEmail2 - (TEXT). 17262 NULL values out of 17686 records. There are 382 distinct values. Common values include delphine.sherman@aspirepublicschools.org, steve.gocke@learn4life.org, shambright@sccs.net, jefflandry@sohumusd.com. Lengths range from 19 to 40 characters (avg 22.9). Values contain letters and digits. Common prefixes include 'del', 'ste', 'sha'."
+      },
+      "AdmFName3": {
+        "short_description": "AdmFName3 - (TEXT). 17644 NULL values out of 17686 records. There are 40 distinct values. Common val...",
+        "long_description": "AdmFName3 - (TEXT). 17644 NULL values out of 17686 records. There are 40 distinct values. Common values include Mark, Eric, Vickie, Tracie. Every value contains only letters. Common prefixes include 'Mar', 'Eri', 'Vic'."
+      },
+      "AdmLName3": {
+        "short_description": "AdmLName3 - (TEXT). 17644 NULL values out of 17686 records. All values are unique. Common values inc...",
+        "long_description": "AdmLName3 - (TEXT). 17644 NULL values out of 17686 records. All values are unique. Common values include Zerpoli, Yount, Woodruff, Wood. Every value contains only letters. Common prefixes include 'Woo', 'Sar', 'Mar'."
+      },
+      "AdmEmail3": {
+        "short_description": "AdmEmail3 - (TEXT). 17644 NULL values out of 17686 records. All values are unique. Common values inc...",
+        "long_description": "AdmEmail3 - (TEXT). 17644 NULL values out of 17686 records. All values are unique. Common values include vickiechang@acoe.org, tzerpoli@tricitiesrop.org, sroner@echs.org, spotts.eric@tusd.org. Lengths range from 15 to 25 characters (avg 23.1). Values contain letters and digits. Common prefixes include 'vic', 'tze', 'sro'."
+      },
+      "LastUpdate": {
+        "short_description": "LastUpdate - (DATE). There are no NULL values in this column. There are 757 distinct values. Date va...",
+        "long_description": "LastUpdate - (DATE). There are no NULL values in this column. There are 757 distinct values. Date values range from '1999-06-24' to '2016-10-12'. Common values include 2015-06-18, 1999-06-24, 2013-07-02, 2009-01-30, 2016-03-03. Values are always 10 characters long. Every value is numeric. Common prefixes include '201', '199', '200'."
+      }
+    }
+  }
+]

@@ -1,0 +1,833 @@
+[
+  {
+    "table_name": "Player_Attributes",
+    "columns": {
+      "id": {
+        "short_description": "The 'id' column serves as the unique primary key for each record in the 'Player_Attributes' table, uniquely identifying a set of player attributes at a specific point in time.",
+        "long_description": "The 'id' column serves as the unique primary key for each record in the 'Player_Attributes' table, uniquely identifying a set of player attributes at a specific point in time. No NULL values; all values are unique integers ranging from 1 to 183978; numeric only; primary key."
+      },
+      "player_fifa_api_id": {
+        "short_description": "The player_fifa_api_id column stores the unique integer identifier assigned to each player by the FIFA API, serving as a foreign key to link player attributes to specific player records.",
+        "long_description": "The player_fifa_api_id column stores the unique integer identifier assigned to each player by the FIFA API, serving as a foreign key to link player attributes to specific player records. No NULLs; 11,062 distinct integer IDs ranging 2\u2013234,141; always 6-digit numeric; common values like 184431; references Player.player_fifa_api_id."
+      },
+      "player_api_id": {
+        "short_description": "The player_api_id column uniquely identifies a player, serving as a foreign key to the Player table, and links various player attributes to specific players.",
+        "long_description": "The player_api_id column uniquely identifies a player, serving as a foreign key to the Player table, and links various player attributes to specific players. No NULLs; 11,060 distinct numeric values, ranging from 2625 to 750584; common values include 210278, 41269."
+      },
+      "date": {
+        "short_description": "The date column records the specific date and time when the player's attributes were updated or captured. It tracks the temporal aspect of the player's performance data.",
+        "long_description": "The date column records the specific date and time when the player's attributes were updated or captured. It tracks the temporal aspect of the player's performance data. No NULL values; 197 distinct text values; format 'YYYY-MM-DD HH:MM:SS', always 19 characters long. Dates range from '2007-02-22 00:00:00' to '2016-07-07 00:00:00'."
+      },
+      "overall_rating": {
+        "short_description": "The overall_rating column represents a player's general skill level or performance rating, stored as an integer for each entry in the Player_Attributes table.",
+        "long_description": "The overall_rating column represents a player's general skill level or performance rating, stored as an integer for each entry in the Player_Attributes table. Approx 0.45% NULLs; 61 distinct integer values from 33 to 94; always 2-digit numeric; common values include 68, 69, 67."
+      },
+      "potential": {
+        "short_description": "The potential column represents a player's maximum possible overall rating or future skill level, indicating their capacity for improvement in the game.",
+        "long_description": "The potential column represents a player's maximum possible overall rating or future skill level, indicating their capacity for improvement in the game. Few NULLs (~0.5%); 56 distinct integer values ranging from 39 to 97 (e.g., 75, 74); always 2-digit numeric."
+      },
+      "preferred_foot": {
+        "short_description": "The preferred_foot column indicates whether a player's dominant foot is right or left, as an attribute in the Player_Attributes table.",
+        "long_description": "The preferred_foot column indicates whether a player's dominant foot is right or left, as an attribute in the Player_Attributes table. 836 NULL values (~0.45%); acts as a boolean flag with only two possible text values: 'right' or 'left'; values contain only letters."
+      },
+      "attacking_work_rate": {
+        "short_description": "The attacking_work_rate column indicates a player's general level of effort and contribution during offensive phases of play, as part of their overall attributes.",
+        "long_description": "The attacking_work_rate column indicates a player's general level of effort and contribution during offensive phases of play, as part of their overall attributes. Approx. 1.8% NULL; TEXT field with 8 distinct categorical values, including 'medium', 'high', 'low', and 'None'; all values consist of letters only."
+      },
+      "defensive_work_rate": {
+        "short_description": "The defensive_work_rate column in the Player_Attributes table describes a soccer player's effort level when defending, typically categorized as high, medium, or low.",
+        "long_description": "The defensive_work_rate column in the Player_Attributes table describes a soccer player's effort level when defending, typically categorized as high, medium, or low. Very few NULLs (~0.5%); 19 distinct text values representing work rate levels, such as 'medium', 'high', 'low', '_0', and 'o'; SQL literals require quoting."
+      },
+      "crossing": {
+        "short_description": "The \"crossing\" column in the Player_Attributes table represents a player's skill rating for crossing the ball, measured as an integer score.",
+        "long_description": "The \"crossing\" column in the Player_Attributes table represents a player's skill rating for crossing the ball, measured as an integer score. 836 NULLs (\u22480.45%); 95 distinct integer values ranging from 1 to 95; values are always 2 characters long and numeric. Common values include 68, 62, 67."
+      },
+      "finishing": {
+        "short_description": "The finishing column quantifies a player's ability to finish attacks, providing a numerical rating as part of their overall attributes in the Player_Attributes table.",
+        "long_description": "The finishing column quantifies a player's ability to finish attacks, providing a numerical rating as part of their overall attributes in the Player_Attributes table. Approximately 0.45% NULLs (836 out of 183,978); 97 distinct integer values ranging from 1 to 97; common values include 25, 62, 64, 65, and 66; all values are 2-digit numeric."
+      },
+      "heading_accuracy": {
+        "short_description": "The heading_accuracy column represents a player's skill in heading the ball, likely on a scale from 1 to 98.",
+        "long_description": "The heading_accuracy column represents a player's skill in heading the ball, likely on a scale from 1 to 98. Approximately 0.45% NULLs; 96 distinct integer values ranging from 1 to 98, always 2 characters long (e.g., 68, 60)."
+      },
+      "short_passing": {
+        "short_description": "The short_passing column represents a player's skill rating in short-range passing, stored as an integer within the Player_Attributes table.",
+        "long_description": "The short_passing column represents a player's skill rating in short-range passing, stored as an integer within the Player_Attributes table. Approximately 0.45% NULLs; 95 distinct numeric integer values ranging from 3 to 97 (e.g., 65, 64); always 2 characters long."
+      },
+      "volleys": {
+        "short_description": "The 'volleys' column in the Player_Attributes table represents a player's skill rating for performing volleys, on a scale ranging from 1 to 93.",
+        "long_description": "The 'volleys' column in the Player_Attributes table represents a player's skill rating for performing volleys, on a scale ranging from 1 to 93. Approximately 1.5 % NULLs (2713 out of 183978 records); values are numeric integers, with 93 distinct ratings ranging from 1 to 93. Common examples include 25, 59, and 64."
+      },
+      "dribbling": {
+        "short_description": "The dribbling column stores an integer rating reflecting a player's skill in dribbling the ball, as part of their overall attributes.",
+        "long_description": "The dribbling column stores an integer rating reflecting a player's skill in dribbling the ball, as part of their overall attributes. Less than 0.5% NULL; 97 distinct integer values ranging from 1 to 97; common values include 68, 66, 64."
+      },
+      "curve": {
+        "short_description": "The curve column represents a player's skill rating for applying curve to the ball, as part of their overall attributes in the Player_Attributes table. It is an integer value indicating proficiency in this specific football skill.",
+        "long_description": "The curve column represents a player's skill rating for applying curve to the ball, as part of their overall attributes in the Player_Attributes table. It is an integer value indicating proficiency in this specific football skill. Approximately 1.5% NULLs; 92 distinct integer values ranging from 2 to 94; values are always 2 characters long and numeric. Common values include 25, 68, 60, 63, 66."
+      },
+      "free_kick_accuracy": {
+        "short_description": "The free_kick_accuracy column represents a player's skill rating for taking free kicks, indicating their precision when striking the ball from set pieces.",
+        "long_description": "The free_kick_accuracy column represents a player's skill rating for taking free kicks, indicating their precision when striking the ball from set pieces. Few NULLs (~0.45%); 97 distinct integer values ranging from 1 to 97; always 2-digit numeric, e.g., 25, 60."
+      },
+      "long_passing": {
+        "short_description": "The long_passing column represents a player's skill rating in long passing, found within the Player_Attributes table.",
+        "long_description": "The long_passing column represents a player's skill rating in long passing, found within the Player_Attributes table. 836 NULLs (~0.45%); 95 distinct integer values ranging from 3 to 97; common values include 64, 65, and 62; always 2-digit numeric."
+      },
+      "ball_control": {
+        "short_description": "The ball_control column represents a player's skill rating in controlling the ball, appearing as an integer score within the Player_Attributes table.",
+        "long_description": "The ball_control column represents a player's skill rating in controlling the ball, appearing as an integer score within the Player_Attributes table. Approximately 0.45% NULL; 93 distinct integer values ranging from 5 to 97; always 2-digit numeric, common values include 68, 74."
+      },
+      "acceleration": {
+        "short_description": "The acceleration column quantifies a player's ability to quickly reach top speed, represented as an integer rating within the game's attribute system.",
+        "long_description": "The acceleration column quantifies a player's ability to quickly reach top speed, represented as an integer rating within the game's attribute system. Few NULLs (~0.45%); 86 distinct integer values ranging from 10 to 97; always 2-digit numeric."
+      },
+      "sprint_speed": {
+        "short_description": "The sprint_speed column represents a player's attribute rating for their sprinting speed, reflecting how fast they are on the field.",
+        "long_description": "The sprint_speed column represents a player's attribute rating for their sprinting speed, reflecting how fast they are on the field. 836 NULLs (small percentage); 85 distinct integer values ranging from 12 to 97; always 2-digit numeric values like 68 or 75."
+      },
+      "agility": {
+        "short_description": "The agility column represents a player's agility rating as an integer, providing insight into their quickness and ability to change direction.",
+        "long_description": "The agility column represents a player's agility rating as an integer, providing insight into their quickness and ability to change direction. Approximately 1.5% NULLs; 81 distinct numeric values ranging from 11 to 96, always two characters long; common values include 72 and 74."
+      },
+      "reactions": {
+        "short_description": "The reactions column represents a player's reaction attribute, likely a numerical rating from a football game's player statistics. It provides an integer score indicating how quickly a player reacts.",
+        "long_description": "The reactions column represents a player's reaction attribute, likely a numerical rating from a football game's player statistics. It provides an integer score indicating how quickly a player reacts. 836 NULLs (approx 0.45%); 78 distinct integer values; range 17-96; always 2-digit numbers."
+      },
+      "balance": {
+        "short_description": "The balance column represents a player's agility and ability to stay on their feet, stored as an integer rating within the player's attribute profile.",
+        "long_description": "The balance column represents a player's agility and ability to stay on their feet, stored as an integer rating within the player's attribute profile. Approximately 1.5% NULLs; 81 distinct integer values ranging from 12 to 96; values are always 2-digit numeric."
+      },
+      "shot_power": {
+        "short_description": "The shot_power column represents a player's attribute rating for shooting power, as recorded within their overall Player_Attributes record.",
+        "long_description": "The shot_power column represents a player's attribute rating for shooting power, as recorded within their overall Player_Attributes record. 836 NULL values (\u22480.45%); 96 distinct integer values ranging from 2 to 97; always 2-digit numeric; common values include 68, 70, 71, 72, 74."
+      },
+      "jumping": {
+        "short_description": "The \"jumping\" column represents a player's jumping ability, indicating their skill level as an integer attribute within the Player_Attributes table.",
+        "long_description": "The \"jumping\" column represents a player's jumping ability, indicating their skill level as an integer attribute within the Player_Attributes table. Approximately 1.5% NULLs; 79 distinct integer values ranging from 14 to 96; always 2-digit numeric; common values include 70, 71, 72, 73, 74."
+      },
+      "stamina": {
+        "short_description": "The stamina column represents a player's physical endurance or energy level as an integer rating within the Player_Attributes table.",
+        "long_description": "The stamina column represents a player's physical endurance or energy level as an integer rating within the Player_Attributes table. 836 NULLs (\u22480.45%); 84 distinct integer values ranging from 10 to 96; always 2 numeric characters long (e.g., 68, 72)."
+      },
+      "strength": {
+        "short_description": "The 'strength' column records a player's physical strength rating, which is one of many attributes contributing to their overall profile in the Player_Attributes table.",
+        "long_description": "The 'strength' column records a player's physical strength rating, which is one of many attributes contributing to their overall profile in the Player_Attributes table. Approximately 0.45% NULL values; 82 distinct integer ratings ranging from 10 to 96; common values include 68, 74, 72, 70, 75."
+      },
+      "long_shots": {
+        "short_description": "The long_shots column represents a player's rating for their long shot ability, as part of their overall FIFA attribute set.",
+        "long_description": "The long_shots column represents a player's rating for their long shot ability, as part of their overall FIFA attribute set. Few NULLs (~0.5%); 96 distinct integer values ranging from 1 to 96; common values include 25, 64, 68."
+      },
+      "aggression": {
+        "short_description": "The aggression column provides an integer rating of a player's aggression attribute, reflecting their intensity and assertiveness on the field within the Player_Attributes table.",
+        "long_description": "The aggression column provides an integer rating of a player's aggression attribute, reflecting their intensity and assertiveness on the field within the Player_Attributes table. 836 NULLs (~0.5%); 91 distinct integer values ranging from 6 to 97; common values include 68, 74, 72, 75, 70."
+      },
+      "interceptions": {
+        "short_description": "The 'interceptions' column represents a player's ability or rating in intercepting passes, serving as a numerical attribute within their overall profile.",
+        "long_description": "The 'interceptions' column represents a player's ability or rating in intercepting passes, serving as a numerical attribute within their overall profile. ~0.45% NULLs (836 out of 183978); 96 distinct integer values ranging from 1 to 96; always 2 characters long and numeric. Common values include 25, 64, 68."
+      },
+      "positioning": {
+        "short_description": "The \"positioning\" column in the Player_Attributes table represents a player's skill rating or attribute related to their ability to assume optimal positions on the field during gameplay. This integer score typically ranges from 2 to 96.",
+        "long_description": "The \"positioning\" column in the Player_Attributes table represents a player's skill rating or attribute related to their ability to assume optimal positions on the field during gameplay. This integer score typically ranges from 2 to 96. Approximately 0.45% of records are NULL (836 out of 183,978); values are 2-digit integers ranging from 2 to 96, with 95 distinct scores."
+      },
+      "vision": {
+        "short_description": "The 'vision' column represents a player's skill rating for their on-field vision, an attribute found in the Player_Attributes table.",
+        "long_description": "The 'vision' column represents a player's skill rating for their on-field vision, an attribute found in the Player_Attributes table. Approximately 1.5% NULLs; 97 distinct integer values ranging from 1 to 97; always 2-digit numeric values."
+      },
+      "penalties": {
+        "short_description": "The penalties column indicates a player's proficiency in taking penalty kicks, represented as an integer rating within their overall attributes in the Player_Attributes table.",
+        "long_description": "The penalties column indicates a player's proficiency in taking penalty kicks, represented as an integer rating within their overall attributes in the Player_Attributes table. 836 NULLs (small fraction); 94 distinct integer values ranging from 2 to 96; common values like 58, 64, 60; always 2-digit numeric values."
+      },
+      "marking": {
+        "short_description": "The \"marking\" column represents a player's rating for their marking ability, a key defensive attribute within the game context of the Player_Attributes table.",
+        "long_description": "The \"marking\" column represents a player's rating for their marking ability, a key defensive attribute within the game context of the Player_Attributes table. Few NULLs (836 out of 183,978 records, or approx. 0.5%); 95 distinct integer values ranging from 1 to 96; common values include 25, 68, 64."
+      },
+      "standing_tackle": {
+        "short_description": "The standing_tackle column records a player's numerical rating for their ability to perform standing tackles, contributing to their overall skill attributes.",
+        "long_description": "The standing_tackle column records a player's numerical rating for their ability to perform standing tackles, contributing to their overall skill attributes. Approximately 0.5% NULL; 95 distinct integers, ranging from 1 to 95; values are always 2 characters long and numeric. Common values include 25, 68, 66, 65, 67."
+      },
+      "sliding_tackle": {
+        "short_description": "The sliding_tackle column represents a player's skill rating in executing sliding tackles, expressed as an integer value.",
+        "long_description": "The sliding_tackle column represents a player's skill rating in executing sliding tackles, expressed as an integer value. Approx. 1.5% NULLs; 94 distinct integer values; range 2-95; always 2 digits."
+      },
+      "gk_diving": {
+        "short_description": "The gk_diving column represents a player's goalkeeping diving attribute rating, indicating their skill in this area within the Player_Attributes table.",
+        "long_description": "The gk_diving column represents a player's goalkeeping diving attribute rating, indicating their skill in this area within the Player_Attributes table. Few NULL values (~0.45%); integer ratings from 1 to 94; 93 distinct values, with common scores like 6, 7, 8, 9, 11."
+      },
+      "gk_handling": {
+        "short_description": "The gk_handling column quantifies a goalkeeper's ability to handle the ball, with higher integer values indicating better skill. This attribute contributes to a player's overall rating within the game.",
+        "long_description": "The gk_handling column quantifies a goalkeeper's ability to handle the ball, with higher integer values indicating better skill. This attribute contributes to a player's overall rating within the game. Around 0.45% NULLs; integer values from 1 to 93; 90 distinct values; common values include 7, 11, 14."
+      },
+      "gk_kicking": {
+        "short_description": "The gk_kicking column represents a player's goalkeeping kicking ability as a numeric rating, indicating their skill in this specific attribute.",
+        "long_description": "The gk_kicking column represents a player's goalkeeping kicking ability as a numeric rating, indicating their skill in this specific attribute. ~0.45% NULLs; 97 distinct integer values ranging from 1 to 97."
+      },
+      "gk_positioning": {
+        "short_description": "The gk_positioning column stores an integer rating for a player's skill in goalkeeper positioning within the game.",
+        "long_description": "The gk_positioning column stores an integer rating for a player's skill in goalkeeper positioning within the game. Few NULLs (~0.45%); 94 distinct integer values ranging from 1 to 96; common values include 7, 8, 9, 10, 14."
+      },
+      "gk_reflexes": {
+        "short_description": "The gk_reflexes column represents a player's goalkeeping reflexes rating, indicating their agility and quickness in reacting to shots.",
+        "long_description": "The gk_reflexes column represents a player's goalkeeping reflexes rating, indicating their agility and quickness in reacting to shots. 836 NULLs (approx. 0.45%); integers ranging from 1 to 96; 92 distinct values; examples include 7, 8, 9, 10, 14."
+      }
+    }
+  },
+  {
+    "table_name": "Player",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the primary key, uniquely identifying each player in the Player table with an integer.",
+        "long_description": "The id column serves as the primary key, uniquely identifying each player in the Player table with an integer. No NULLs; unique integers ranging from 1 to 11075; numeric only."
+      },
+      "player_api_id": {
+        "short_description": "The player_api_id column provides a unique integer identifier for each player, likely originating from an external API.",
+        "long_description": "The player_api_id column provides a unique integer identifier for each player, likely originating from an external API. No NULLs; all values are unique integers ranging from 2625 to 750584; always 4 digits long and numeric."
+      },
+      "player_name": {
+        "short_description": "The player_name column stores the full name of each individual player in the Player table.",
+        "long_description": "The player_name column stores the full name of each individual player in the Player table. No NULLs; 10848 distinct values; values are text containing letters and digits; common prefixes include 'Mar', 'Dan', 'And'."
+      },
+      "player_fifa_api_id": {
+        "short_description": "The player_fifa_api_id column stores a unique integer identifier for each player, originating from the FIFA API.",
+        "long_description": "The player_fifa_api_id column stores a unique integer identifier for each player, originating from the FIFA API. No NULLs; all values are unique integers ranging from 2 to 234,141; numeric only."
+      },
+      "birthday": {
+        "short_description": "The birthday column records the specific date and time of birth for each player.",
+        "long_description": "The birthday column records the specific date and time of birth for each player. No NULLs; 5,762 distinct values; dates range from '1967-01-23 00:00:00' to '1999-04-24 00:00:00'; values are fixed 19-character 'YYYY-MM-DD HH:MM:SS' strings."
+      },
+      "height": {
+        "short_description": "The height column stores the height of each player, recorded as an integer in centimeters.",
+        "long_description": "The height column stores the height of each player, recorded as an integer in centimeters. No NULLs; 20 distinct integer values ranging from 157 to 208; all values are 3-digit numerics, like 182 or 177."
+      },
+      "weight": {
+        "short_description": "The weight column in the Player table stores the weight of each player, likely in pounds, as an integer.",
+        "long_description": "The weight column in the Player table stores the weight of each player, likely in pounds, as an integer. No NULLs; 50 distinct integer values ranging from 117 to 243; always 3-digit numeric. Common values include 165, 176, 154."
+      }
+    }
+  },
+  {
+    "table_name": "League",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the primary key for the League table, providing a unique integer identifier for each league record.",
+        "long_description": "The id column serves as the primary key for the League table, providing a unique integer identifier for each league record. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 24558; numeric only."
+      },
+      "country_id": {
+        "short_description": "The country_id column uniquely identifies the country associated with a league, referencing the country table's ID.",
+        "long_description": "The country_id column uniquely identifies the country associated with a league, referencing the country table's ID. No NULLs; all values are unique integers 1\u201324558; always 5 numeric characters long; references country.id."
+      },
+      "name": {
+        "short_description": "The name column stores the unique name for each league, identifying it within the League table.",
+        "long_description": "The name column stores the unique name for each league, identifying it within the League table. No NULLs; all values unique; 13\u201322 character strings containing letters and digits; common prefixes include 'Swi', 'Spa', 'Sco'."
+      }
+    }
+  },
+  {
+    "table_name": "Country",
+    "columns": {
+      "id": {
+        "short_description": "The \"id\" column serves as the unique primary key for each record in the \"Country\" table, assigning a distinct integer identifier to every country.",
+        "long_description": "The \"id\" column serves as the unique primary key for each record in the \"Country\" table, assigning a distinct integer identifier to every country. No NULL values; all values are unique integers ranging from 1 to 24558; numeric only; PRIMARY KEY."
+      },
+      "name": {
+        "short_description": "The name column stores the unique, textual name for each country.",
+        "long_description": "The name column stores the unique, textual name for each country. No NULLs; all values are unique text strings containing only letters; common prefixes include 'Swi', 'Spa', 'Sco'."
+      }
+    }
+  },
+  {
+    "table_name": "Team",
+    "columns": {
+      "id": {
+        "short_description": "The 'id' column serves as the unique primary key for the Team table, providing a distinct identifier for each team record.",
+        "long_description": "The 'id' column serves as the unique primary key for the Team table, providing a distinct identifier for each team record. No NULLs; unique integer primary key; values range from 1 to 51606 and are numeric."
+      },
+      "team_api_id": {
+        "short_description": "The team_api_id column provides a unique integer identifier for each team, serving as an external API reference within the Team table.",
+        "long_description": "The team_api_id column provides a unique integer identifier for each team, serving as an external API reference within the Team table. No NULLs; all unique integers ranging from 1601 to 274581; numeric only."
+      },
+      "team_fifa_api_id": {
+        "short_description": "The team_fifa_api_id column provides an integer identifier for teams, likely corresponding to an ID used by the FIFA API.",
+        "long_description": "The team_fifa_api_id column provides an integer identifier for teams, likely corresponding to an ID used by the FIFA API. 11 NULLs (~3.7%); 285 distinct integer values ranging from 1 to 112513; all numeric."
+      },
+      "team_long_name": {
+        "short_description": "The team_long_name column stores the official, full name of a sports team.",
+        "long_description": "The team_long_name column stores the official, full name of a sports team. No NULLs; 296 distinct text values; lengths 11-24 characters; commonly starts with 'FC ', 'SC ', or 'Rea'."
+      },
+      "team_short_name": {
+        "short_description": "The team_short_name column provides a concise, three-character abbreviation for each team in the Team table, complementing the full team_long_name.",
+        "long_description": "The team_short_name column provides a concise, three-character abbreviation for each team in the Team table, complementing the full team_long_name. No NULLs; 259 distinct values; always 3 characters long, containing letters and digits (e.g., 'AAR' to 'ZWO'); common prefixes include 'VAL', 'POR', 'MON'."
+      }
+    }
+  },
+  {
+    "table_name": "Team_Attributes",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the primary key, providing a unique integer identifier for each record in the Team_Attributes table.",
+        "long_description": "The id column serves as the primary key, providing a unique integer identifier for each record in the Team_Attributes table. No NULLs; primary key; unique integers ranging from 1 to 1458; always numeric."
+      },
+      "team_fifa_api_id": {
+        "short_description": "The team_fifa_api_id column is an integer identifier that links team attributes to specific teams based on their FIFA API ID, referencing the team_fifa_api_id in the Team table.",
+        "long_description": "The team_fifa_api_id column is an integer identifier that links team attributes to specific teams based on their FIFA API ID, referencing the team_fifa_api_id in the Team table. No NULLs; 285 distinct integer values ranging from 1 to 112513; common values include 301, 111989, 111974."
+      },
+      "team_api_id": {
+        "short_description": "The team_api_id column uniquely identifies the team whose attributes are described in the Team_Attributes table, serving as a foreign key reference to the Team table.",
+        "long_description": "The team_api_id column uniquely identifies the team whose attributes are described in the Team_Attributes table, serving as a foreign key reference to the Team table. No NULLs; 288 distinct integer values; ranges from 1601 to 274581; common values include 108893, 10281; numeric only."
+      },
+      "date": {
+        "short_description": "The date column indicates the timestamp when the associated team attributes were recorded or became effective for a given team.",
+        "long_description": "The date column indicates the timestamp when the associated team attributes were recorded or became effective for a given team. No NULLs; 6 distinct date-time values ranging from '2010-02-22 00:00:00' to '2015-09-10 00:00:00'; stored as TEXT in 'YYYY-MM-DD HH:MM:SS' format."
+      },
+      "buildUpPlaySpeed": {
+        "short_description": "The buildUpPlaySpeed column represents a team's strategic preference for how quickly they move the ball forward during offensive build-up play, as an integer attribute of their tactical settings.",
+        "long_description": "The buildUpPlaySpeed column represents a team's strategic preference for how quickly they move the ball forward during offensive build-up play, as an integer attribute of their tactical settings. No NULLs; 57 distinct integer values ranging from 20 to 80; always 2-digit numeric; common values include 50, 30, 55, 45, 65."
+      },
+      "buildUpPlaySpeedClass": {
+        "short_description": "The buildUpPlaySpeedClass column categorizes a team's tactical approach to offensive build-up play speed, providing a descriptive label for the underlying numeric speed attribute.",
+        "long_description": "The buildUpPlaySpeedClass column categorizes a team's tactical approach to offensive build-up play speed, providing a descriptive label for the underlying numeric speed attribute. No NULLs; exactly 3 distinct text values: 'Balanced', 'Fast', 'Slow'. All values contain only letters."
+      },
+      "buildUpPlayDribbling": {
+        "short_description": "The buildUpPlayDribbling column represents a numerical rating or setting for a team's strategic emphasis on dribbling during build-up play, as part of their overall team attributes.",
+        "long_description": "The buildUpPlayDribbling column represents a numerical rating or setting for a team's strategic emphasis on dribbling during build-up play, as part of their overall team attributes. Most values (~66%) are NULL; 49 distinct 2-digit integers ranging from 24 to 77; common values include 52, 48, 55."
+      },
+      "buildUpPlayDribblingClass": {
+        "short_description": "The buildUpPlayDribblingClass column indicates the tactical class of a team's build-up play regarding dribbling. It classifies how much dribbling is typically used by a team during offensive build-up.",
+        "long_description": "The buildUpPlayDribblingClass column indicates the tactical class of a team's build-up play regarding dribbling. It classifies how much dribbling is typically used by a team during offensive build-up. No NULLs; contains 3 distinct text values: 'Little', 'Normal', or 'Lots'. Values consist only of letters and should be quoted in SQL."
+      },
+      "buildUpPlayPassing": {
+        "short_description": "The buildUpPlayPassing column in the Team_Attributes table quantifies a team's preferred passing style or strategy during offensive build-up play.",
+        "long_description": "The buildUpPlayPassing column in the Team_Attributes table quantifies a team's preferred passing style or strategy during offensive build-up play. No NULLs; 58 distinct integer values ranging from 20 to 80; common values include 50, 30, 52, 55, 35; values are always 2-digit numbers."
+      },
+      "buildUpPlayPassingClass": {
+        "short_description": "The buildUpPlayPassingClass column describes a team's preferred passing style during attacking build-up play, categorizing it as short, long, or mixed.",
+        "long_description": "The buildUpPlayPassingClass column describes a team's preferred passing style during attacking build-up play, categorizing it as short, long, or mixed. No NULLs; TEXT values; only 'Mixed', 'Short', or 'Long' are permitted."
+      },
+      "buildUpPlayPositioningClass": {
+        "short_description": "This column classifies a team's build-up play positioning strategy, indicating whether it follows an \"Organised\" or \"Free Form\" approach.",
+        "long_description": "This column classifies a team's build-up play positioning strategy, indicating whether it follows an \"Organised\" or \"Free Form\" approach. No NULLs; acts as a Boolean flag with only two text values: 'Organised' or 'Free Form'. Values are always 9 characters long and contain only letters."
+      },
+      "chanceCreationPassing": {
+        "short_description": "The chanceCreationPassing column represents a team's attribute rating for creating scoring opportunities through passing, as recorded in the Team_Attributes table.",
+        "long_description": "The chanceCreationPassing column represents a team's attribute rating for creating scoring opportunities through passing, as recorded in the Team_Attributes table. No NULLs; 50 distinct integer values ranging from 21 to 80; common values include 50, 55, 52, 53, 48."
+      },
+      "chanceCreationPassingClass": {
+        "short_description": "The chanceCreationPassingClass column describes a team's strategic approach to passing when creating scoring opportunities, classifying it as Normal, Risky, or Safe.",
+        "long_description": "The chanceCreationPassingClass column describes a team's strategic approach to passing when creating scoring opportunities, classifying it as Normal, Risky, or Safe. No NULLs; 3 distinct text values: 'Normal', 'Risky', 'Safe'. Values contain only letters."
+      },
+      "chanceCreationCrossing": {
+        "short_description": "The chanceCreationCrossing column in the Team_Attributes table is an integer rating that quantifies a team's strategic tendency to create scoring chances by delivering crosses.",
+        "long_description": "The chanceCreationCrossing column in the Team_Attributes table is an integer rating that quantifies a team's strategic tendency to create scoring chances by delivering crosses. No NULLs; 56 distinct integers, ranging 20-80 (e.g., 50, 70); values are always 2-character numeric strings."
+      },
+      "chanceCreationCrossingClass": {
+        "short_description": "The chanceCreationCrossingClass column classifies a team's tendency or effectiveness in creating scoring chances through crosses, indicating whether they use crosses 'Little', 'Normal', or 'Lots' to generate opportunities.",
+        "long_description": "The chanceCreationCrossingClass column classifies a team's tendency or effectiveness in creating scoring chances through crosses, indicating whether they use crosses 'Little', 'Normal', or 'Lots' to generate opportunities. No NULLs; 3 distinct text values: 'Little', 'Normal', 'Lots'; values consist only of letters."
+      },
+      "chanceCreationShooting": {
+        "short_description": "The chanceCreationShooting column specifies an integer rating for a team's ability to create scoring opportunities through shooting, as part of their overall attributes.",
+        "long_description": "The chanceCreationShooting column specifies an integer rating for a team's ability to create scoring opportunities through shooting, as part of their overall attributes. No NULLs; integers ranging from 22 to 80; 57 distinct values; common values include 50, 70, 52, 55, 60."
+      },
+      "chanceCreationShootingClass": {
+        "short_description": "This column categorizes a team's proficiency in creating shooting opportunities, indicating different levels of ability within the Team_Attributes table.",
+        "long_description": "This column categorizes a team's proficiency in creating shooting opportunities, indicating different levels of ability within the Team_Attributes table. No NULLs; 3 distinct text values: 'Normal', 'Lots', 'Little'; all values contain only letters and must be quoted as strings in SQL."
+      },
+      "chanceCreationPositioningClass": {
+        "short_description": "The chanceCreationPositioningClass column in Team_Attributes indicates whether a team's attacking players adopt an 'Organised' or 'Free Form' positioning strategy when creating scoring chances.",
+        "long_description": "The chanceCreationPositioningClass column in Team_Attributes indicates whether a team's attacking players adopt an 'Organised' or 'Free Form' positioning strategy when creating scoring chances. No NULLs; acts as a boolean flag with only two possible text values: 'Organised' or 'Free Form'. Values are always 9 characters long and contain only letters."
+      },
+      "defencePressure": {
+        "short_description": "The \"defencePressure\" column in the Team_Attributes table represents a tactical attribute indicating a team's defensive pressure, likely on a numerical scale, defining how high up the field they engage opponents.",
+        "long_description": "The \"defencePressure\" column in the Team_Attributes table represents a tactical attribute indicating a team's defensive pressure, likely on a numerical scale, defining how high up the field they engage opponents. No NULLs; integer values ranging from 23 to 72; always 2 characters long and numeric; common values include 45, 47, 30."
+      },
+      "defencePressureClass": {
+        "short_description": "The defencePressureClass column categorizes a team's defensive pressure strategy, indicating whether it's 'Deep', 'Medium', or 'High'.",
+        "long_description": "The defencePressureClass column categorizes a team's defensive pressure strategy, indicating whether it's 'Deep', 'Medium', or 'High'. No NULLs; only three distinct string values are possible: 'Deep', 'Medium', or 'High'."
+      },
+      "defenceAggression": {
+        "short_description": "The defenceAggression column quantifies a team's defensive aggression level, indicating how aggressively they approach their defensive play. It is an integer attribute of team characteristics.",
+        "long_description": "The defenceAggression column quantifies a team's defensive aggression level, indicating how aggressively they approach their defensive play. It is an integer attribute of team characteristics. No NULLs; 47 distinct integer values ranging from 24 to 72; always 2 characters long and numeric. Common values include 45, 47, 70."
+      },
+      "defenceAggressionClass": {
+        "short_description": "The \"defenceAggressionClass\" column in the \"Team_Attributes\" table classifies a team's defensive aggression strategy using predefined categories.",
+        "long_description": "The \"defenceAggressionClass\" column in the \"Team_Attributes\" table classifies a team's defensive aggression strategy using predefined categories. No NULLs; only three distinct text values are possible: 'Press', 'Double', or 'Contain', all consisting solely of letters."
+      },
+      "defenceTeamWidth": {
+        "short_description": "The defenceTeamWidth column defines the defensive width of a football team's formation, indicating how spread out their players are when defending. It is an integer attribute within the Team_Attributes table.",
+        "long_description": "The defenceTeamWidth column defines the defensive width of a football team's formation, indicating how spread out their players are when defending. It is an integer attribute within the Team_Attributes table. No NULLs; 43 distinct integer values ranging from 29 to 73; commonly 50, 52, 53, 55, 70; always 2-digit numeric."
+      },
+      "defenceTeamWidthClass": {
+        "short_description": "The defenceTeamWidthClass column categorizes a team's defensive width strategy, indicating whether its formation is designed to be narrow, normal, or wide.",
+        "long_description": "The defenceTeamWidthClass column categorizes a team's defensive width strategy, indicating whether its formation is designed to be narrow, normal, or wide. No NULLs; 3 distinct text strings are allowed: 'Normal', 'Wide', or 'Narrow'."
+      },
+      "defenceDefenderLineClass": {
+        "short_description": "The \"defenceDefenderLineClass\" column specifies the tactical approach of a team's defensive line, indicating whether they employ a 'Cover' or 'Offside Trap' strategy.",
+        "long_description": "The \"defenceDefenderLineClass\" column specifies the tactical approach of a team's defensive line, indicating whether they employ a 'Cover' or 'Offside Trap' strategy. No NULLs; acts as a boolean-like flag, with only two possible text values: 'Cover' or 'Offside Trap'. All values contain only letters."
+      }
+    }
+  },
+  {
+    "table_name": "Match",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the unique primary key for each match record in the Match table, providing a simple integer identifier for every match.",
+        "long_description": "The id column serves as the unique primary key for each match record in the Match table, providing a simple integer identifier for every match. No NULLs; all values are unique integers ranging from 1 to 25979; serves as the primary key for the table."
+      },
+      "country_id": {
+        "short_description": "The country_id column identifies the country where each football match took place. It serves as a foreign key, linking to a 'Country' table to provide detailed country information.",
+        "long_description": "The country_id column identifies the country where each football match took place. It serves as a foreign key, linking to a 'Country' table to provide detailed country information. No NULLs; 11 distinct integer values ranging from 1 to 24558. Common values include 21518, 4769, 1729, 10257, 13274."
+      },
+      "league_id": {
+        "short_description": "The league_id column identifies the specific football league in which each match was played, serving as a foreign key to a League table.",
+        "long_description": "The league_id column identifies the specific football league in which each match was played, serving as a foreign key to a League table. No NULLs; 11 distinct numeric integers 1\u201324558; common values include 21518, 4769, 1729."
+      },
+      "season": {
+        "short_description": "The season column indicates the football season (e.g., '2014/2015') in which a particular match was played. It provides a textual representation of the year range for the season.",
+        "long_description": "The season column indicates the football season (e.g., '2014/2015') in which a particular match was played. It provides a textual representation of the year range for the season. No NULLs; 8 distinct values ranging from '2008/2009' to '2015/2016'; values are always 9-character text in 'YYYY/YYYY' format."
+      },
+      "stage": {
+        "short_description": "The \"stage\" column represents the specific round or phase of a football (soccer) match within a given league and season.",
+        "long_description": "The \"stage\" column represents the specific round or phase of a football (soccer) match within a given league and season. No NULL values; 38 distinct integer values; ranges from 1 to 38; common values include 2, 3, 4, 5, and 6."
+      },
+      "date": {
+        "short_description": "The date column records the specific date and time when a particular football match took place, formatted as 'YYYY-MM-DD HH:MM:SS'.",
+        "long_description": "The date column records the specific date and time when a particular football match took place, formatted as 'YYYY-MM-DD HH:MM:SS'. No NULLs; 1,694 distinct date-time values ranging from '2008-07-18 00:00:00' to '2016-05-25 00:00:00'. Values are always 19-character text strings, numeric, and should be quoted in SQL."
+      },
+      "match_api_id": {
+        "short_description": "The match_api_id column provides a unique, external integer identifier for each match record, likely originating from an external API.",
+        "long_description": "The match_api_id column provides a unique, external integer identifier for each match record, likely originating from an external API. No NULLs; all values are unique 6-digit integers ranging from 483129 to 2216672; numeric only."
+      },
+      "home_team_api_id": {
+        "short_description": "The home_team_api_id column in the Match table is an integer identifier for the home team involved in a match, serving as a foreign key to the Team table.",
+        "long_description": "The home_team_api_id column in the Match table is an integer identifier for the home team involved in a match, serving as a foreign key to the Team table. No NULL values; 299 distinct numeric integers ranging from 1601 to 274581; common values include 10267, 10260."
+      },
+      "away_team_api_id": {
+        "short_description": "This column stores the unique API identifier for the away team in a football match, serving as a foreign key reference to the Team table's team_api_id.",
+        "long_description": "This column stores the unique API identifier for the away team in a football match, serving as a foreign key reference to the Team table's team_api_id. No NULLs; 299 distinct integer values; range 1601\u2013274581; common values include 9927, 10267, 10260."
+      },
+      "home_team_goal": {
+        "short_description": "The home_team_goal column records the total number of goals scored by the home team in a given match.",
+        "long_description": "The home_team_goal column records the total number of goals scored by the home team in a given match. No NULLs; 11 distinct integer values ranging from 0 to 10; common values include 0, 1, 2, 3, 4."
+      },
+      "away_team_goal": {
+        "short_description": "The away_team_goal column records the total number of goals scored by the away team in a given match, providing a key statistic for match outcomes.",
+        "long_description": "The away_team_goal column records the total number of goals scored by the away team in a given match, providing a key statistic for match outcomes. No NULL values; single-digit integers ranging from 0 to 9, such as 0, 1, 2, 3, or 4."
+      },
+      "home_player_X1": {
+        "short_description": "The home_player_X1 column specifies the horizontal (X) coordinate or position on the field for the first player of the home team during a match. The values represent predefined zones.",
+        "long_description": "The home_player_X1 column specifies the horizontal (X) coordinate or position on the field for the first player of the home team during a match. The values represent predefined zones. Approximately 7% of records are NULL; otherwise, values are single-digit integers (0, 1, or 2)."
+      },
+      "home_player_X2": {
+        "short_description": "The home_player_X2 column represents the X-coordinate or horizontal position of the second home player on the field during a football match.",
+        "long_description": "The home_player_X2 column represents the X-coordinate or horizontal position of the second home player on the field during a football match. Approx. 7% NULLs (1821 out of 25979 records); 9 distinct integer values ranging from 0 to 8; always single-digit numeric."
+      },
+      "home_player_X3": {
+        "short_description": "The home_player_X3 column represents the x-coordinate position for the third home team player on the field during a match.",
+        "long_description": "The home_player_X3 column represents the x-coordinate position for the third home team player on the field during a match. Approximately 7% NULL values; stores 8 distinct single-digit integers ranging from 1 to 8."
+      },
+      "home_player_X4": {
+        "short_description": "The home_player_X4 column represents the X-coordinate on the field for the fourth home player in a given match, likely indicating a standardized position.",
+        "long_description": "The home_player_X4 column represents the X-coordinate on the field for the fourth home player in a given match, likely indicating a standardized position. About 7% NULLs; contains 7 distinct single-digit integer values ranging from 2 to 8 (e.g., 5, 6, 7)."
+      },
+      "home_player_X5": {
+        "short_description": "The home_player_X5 column represents the X-coordinate (horizontal position on the field) for the 5th player of the home team in a match. It is part of a set of columns defining player positions.",
+        "long_description": "The home_player_X5 column represents the X-coordinate (horizontal position on the field) for the 5th player of the home team in a match. It is part of a set of columns defining player positions. Approximately 7% NULL values; has 9 distinct integer values ranging from 1 to 9 (e.g., 1, 2, 7, 8); always a single-digit numeric value."
+      },
+      "home_player_X6": {
+        "short_description": "The home_player_X6 column indicates the X-coordinate (horizontal position) on the field for the 6th designated home team player in a match.",
+        "long_description": "The home_player_X6 column indicates the X-coordinate (horizontal position) on the field for the 6th designated home team player in a match. Approximately 7% of records are NULL; values are single-digit integers ranging from 1 to 9, for example, 2, 3, 4, 5."
+      },
+      "home_player_X7": {
+        "short_description": "The home_player_X7 column represents the X-coordinate or a specific tactical position on the field for the 7th home player in a match, likely indicating their horizontal position.",
+        "long_description": "The home_player_X7 column represents the X-coordinate or a specific tactical position on the field for the 7th home player in a match, likely indicating their horizontal position. Approximately 7% of records are NULL; when present, values are single-digit integers from 1 to 9 (e.g., 3, 4, 5, 6), numeric only."
+      },
+      "home_player_X8": {
+        "short_description": "The home_player_X8 column represents the X-coordinate position on the field for the eighth player of the home team in a match. These coordinates are part of a grid system used to map player positions.",
+        "long_description": "The home_player_X8 column represents the X-coordinate position on the field for the eighth player of the home team in a match. These coordinates are part of a grid system used to map player positions. Approximately 7% of records are NULL; otherwise, it contains single-digit integers from 1 to 9, always numeric and 1 character long (e.g., 6, 3, 7)."
+      },
+      "home_player_X9": {
+        "short_description": "The home_player_X9 column represents the X-coordinate for the 9th home player's position on the field in a given match, part of a set of tactical coordinates for the team.",
+        "long_description": "The home_player_X9 column represents the X-coordinate for the 9th home player's position on the field in a given match, part of a set of tactical coordinates for the team. Approximately 7% NULLs; contains 9 distinct single-digit integer values, ranging from 1 to 9."
+      },
+      "home_player_X10": {
+        "short_description": "The home_player_X10 column represents the X-coordinate of the tenth home player on the field during a match, indicating their horizontal position.",
+        "long_description": "The home_player_X10 column represents the X-coordinate of the tenth home player on the field during a match, indicating their horizontal position. Approximately 7% NULL values; 9 distinct numeric integer values ranging from 1 to 9, e.g., 4, 7, 5, 9."
+      },
+      "home_player_X11": {
+        "short_description": "The home_player_X11 column represents the approximate horizontal (X) coordinate or tactical position for the 11th home team player on the field during a match, likely indicating a general area.",
+        "long_description": "The home_player_X11 column represents the approximate horizontal (X) coordinate or tactical position for the 11th home team player on the field during a match, likely indicating a general area. About 7% NULL; 6 distinct integer values, ranging from 1 to 7; values are single-digit integers such as 4, 5, 6, 7."
+      },
+      "away_player_X1": {
+        "short_description": "The away_player_X1 column indicates the approximate X-coordinate or horizontal position of the first away player (Player 1) on the field for a given match. These values likely categorize the field into distinct horizontal zones.",
+        "long_description": "The away_player_X1 column indicates the approximate X-coordinate or horizontal position of the first away player (Player 1) on the field for a given match. These values likely categorize the field into distinct horizontal zones. Approximately 7% of records are NULL. When present, values are single-digit integers (1, 2, or 6) within the range 1 to 6."
+      },
+      "away_player_X2": {
+        "short_description": "The away_player_X2 column indicates the horizontal (X) coordinate for the second player of the away team on the field during a match, likely representing their general position in an 8-point grid.",
+        "long_description": "The away_player_X2 column indicates the horizontal (X) coordinate for the second player of the away team on the field during a match, likely representing their general position in an 8-point grid. ~7% NULLs; contains integers ranging from 1 to 8; always a single-digit numeric value."
+      },
+      "away_player_X3": {
+        "short_description": "The away_player_X3 column likely represents an X-coordinate or tactical position for the third away player in a football match.",
+        "long_description": "The away_player_X3 column likely represents an X-coordinate or tactical position for the third away player in a football match. About 7% of records are NULL. When not NULL, values are single-digit integers between 2 and 9, with 8 distinct values such as 3, 4, 5, and 6."
+      },
+      "away_player_X4": {
+        "short_description": "This column represents the X-coordinate position on the field for the 4th away player in a football match, indicating a horizontal zone or location.",
+        "long_description": "This column represents the X-coordinate position on the field for the 4th away player in a football match, indicating a horizontal zone or location. Approximately 7% NULL values; 8 distinct integer values ranging from 1 to 8; single-digit numeric."
+      },
+      "away_player_X5": {
+        "short_description": "The away_player_X5 column represents a specific X-coordinate or tactical position on the field for the 5th designated player of the away team in a match.",
+        "long_description": "The away_player_X5 column represents a specific X-coordinate or tactical position on the field for the 5th designated player of the away team in a match. Approximately 7% NULL values; contains 9 distinct integer values ranging from 1 to 9; always a single-digit numeric field."
+      },
+      "away_player_X6": {
+        "short_description": "This column stores the X-coordinate position of the sixth away player (player number 6) for a given match, representing their tactical position on the field.",
+        "long_description": "This column stores the X-coordinate position of the sixth away player (player number 6) for a given match, representing their tactical position on the field. Approximately 7% NULL values; contains 9 distinct single-digit integers ranging from '1' to '9', such as 2, 3, 4, or 5."
+      },
+      "away_player_X7": {
+        "short_description": "This column represents the X-coordinate or horizontal position of the 7th player on the away team during a match. It's a numerical identifier of their approximate tactical position on the field.",
+        "long_description": "This column represents the X-coordinate or horizontal position of the 7th player on the away team during a match. It's a numerical identifier of their approximate tactical position on the field. Approximately 7% of values are NULL (1832 out of 25979 records). Non-NULL values are single-digit integers ranging from 1 to 9, with 9 distinct values overall (e.g., 3, 4, 5, 6)."
+      },
+      "away_player_X8": {
+        "short_description": "The away_player_X8 column indicates the X-coordinate (horizontal) position of the 8th player on the away team's roster during a match.",
+        "long_description": "The away_player_X8 column indicates the X-coordinate (horizontal) position of the 8th player on the away team's roster during a match. Approximately 7% NULLs; only 9 distinct integer values, ranging from 1 to 9; all values are single-digit numerics."
+      },
+      "away_player_X9": {
+        "short_description": "The away_player_X9 column represents the x-coordinate (horizontal position) on the field for the 9th player of the away team in a given match.",
+        "long_description": "The away_player_X9 column represents the x-coordinate (horizontal position) on the field for the 9th player of the away team in a given match. Approximately 7% of records have NULL values. When present, values are integers from 1 to 9, always single-character numeric, with 9 distinct values overall."
+      },
+      "away_player_X10": {
+        "short_description": "The away_player_X10 column represents a specific X-coordinate or positional attribute for the 10th away team player in a football match, providing insights into their on-field placement.",
+        "long_description": "The away_player_X10 column represents a specific X-coordinate or positional attribute for the 10th away team player in a football match, providing insights into their on-field placement. Approximately 7% of records are NULL; otherwise, values are single-digit integers ranging from 1 to 9, with 9 distinct values (e.g., 4, 7, 5, 9)."
+      },
+      "away_player_X11": {
+        "short_description": "The away_player_X11 column stores the X-coordinate on the field for the eleventh player of the away team during a football match.",
+        "long_description": "The away_player_X11 column stores the X-coordinate on the field for the eleventh player of the away team during a football match. Approximately 7% NULL; 6 distinct integer values, ranging from 3 to 8 (e.g., 4, 5, 6, 7); single-digit numeric."
+      },
+      "home_player_Y1": {
+        "short_description": "The home_player_Y1 column records the Y-coordinate position on the field for the home team's first player during a match, likely indicating their tactical placement.",
+        "long_description": "The home_player_Y1 column records the Y-coordinate position on the field for the home team's first player during a match, likely indicating their tactical placement. Approximately 7% NULLs; contains 3 distinct integer values (0, 1, 3); all values are single-digit numerics."
+      },
+      "home_player_Y2": {
+        "short_description": "The home_player_Y2 column indicates a specific Y-axis related state or zone for the second home team player. Despite its 'Y' coordinate naming, it functions as a boolean-like flag, typically indicating the presence of a specific condition when its value is 3.",
+        "long_description": "The home_player_Y2 column indicates a specific Y-axis related state or zone for the second home team player. Despite its 'Y' coordinate naming, it functions as a boolean-like flag, typically indicating the presence of a specific condition when its value is 3. Approximately 7% of records are NULL; an integer flag accepting only 0 or 3, always 1 character long."
+      },
+      "home_player_Y3": {
+        "short_description": "The home_player_Y3 column specifies the Y-coordinate (vertical position) on the field for the third home team player during a match.",
+        "long_description": "The home_player_Y3 column specifies the Y-coordinate (vertical position) on the field for the third home team player during a match. Approximately 7% NULLs. Non-NULL values are integers, strictly limited to either 3 or 5, and are always 1 character long."
+      },
+      "home_player_Y4": {
+        "short_description": "The home_player_Y4 column specifies a categorical Y-position or status for the fourth home player in a match, with only the discrete values 3 or 5 observed.",
+        "long_description": "The home_player_Y4 column specifies a categorical Y-position or status for the fourth home player in a match, with only the discrete values 3 or 5 observed. Approximately 7% of records are NULL; when present, values are integers restricted to either 3 or 5, and are always a single digit."
+      },
+      "home_player_Y5": {
+        "short_description": "The home_player_Y5 column represents the Y-coordinate position on the field for the fifth player on the home team during a match. This value, combined with other player X and Y coordinates, helps define player positioning.",
+        "long_description": "The home_player_Y5 column represents the Y-coordinate position on the field for the fifth player on the home team during a match. This value, combined with other player X and Y coordinates, helps define player positioning. Approximately 7% NULL values; 5 distinct integer values ranging from 3 to 8; examples include 3, 5, 6, 7."
+      },
+      "home_player_Y6": {
+        "short_description": "The home_player_Y6 column indicates the Y-coordinate on the field for the 6th player of the home team in a match.",
+        "long_description": "The home_player_Y6 column indicates the Y-coordinate on the field for the 6th player of the home team in a match. ~7% NULLs; 6 distinct integer values ranging from 3 to 9 (e.g., 3, 5, 6, 7); single-character numeric format."
+      },
+      "home_player_Y7": {
+        "short_description": "This column represents the Y-coordinate (vertical position) on the field for the 7th home player during a soccer match. It indicates their general vertical placement on the pitch.",
+        "long_description": "This column represents the Y-coordinate (vertical position) on the field for the 7th home player during a soccer match. It indicates their general vertical placement on the pitch. Approximately 7% of records are NULL; contains 6 distinct single-digit integer values, ranging from 3 to 9 (e.g., 7, 6, 5)."
+      },
+      "home_player_Y8": {
+        "short_description": "The home_player_Y8 column represents the Y-coordinate position on the field for the 8th home player during a match, indicating their vertical placement.",
+        "long_description": "The home_player_Y8 column represents the Y-coordinate position on the field for the 8th home player during a match, indicating their vertical placement. Approximately 7% NULL values; integers ranging from 3 to 10; single-digit numeric values like 5, 6, 7, or 8."
+      },
+      "home_player_Y9": {
+        "short_description": "The home_player_Y9 column stores the Y-coordinate for the 9th home team player, representing their vertical position on the field during a match.",
+        "long_description": "The home_player_Y9 column stores the Y-coordinate for the 9th home team player, representing their vertical position on the field during a match. It is an INTEGER; approximately 7% of records are NULL; there are 6 distinct integer values ranging from 1 to 10."
+      },
+      "home_player_Y10": {
+        "short_description": "This column stores the Y-coordinate on the field for the tenth home player in a given match, representing their vertical position.",
+        "long_description": "This column stores the Y-coordinate on the field for the tenth home player in a given match, representing their vertical position. Approximately 7% of records are NULL; when present, values are numeric integers ranging from 3 to 11, with only 7 distinct values."
+      },
+      "home_player_Y11": {
+        "short_description": "The home_player_Y11 column represents the Y-coordinate on the field for the 11th home player in a match, likely indicating a typical position or role.",
+        "long_description": "The home_player_Y11 column represents the Y-coordinate on the field for the 11th home player in a match, likely indicating a typical position or role. 1832 NULLs (~7%); 4 distinct integer values, specifically 1, 3, 10, and 11, ranging from 1 to 11."
+      },
+      "away_player_Y1": {
+        "short_description": "The away_player_Y1 column represents the Y-coordinate (vertical position) on the field for the first designated away team player during a match. This value helps define the player's strategic setup.",
+        "long_description": "The away_player_Y1 column represents the Y-coordinate (vertical position) on the field for the first designated away team player during a match. This value helps define the player's strategic setup. Approximately 7% of records are NULL. When present, values are integers strictly limited to 1 or 3, and are always single-digit."
+      },
+      "away_player_Y2": {
+        "short_description": "The away_player_Y2 column represents the Y-coordinate for the second away player. Despite being a coordinate, it behaves like a fixed indicator or flag, as its only non-NULL value is 3.",
+        "long_description": "The away_player_Y2 column represents the Y-coordinate for the second away player. Despite being a coordinate, it behaves like a fixed indicator or flag, as its only non-NULL value is 3. Approximately 7% of records are NULL. When not NULL, the only allowed value is the integer 3, which is always 1 character long."
+      },
+      "away_player_Y3": {
+        "short_description": "The away_player_Y3 column represents the Y-coordinate (vertical position on the field) for the third away team player during a match, indicating their position.",
+        "long_description": "The away_player_Y3 column represents the Y-coordinate (vertical position on the field) for the third away team player during a match, indicating their position. Approximately 7% of records are NULL; non-NULL values are single-digit integers ranging from 3 to 7 (e.g., 3, 7); all values are numeric."
+      },
+      "away_player_Y4": {
+        "short_description": "The away_player_Y4 column represents the Y-coordinate of the 4th away team player's position on the field during a match.",
+        "long_description": "The away_player_Y4 column represents the Y-coordinate of the 4th away team player's position on the field during a match. ~7% NULLs; only 3 distinct integer values (3, 5, 7); values are single-digit numerics ranging from 3 to 7."
+      },
+      "away_player_Y5": {
+        "short_description": "The away_player_Y5 column represents the Y-coordinate on the field for the fifth away player in a football match.",
+        "long_description": "The away_player_Y5 column represents the Y-coordinate on the field for the fifth away player in a football match. ~7% NULLs; contains 5 distinct integer values ranging from 3 to 9; values are always single-digit numeric."
+      },
+      "away_player_Y6": {
+        "short_description": "The away_player_Y6 column indicates the Y-coordinate (vertical position) on the field for the sixth player of the away team during a match. It represents a simplified grid position.",
+        "long_description": "The away_player_Y6 column indicates the Y-coordinate (vertical position) on the field for the sixth player of the away team during a match. It represents a simplified grid position. Approximately 7% NULL values; when present, it is a single-digit integer ranging from 3 to 10, for example, 3, 5, 6, or 7."
+      },
+      "away_player_Y7": {
+        "short_description": "This column represents the Y-coordinate (vertical position) on the field for the 7th designated player of the away team during a match, providing spatial data for player positioning.",
+        "long_description": "This column represents the Y-coordinate (vertical position) on the field for the 7th designated player of the away team during a match, providing spatial data for player positioning. Approximately 7% of records are NULL. When present, values are single-digit integers ranging from 3 to 10, with 7 distinct values (e.g., 5, 6, 7, 8)."
+      },
+      "away_player_Y8": {
+        "short_description": "This column represents the Y-coordinate (vertical position) on the field for the 8th away player in a football match, providing insight into their tactical setup.",
+        "long_description": "This column represents the Y-coordinate (vertical position) on the field for the 8th away player in a football match, providing insight into their tactical setup. Approximately 7% NULL values; 7 distinct integer values ranging from 3 to 10 (e.g., 5, 6, 7, 8); always single-digit numeric."
+      },
+      "away_player_Y9": {
+        "short_description": "The away_player_Y9 column records the Y-coordinate (vertical position on the field) for the 9th designated player on the away team during a match.",
+        "long_description": "The away_player_Y9 column records the Y-coordinate (vertical position on the field) for the 9th designated player on the away team during a match. Approximately 7% of values are NULL. This integer column has 7 distinct values ranging from 5 to 11, including 7, 8, 9, and 10."
+      },
+      "away_player_Y10": {
+        "short_description": "The away_player_Y10 column represents the Y-coordinate position on the field for the tenth player of the away team in a given match.",
+        "long_description": "The away_player_Y10 column represents the Y-coordinate position on the field for the tenth player of the away team in a given match. Approximately 7% NULL values; contains 6 distinct integer Y-coordinate values, ranging from 6 to 11."
+      },
+      "away_player_Y11": {
+        "short_description": "The away_player_Y11 column records the Y-coordinate on the field for the 11th player of the away team during a match.",
+        "long_description": "The away_player_Y11 column records the Y-coordinate on the field for the 11th player of the away team during a match. Approximately 7% of records are NULL; when present, values are integers from a small set of 7, 8, 10, and 11."
+      },
+      "home_player_1": {
+        "short_description": "The home_player_1 column stores the unique identifier for the first player on the home team in a match, referencing the Player table's player_api_id.",
+        "long_description": "The home_player_1 column stores the unique identifier for the first player on the home team in a match, referencing the Player table's player_api_id. Approximately 5% of values are NULL. When present, values are 5-character numeric integers ranging from 2984 to 698273, with common examples like 31293 and 41097, and reference Player.player_api_id."
+      },
+      "home_player_2": {
+        "short_description": "The home_player_2 column stores the unique integer identifier for the second player on the home team in a given match, serving as a foreign key to the Player table.",
+        "long_description": "The home_player_2 column stores the unique integer identifier for the second player on the home team in a given match, serving as a foreign key to the Player table. Approx 5% NULLs; numeric foreign key to Player.player_api_id; 2,414 distinct integer values, ranging from 2802 to 748432. Common values include 33025."
+      },
+      "home_player_3": {
+        "short_description": "The home_player_3 column identifies the third player for the home team in a match, referencing a player's unique ID from the Player table.",
+        "long_description": "The home_player_3 column identifies the third player for the home team in a match, referencing a player's unique ID from the Player table. Approximately 5% NULLs; 2,375 distinct integer player IDs referencing Player.player_api_id; values are numeric, range from 2752 to 705484, and are always 5 characters long."
+      },
+      "home_player_4": {
+        "short_description": "The home_player_4 column identifies the player assigned to the 4th position on the home team for a given match, referencing their unique ID from the Player table.",
+        "long_description": "The home_player_4 column identifies the player assigned to the 4th position on the home team for a given match, referencing their unique ID from the Player table. Approximately 5% NULL values; numeric IDs ranging from 2752 to 723037; 2606 distinct values; common examples include 30627 and 56678. These are integer foreign keys to Player.player_api_id."
+      },
+      "home_player_5": {
+        "short_description": "The home_player_5 column stores the API ID for the fifth home team player participating in a specific match, linking to detailed player information in the Player table.",
+        "long_description": "The home_player_5 column stores the API ID for the fifth home team player participating in a specific match, linking to detailed player information in the Player table. Approximately 5% of values are NULL; non-NULL values are numeric IDs (2,769 distinct) ranging from 2,752 to 733,787, referencing Player.player_api_id. Common examples include 24846 and 32569."
+      },
+      "home_player_6": {
+        "short_description": "The home_player_6 column identifies the 6th player on the home team, referencing their unique ID from the Player table.",
+        "long_description": "The home_player_6 column identifies the 6th player on the home team, referencing their unique ID from the Player table. ~5% NULL; 3798 distinct, 5-digit numeric IDs (e.g., 39854, 31037); values range from 2625 to 750584; references Player.player_api_id."
+      },
+      "home_player_7": {
+        "short_description": "The home_player_7 column stores the unique integer ID for the seventh player on the home team in a specific match, referencing the player's ID from the Player table.",
+        "long_description": "The home_player_7 column stores the unique integer ID for the seventh player on the home team in a specific match, referencing the player's ID from the Player table. Approximately 4.7% NULLs; 3,422 distinct numeric IDs ranging from 2,625 to 692,984; references Player.player_api_id."
+      },
+      "home_player_8": {
+        "short_description": "The home_player_8 column stores the unique player ID for the eighth home team player participating in a given match, which references the player_api_id from the Player table.",
+        "long_description": "The home_player_8 column stores the unique player ID for the eighth home team player participating in a given match, which references the player_api_id from the Player table. Approximately 5% of records are NULL; otherwise, values are numeric integers representing distinct player IDs, ranging from 2625 to 693171. For example, common player IDs include 30955 and 75192."
+      },
+      "home_player_9": {
+        "short_description": "The home_player_9 column identifies the player in the 9th designated position for the home team in a match. It is an integer ID that references the `player_api_id` in the Player table.",
+        "long_description": "The home_player_9 column identifies the player in the 9th designated position for the home team in a match. It is an integer ID that references the `player_api_id` in the Player table. Approximately 5% of records are NULL; 4114 distinct values. Values are always 5-character numeric IDs ranging from 2625 to 730065, such as 36378 or 38398."
+      },
+      "home_player_10": {
+        "short_description": "The home_player_10 column stores the unique identifier (player_api_id) for the tenth player on the home team in a given match, linking to the Player table.",
+        "long_description": "The home_player_10 column stores the unique identifier (player_api_id) for the tenth player on the home team in a given match, linking to the Player table. Approximately 5.5% of records are NULL; contains 3642 distinct integer IDs, ranging from 2625 to 742405; values are numeric and reference Player.player_api_id."
+      },
+      "home_player_11": {
+        "short_description": "The home_player_11 column stores the unique API identifier for the 11th player on the home team in a given match, referencing the player_api_id in the Player table.",
+        "long_description": "The home_player_11 column stores the unique API identifier for the 11th player on the home team in a given match, referencing the player_api_id in the Player table. ~6% NULLs; 2,890 distinct integer values ranging from 2802 to 726956; references Player.player_api_id; values are numeric and typically 5 digits long, such as 27734."
+      },
+      "away_player_1": {
+        "short_description": "The away_player_1 column stores the unique identifier for the first player on the away team in a football match, referencing the player's API ID.",
+        "long_description": "The away_player_1 column stores the unique identifier for the first player on the away team in a football match, referencing the player's API ID. Approximately 5% NULL; 926 distinct, numeric IDs, typically 5 digits long, ranging from 2796 to 698273. Examples include 31293, 41097. This column is a foreign key to Player.player_api_id."
+      },
+      "away_player_2": {
+        "short_description": "The away_player_2 column stores the unique identifier for the second player of the away team in a given match, referencing the player_api_id in the Player table.",
+        "long_description": "The away_player_2 column stores the unique identifier for the second player of the away team in a given match, referencing the player_api_id in the Player table. Approximately 4.9% NULL values; 2504 distinct integers ranging from 2790 to 748432, usually 5 characters long and numeric, acting as a foreign key to Player.player_api_id."
+      },
+      "away_player_3": {
+        "short_description": "The away_player_3 column stores the unique identifier for the third player listed on the away team roster for a given match, referencing the player's ID in the Player table.",
+        "long_description": "The away_player_3 column stores the unique identifier for the third player listed on the away team roster for a given match, referencing the player's ID in the Player table. Approximately 5% of records are NULL; non-NULL values are integers, always 5 characters long, ranging from 2752 to 705484, and serve as foreign keys to Player.player_api_id. Common values include 35606 and 71399."
+      },
+      "away_player_4": {
+        "short_description": "The away_player_4 column identifies the fourth player on the away team for a given match, referencing player IDs from the Player table.",
+        "long_description": "The away_player_4 column identifies the fourth player on the away team for a given match, referencing player IDs from the Player table. 1,321 NULLs (~5%); 2,657 distinct integer IDs, ranging from 2,752 to 728,414; references Player.player_api_id."
+      },
+      "away_player_5": {
+        "short_description": "The away_player_5 column stores the unique integer ID for the fifth player listed on the away team roster for a specific soccer match, serving as a foreign key reference to the Player table.",
+        "long_description": "The away_player_5 column stores the unique integer ID for the fifth player listed on the away team roster for a specific soccer match, serving as a foreign key reference to the Player table. Approximately 5% of records are NULL; contains 2884 distinct numeric integer IDs ranging from 2790 to 746419, referencing the Player.player_api_id."
+      },
+      "away_player_6": {
+        "short_description": "The away_player_6 column identifies the sixth player on the away team by referencing their unique player ID from the Player table for a specific match.",
+        "long_description": "The away_player_6 column identifies the sixth player on the away team by referencing their unique player ID from the Player table for a specific match. Approximately 5% of values are NULL; there are 3930 distinct numeric integer IDs ranging from 2625 to 722766, always 5 characters long (e.g., 39854)."
+      },
+      "away_player_7": {
+        "short_description": "The away_player_7 column stores the unique API identifier for the seventh player on the away team in a given match, referencing the player_api_id in the Player table.",
+        "long_description": "The away_player_7 column stores the unique API identifier for the seventh player on the away team in a given match, referencing the player_api_id in the Player table. Approximately 4.75% of records are NULL; contains 3620 distinct integer values ranging from 2625 to 750435, referencing Player.player_api_id."
+      },
+      "away_player_8": {
+        "short_description": "The away_player_8 column identifies the eighth player on the away team in a given match, referencing their unique ID from the Player table.",
+        "long_description": "The away_player_8 column identifies the eighth player on the away team in a given match, referencing their unique ID from the Player table. Approximately 5% of records are NULL; values are distinct numeric integers ranging from 2625 to 717248, serving as foreign keys to Player.player_api_id. Common examples include 75192 and 30955."
+      },
+      "away_player_9": {
+        "short_description": "The away_player_9 column stores the unique API identifier for the ninth player listed on the away team for a given match, referencing the player_api_id in the Player table.",
+        "long_description": "The away_player_9 column stores the unique API identifier for the ninth player listed on the away team for a given match, referencing the player_api_id in the Player table. Approximately 5% NULL; 4319 distinct 5-digit numeric integer values, ranging from 2625 to 722766; common values include 36378, 37441."
+      },
+      "away_player_10": {
+        "short_description": "The away_player_10 column stores the unique identifier for the tenth player on the away team in a given match, referencing the Player.player_api_id.",
+        "long_description": "The away_player_10 column stores the unique identifier for the tenth player on the away team in a given match, referencing the Player.player_api_id. Approximately 5.5% NULLs; otherwise, it contains 3891 distinct integer player IDs, ranging from 2770 to 722766. Common values include 35724, 107417, 30981."
+      },
+      "away_player_11": {
+        "short_description": "The away_player_11 column identifies the 11th player on the away team for a given match, referencing their unique ID from the Player table.",
+        "long_description": "The away_player_11 column identifies the 11th player on the away team for a given match, referencing their unique ID from the Player table. Approx. 6% NULLs; 3,040 distinct integer values; range 2,802\u2013726,956; numeric, references Player.player_api_id."
+      },
+      "goal": {
+        "short_description": "The \"goal\" column in the Match table stores detailed textual information about goal-scoring events during a football match, likely capturing specifics beyond just the final score.",
+        "long_description": "The \"goal\" column in the Match table stores detailed textual information about goal-scoring events during a football match, likely capturing specifics beyond just the final score. Approximately 45% of records are NULL; the remaining 13,225 distinct values are variable-length text strings ranging from 8 to 2563 characters."
+      },
+      "shoton": {
+        "short_description": "The \"shoton\" column in the \"Match\" table contains detailed event data specifically for shots that were on target during a football match.",
+        "long_description": "The \"shoton\" column in the \"Match\" table contains detailed event data specifically for shots that were on target during a football match. Approximately 45% of records are NULL; non-NULL values are text strings, typically long (average 1898 characters), likely containing structured data (e.g., JSON or XML) about the shot events."
+      },
+      "shotoff": {
+        "short_description": "The \"shotoff\" column contains detailed structured text data describing shots that were off-target during a football match, providing event-level information for each instance.",
+        "long_description": "The \"shotoff\" column contains detailed structured text data describing shots that were off-target during a football match, providing event-level information for each instance. Approximately 45% of records are NULL. When present, values are distinct text strings with lengths varying widely from 11 to over 4000 characters, suggesting a complex, possibly XML or JSON-like, structure."
+      },
+      "foulcommit": {
+        "short_description": "The foulcommit column contains detailed text information about the fouls committed during a football match.",
+        "long_description": "The foulcommit column contains detailed text information about the fouls committed during a football match. Approximately 45% of records are NULL; when present, it's a variable-length text field ranging from 14 to 6994 characters, likely containing structured event data."
+      },
+      "card": {
+        "short_description": "The card column stores detailed text information about card events (e.g., yellow and red cards) that occurred during a specific soccer match.",
+        "long_description": "The card column stores detailed text information about card events (e.g., yellow and red cards) that occurred during a specific soccer match. Approximately 45% of records are NULL; when present, this column contains highly variable text strings ranging from 8 to 1766 characters in length."
+      },
+      "cross": {
+        "short_description": "The cross column in the Match table contains text data detailing the 'cross' events that occurred during a football match, likely a structured log or list of events.",
+        "long_description": "The cross column in the Match table contains text data detailing the 'cross' events that occurred during a football match, likely a structured log or list of events. Approximately 45% of entries are NULL; when present, it's a text field with 8,466 distinct values, ranging in length from 9 to over 11,500 characters, suggesting varying levels of detail or event counts."
+      },
+      "corner": {
+        "short_description": "The corner column in the Match table captures detailed event data related to corner kicks that occurred during a football (soccer) match. Its text format and varying lengths suggest it contains structured information, possibly in XML or JSON, describing the specifics of these events.",
+        "long_description": "The corner column in the Match table captures detailed event data related to corner kicks that occurred during a football (soccer) match. Its text format and varying lengths suggest it contains structured information, possibly in XML or JSON, describing the specifics of these events. Approximately 45% of records are NULL. Non-NULL values are text strings, with lengths ranging from 10 to 4566 characters, and there are 8465 distinct values, indicating rich and varied content."
+      },
+      "possession": {
+        "short_description": "The possession column in the Match table likely stores detailed match event data related to ball possession and other in-game statistics, often structured as complex text.",
+        "long_description": "The possession column in the Match table likely stores detailed match event data related to ball possession and other in-game statistics, often structured as complex text. Approximately 45% of records are NULL; it contains 8,420 distinct text values, with lengths varying widely from 14 to 5,878 characters, suggesting a structured format like XML or JSON."
+      },
+      "B365H": {
+        "short_description": "The B365H column stores the betting odds offered by the bookmaker Bet365 for the home team to win a given match.",
+        "long_description": "The B365H column stores the betting odds offered by the bookmaker Bet365 for the home team to win a given match. Approximately 13% of records are NULL; otherwise, values are numeric, ranging from 1.04 to 26.0. Common odds include 2.1, 2.0, and 2.5."
+      },
+      "B365D": {
+        "short_description": "The B365D column stores the betting odds for a draw outcome in a football match, as offered by the bookmaker Bet365. It represents the payout factor if the game ends in a tie.",
+        "long_description": "The B365D column stores the betting odds for a draw outcome in a football match, as offered by the bookmaker Bet365. It represents the payout factor if the game ends in a tie. Approximately 13% NULL values; 72 distinct real values ranging from 1.4 to 17.0. Values are numeric, always 3 characters long, with common examples like 3.4 or 3.3."
+      },
+      "B365A": {
+        "short_description": "The B365A column represents the betting odds offered by the bookmaker Bet365 for the away team to win a given match. It provides a real-valued number indicating the potential payout for a winning bet.",
+        "long_description": "The B365A column represents the betting odds offered by the bookmaker Bet365 for the away team to win a given match. It provides a real-valued number indicating the potential payout for a winning bet. Approximately 13% of records are NULL. Non-null values are numeric (REAL) and range from 1.08 to 51.0. There are 115 distinct odds, with common values including 3.0, 3.4, 3.5, and 4.0."
+      },
+      "BWH": {
+        "short_description": "The BWH column records the betting odds for the home team to win a match, likely provided by a bookmaker identified as BWH. These are real numbers that indicate the potential payout for a winning bet.",
+        "long_description": "The BWH column records the betting odds for the home team to win a match, likely provided by a bookmaker identified as BWH. These are real numbers that indicate the potential payout for a winning bet. Approximately 13% NULL values; real numbers ranging from 1.03 to 34.0; common values include 2.0, 2.1, 1.95."
+      },
+      "BWD": {
+        "short_description": "The BWD column stores the betting odds for a 'draw' outcome in a football match, as offered by the bookmaker Betway.",
+        "long_description": "The BWD column stores the betting odds for a 'draw' outcome in a football match, as offered by the bookmaker Betway. Approximately 13% of records are NULL; contains 133 distinct numeric (REAL) values, ranging from 1.65 to 19.5; common values include 3.2, 3.3, 3.4, and 3.25."
+      },
+      "BWA": {
+        "short_description": "The BWA column stores the betting odds for an away team win as provided by the BetandWin (BW) bookmaker for a given football match.",
+        "long_description": "The BWA column stores the betting odds for an away team win as provided by the BetandWin (BW) bookmaker for a given football match. Approximately 13% NULL values; stores real numbers ranging from 1.1 to 51.0; values are always 3 characters long, with common examples like 3.0, 3.1, and 3.4."
+      },
+      "IWH": {
+        "short_description": "The IWH column stores the Interwetten betting odds for the home team to win a particular match. It represents a real-valued number indicating the payout multiplier if the home team is victorious.",
+        "long_description": "The IWH column stores the Interwetten betting odds for the home team to win a particular match. It represents a real-valued number indicating the payout multiplier if the home team is victorious. Approximately 13% of records are NULL. Values are real numbers, always 3 characters long, ranging from 1.03 to 20.0. Common odds include 2.0, 2.1, 2.2, 2.3."
+      },
+      "IWD": {
+        "short_description": "The IWD column records the betting odds for a draw (tie) outcome in a football match, as provided by the bookmaker Interwetten.",
+        "long_description": "The IWD column records the betting odds for a draw (tie) outcome in a football match, as provided by the bookmaker Interwetten. Approximately 13.3% NULL values; 73 distinct numeric values ranging from 1.5 to 11.0; values are always 3 characters long, e.g., 3.1, 3.2, 3.3."
+      },
+      "IWA": {
+        "short_description": "The IWA column represents the betting odds for an Away win as provided by the bookmaker Interwetten for a specific match. It contains real number values indicating the payout for a winning bet.",
+        "long_description": "The IWA column represents the betting odds for an Away win as provided by the bookmaker Interwetten for a specific match. It contains real number values indicating the payout for a winning bet. Contains ~13% NULLs; 159 distinct real numbers from 1.1 to 25.0; values are always 3 characters long and numeric, with common examples like 3.3 and 3.1."
+      },
+      "LBH": {
+        "short_description": "The LBH column represents the betting odds for a home team win provided by the bookmaker Ladbrokes (LB) for a given match.",
+        "long_description": "The LBH column represents the betting odds for a home team win provided by the bookmaker Ladbrokes (LB) for a given match. Approximately 13% NULLs; 129 distinct real numeric values ranging from 1.04 to 26.0; values are always 3 characters long, e.g., '2.1', '2.0'."
+      },
+      "LBD": {
+        "short_description": "The LBD column represents the betting odds for a draw in a football match, specifically provided by the bookmaker Ladbrokes.",
+        "long_description": "The LBD column represents the betting odds for a draw in a football match, specifically provided by the bookmaker Ladbrokes. Around 13% NULLs; 72 distinct real numbers, always 3 characters long; values range from 1.4 to 19.0, with common values like 3.2, 3.3, 3.4."
+      },
+      "LBA": {
+        "short_description": "The LBA column stores the betting odds for the away team from the bookmaker Ladbrokes for a specific football match.",
+        "long_description": "The LBA column stores the betting odds for the away team from the bookmaker Ladbrokes for a specific football match. Approximately 13% of records are NULL; non-NULL values are numeric (REAL type) ranging from 1.1 to 51.0, always 3 characters long, with common values like 4.0 and 4.5."
+      },
+      "PSH": {
+        "short_description": "The PSH column represents the betting odds provided by Pinnacle Sports for the home team to win a match. These real-valued numbers reflect the potential payout for a winning bet.",
+        "long_description": "The PSH column represents the betting odds provided by Pinnacle Sports for the home team to win a match. These real-valued numbers reflect the potential payout for a winning bet. Approximately 57% of records are NULL. When present, values are always 4-character numeric strings (REAL type) ranging from 1.04 to 36.0, with common examples like 1.93 and 1.83."
+      },
+      "PSD": {
+        "short_description": "The PSD column contains the betting odds for a Draw (D) as provided by Pinnacle Sports (PS) for a particular match.",
+        "long_description": "The PSD column contains the betting odds for a Draw (D) as provided by Pinnacle Sports (PS) for a particular match. Highly nullable (approximately 57% NULLs); values are numeric REALs, always 4 characters long, ranging from 2.2 to 29.0. Common values include 3.44 and 3.55."
+      },
+      "PSA": {
+        "short_description": "The PSA column represents a betting odd from the bookmaker 'PS', reflecting a specific outcome of the football match.",
+        "long_description": "The PSA column represents a betting odd from the bookmaker 'PS', reflecting a specific outcome of the football match. Highly null (\u224857%); real numbers ranging from 1.09 to 47.5; common values include 3.02, 2.19, and values are consistently 4 characters long."
+      },
+      "WHH": {
+        "short_description": "The WHH column represents the betting odds for a home team win from the bookmaker 'WH' for a given match.",
+        "long_description": "The WHH column represents the betting odds for a home team win from the bookmaker 'WH' for a given match. Approximately 13% of values are NULL; contains 125 distinct real numbers ranging from 1.02 to 26.0, with common values like 2.5 and 2.0."
+      },
+      "WHD": {
+        "short_description": "The WHD column records the betting odds for a draw (D) result in a football match, provided by a specific bookmaker, likely 'WH'. It represents a real number indicating the likelihood or payout for that outcome.",
+        "long_description": "The WHD column records the betting odds for a draw (D) result in a football match, provided by a specific bookmaker, likely 'WH'. It represents a real number indicating the likelihood or payout for that outcome. Approximately 13% NULLs; 78 distinct real (floating-point) values ranging from 1.02 to 17.0. Common values include 3.2, 3.1, 3.3, 3.4, often presented with one or two decimal places."
+      },
+      "WHA": {
+        "short_description": "The WHA column represents the betting odds offered by a specific bookmaker (likely William Hill) for an away team victory in a given match. These are real numbers indicating the potential payout.",
+        "long_description": "The WHA column represents the betting odds offered by a specific bookmaker (likely William Hill) for an away team victory in a given match. These are real numbers indicating the potential payout. ~13% NULL; 136 distinct real numbers ranging from 1.08 to 51.0; values are always 3 characters long and numeric. Common values include 4.0, 5.0, 3.1."
+      },
+      "SJH": {
+        "short_description": "The SJH column represents the betting odds for a home win from the bookmaker 'SJ'. These values indicate the payout ratio for a successful bet on the home team.",
+        "long_description": "The SJH column represents the betting odds for a home win from the bookmaker 'SJ'. These values indicate the payout ratio for a successful bet on the home team. Approximately 34% of records are NULL. Non-NULL values are real numbers ranging from 1.04 to 23.0, often seen with one decimal place (e.g., 2.0, 2.1)."
+      },
+      "SJD": {
+        "short_description": "The SJD column represents the betting odds offered by the bookmaker Sbobet for a draw outcome in a football match.",
+        "long_description": "The SJD column represents the betting odds offered by the bookmaker Sbobet for a draw outcome in a football match. Approximately 34% of records are NULL; contains 79 distinct real numbers ranging from 1.4 to 15.0, with common values including 3.4, 3.25, and 3.5."
+      },
+      "SJA": {
+        "short_description": "The SJA column represents the betting odds offered by SJA Sports for the Away team to win a football match. These real-valued odds reflect the bookmaker's assessment of the probability of that outcome.",
+        "long_description": "The SJA column represents the betting odds offered by SJA Sports for the Away team to win a football match. These real-valued odds reflect the bookmaker's assessment of the probability of that outcome. Approximately 34% NULLs; 132 distinct real values ranging from 1.1 to 41.0; always 3 characters long and numeric, with common values like 4.0, 3.0, 3.6, 5.0."
+      },
+      "VCH": {
+        "short_description": "The VCH column represents the home win odds offered by the bookmaker VCBet for a specific football match. This is one of several betting odds columns in the table.",
+        "long_description": "The VCH column represents the home win odds offered by the bookmaker VCBet for a specific football match. This is one of several betting odds columns in the table. Approximately 13% of records are NULL; contains 160 distinct real numbers; values range from 1.03 to 36.0; common values include 2.0, 2.1, 2.2."
+      },
+      "VCD": {
+        "short_description": "The VCD column represents the betting odds for a draw (tie) outcome in a football match, specifically provided by the bookmaker VC Bet.",
+        "long_description": "The VCD column represents the betting odds for a draw (tie) outcome in a football match, specifically provided by the bookmaker VC Bet. Approximately 13% NULL values; 82 distinct real numbers, ranging from 1.62 to 26.0; common values include 3.3, 3.4, 3.5, 3.6; always 3 characters long."
+      },
+      "VCA": {
+        "short_description": "The VCA column represents the betting odds for the away team to win a match, provided by a specific bookmaker (Victor Chandler). It is one of several betting odds columns in the Match table.",
+        "long_description": "The VCA column represents the betting odds for the away team to win a match, provided by a specific bookmaker (Victor Chandler). It is one of several betting odds columns in the Match table. Approximately 13% NULL values; 151 distinct real numbers ranging from 1.08 to 67.0; examples include 4.0, 3.0, 3.4; values are always 3 characters long and numeric."
+      },
+      "GBH": {
+        "short_description": "The GBH column represents the betting odds for the Home team to win, likely from the bookmaker 'Gamebookers', for a given match.",
+        "long_description": "The GBH column represents the betting odds for the Home team to win, likely from the bookmaker 'Gamebookers', for a given match. Approximately 45.5% NULLs; 159 distinct real numbers ranging from 1.05 to 21.0, commonly 2.1, 2.0, 2.2, and are always 3 characters long."
+      },
+      "GBD": {
+        "short_description": "The GBD column represents the betting odds for a draw outcome provided by the bookmaker Gamebookers for a specific match.",
+        "long_description": "The GBD column represents the betting odds for a draw outcome provided by the bookmaker Gamebookers for a specific match. Approximately 45.5% of records are NULL; when present, values are 84 distinct real numbers ranging from 1.45 to 11.0, with common values like 3.2, 3.25, and 3.3."
+      },
+      "GBA": {
+        "short_description": "The GBA column represents the betting odds for an away win from the bookmaker GB for a given match. It provides a real-valued number indicating the payout for a successful bet on the away team.",
+        "long_description": "The GBA column represents the betting odds for an away win from the bookmaker GB for a given match. It provides a real-valued number indicating the payout for a successful bet on the away team. Approximately 45% NULL; real numbers ranging from 1.12 to 34.0; common values include 4.0, 3.0, 3.75."
+      },
+      "BSH": {
+        "short_description": "The BSH column represents the betting odds for a home team win from a specific bookmaker. These are real numbers indicating the payout for a winning bet.",
+        "long_description": "The BSH column represents the betting odds for a home team win from a specific bookmaker. These are real numbers indicating the payout for a winning bet. Approximately 45.5% of values are NULL. There are 101 distinct real number values, ranging from 1.04 to 17.0, with common examples like 2.1 and 1.91."
+      },
+      "BSD": {
+        "short_description": "The BSD column represents the betting odds offered by the bookmaker 'BS' for a 'draw' outcome in a football match recorded in the Match table.",
+        "long_description": "The BSD column represents the betting odds offered by the bookmaker 'BS' for a 'draw' outcome in a football match recorded in the Match table. Approximately 45.5% NULL; 59 distinct REAL values ranging from 1.33 to 13.0; numeric only, often around 3.2-3.4."
+      },
+      "BSA": {
+        "short_description": "The BSA column stores the betting odds offered by the bookmaker 'BS' for the away team to win a soccer match. These are represented as real numbers within the match record.",
+        "long_description": "The BSA column stores the betting odds offered by the bookmaker 'BS' for the away team to win a soccer match. These are represented as real numbers within the match record. Approximately 45.5% of records are NULL; values are real numbers ranging from 1.12 to 34.0, with common values like 3.0 and 2.88."
+      }
+    }
+  }
+]

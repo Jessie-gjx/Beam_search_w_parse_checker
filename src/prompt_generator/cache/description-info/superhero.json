@@ -1,0 +1,176 @@
+[
+  {
+    "table_name": "alignment",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the primary key for the 'alignment' table, uniquely identifying each alignment type.",
+        "long_description": "The id column serves as the primary key for the 'alignment' table, uniquely identifying each alignment type. No NULLs; unique primary key; numeric integers 1, 2, 3, or 4; always 1 digit long."
+      },
+      "alignment": {
+        "short_description": "The alignment column categorizes the type of alignment, using descriptive text values.",
+        "long_description": "The alignment column categorizes the type of alignment, using descriptive text values. No NULLs; all values are unique strings containing only letters; common values include 'Neutral', 'N/A', 'Good', 'Bad'."
+      }
+    }
+  },
+  {
+    "table_name": "attribute",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the unique primary key for the attribute table, identifying each distinct attribute.",
+        "long_description": "The id column serves as the unique primary key for the attribute table, identifying each distinct attribute. PRIMARY KEY; no NULLs; all values unique; integers from 1 to 6 (e.g., 1, 2, 3, 4, 5); single-digit numeric."
+      },
+      "attribute_name": {
+        "short_description": "The attribute_name column defines various unique attributes like Strength, Speed, and Power, serving as descriptive names for records within the 'attribute' table.",
+        "long_description": "The attribute_name column defines various unique attributes like Strength, Speed, and Power, serving as descriptive names for records within the 'attribute' table. No NULLs; all values are unique and contain only letters; specific accepted values include 'Strength', 'Speed', 'Power', 'Intelligence', 'Durability'."
+      }
+    }
+  },
+  {
+    "table_name": "colour",
+    "columns": {
+      "id": {
+        "short_description": "The \"id\" column serves as the primary key for the \"colour\" table, providing a unique integer identifier for each distinct colour.",
+        "long_description": "The \"id\" column serves as the primary key for the \"colour\" table, providing a unique integer identifier for each distinct colour. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 35; numeric only."
+      },
+      "colour": {
+        "short_description": "The 'colour' column stores unique text values representing different colours, likely serving as a primary key or lookup.",
+        "long_description": "The 'colour' column stores unique text values representing different colours, likely serving as a primary key or lookup. No NULLs; all values are unique strings containing only letters; examples include 'Red', 'Yellow', 'Green'."
+      }
+    }
+  },
+  {
+    "table_name": "gender",
+    "columns": {
+      "id": {
+        "short_description": "The id column is the primary key for the gender table, uniquely identifying each distinct gender type.",
+        "long_description": "The id column is the primary key for the gender table, uniquely identifying each distinct gender type. PRIMARY KEY; no NULLs; unique integers, specifically 1, 2, or 3; values are always 1 character long and numeric."
+      },
+      "gender": {
+        "short_description": "The gender column in the 'gender' table lists the distinct gender categories available, including 'Male', 'Female', and 'N/A'.",
+        "long_description": "The gender column in the 'gender' table lists the distinct gender categories available, including 'Male', 'Female', and 'N/A'. No NULLs; only unique text values 'N/A', 'Male', and 'Female' are present; all values consist solely of letters."
+      }
+    }
+  },
+  {
+    "table_name": "publisher",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the unique primary key for each publisher in the publisher table.",
+        "long_description": "The id column serves as the unique primary key for each publisher in the publisher table. PRIMARY KEY; no NULLs; unique integers 1\u201325; always 1 character long and numeric."
+      },
+      "publisher_name": {
+        "short_description": "The publisher_name column uniquely identifies the name of each publisher within the 'publisher' table.",
+        "long_description": "The publisher_name column uniquely identifies the name of each publisher within the 'publisher' table. No NULLs; all unique TEXT values; lengths 4-17 characters; common prefixes include 'J. ', 'Wil', 'Uni'."
+      }
+    }
+  },
+  {
+    "table_name": "race",
+    "columns": {
+      "id": {
+        "short_description": "The \"id\" column serves as the primary key, uniquely identifying each record in the \"race\" table.",
+        "long_description": "The \"id\" column serves as the primary key, uniquely identifying each record in the \"race\" table. Primary key; no NULLs; unique integers from 1 to 61; always single-digit numeric."
+      },
+      "race": {
+        "short_description": "The 'race' column stores unique text values, likely representing different character races or species within the system.",
+        "long_description": "The 'race' column stores unique text values, likely representing different character races or species within the system. No NULLs; all values are unique text strings; lengths range from 6 to 15 characters; common examples include values starting with 'Hum', 'Mut', or 'Dem'."
+      }
+    }
+  },
+  {
+    "table_name": "superhero",
+    "columns": {
+      "id": {
+        "short_description": "The id column serves as the primary key, uniquely identifying each superhero entry in the superhero table.",
+        "long_description": "The id column serves as the primary key, uniquely identifying each superhero entry in the superhero table. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 756; numeric only."
+      },
+      "superhero_name": {
+        "short_description": "The superhero_name column stores the unique alias or superhero name for each entry in the superhero table.",
+        "long_description": "The superhero_name column stores the unique alias or superhero name for each entry in the superhero table. No NULLs; 743 distinct text values; lengths 4\u201314 characters; values contain letters and digits; common prefixes 'Bla', 'Cap', 'Gre'."
+      },
+      "full_name": {
+        "short_description": "The full_name column stores the real-world civilian name of each character in the superhero table.",
+        "long_description": "The full_name column stores the real-world civilian name of each character in the superhero table. Approx 16% NULL; 483 distinct text values with lengths 1\u201320 characters; common prefixes include 'Joh', 'Bar', 'Sha'."
+      },
+      "gender_id": {
+        "short_description": "The gender_id column in the superhero table is a foreign key referencing the gender table, indicating the gender of each superhero.",
+        "long_description": "The gender_id column in the superhero table is a foreign key referencing the gender table, indicating the gender of each superhero. No NULLs; an integer foreign key with exactly 3 distinct values (1, 2, 3); numeric and always 1 character long."
+      },
+      "eye_colour_id": {
+        "short_description": "The eye_colour_id column is a foreign key that links each superhero to their specific eye color, referencing the 'id' column in the 'colour' table.",
+        "long_description": "The eye_colour_id column is a foreign key that links each superhero to their specific eye color, referencing the 'id' column in the 'colour' table. No NULLs; integer foreign key to colour.id; 21 distinct values between 1 and 35, with common values like 1, 7, and 9."
+      },
+      "hair_colour_id": {
+        "short_description": "The hair_colour_id column in the superhero table stores an integer ID that references a specific hair color, linking to the colour table.",
+        "long_description": "The hair_colour_id column in the superhero table stores an integer ID that references a specific hair color, linking to the colour table. No NULLs; integer foreign key to colour.id; 26 distinct values ranging from 1 to 33; common values include 1, 4, 6, 9, 23."
+      },
+      "skin_colour_id": {
+        "short_description": "The skin_colour_id column in the superhero table categorizes each superhero by their skin color, referencing an ID from the colour table.",
+        "long_description": "The skin_colour_id column in the superhero table categorizes each superhero by their skin color, referencing an ID from the colour table. No NULL values; 16 distinct integer values ranging from 1 to 33; common examples are 1, 14, 23, 7, 31; references colour.id."
+      },
+      "race_id": {
+        "short_description": "The race_id column identifies the race or species of each superhero, serving as a foreign key that links to the 'race' table.",
+        "long_description": "The race_id column identifies the race or species of each superhero, serving as a foreign key that links to the 'race' table. Few NULLs (4 out of 750 records); 61 distinct integer values ranging from 1 to 61; common examples include 1, 24, 42. It is a numeric foreign key."
+      },
+      "publisher_id": {
+        "short_description": "The publisher_id column is an integer foreign key that identifies the publishing company associated with each superhero, linking to the publisher table.",
+        "long_description": "The publisher_id column is an integer foreign key that identifies the publishing company associated with each superhero, linking to the publisher table. 3 NULLs (0.4%); 25 distinct integer values ranging from 1 to 25; common values include 13, 4, 15."
+      },
+      "alignment_id": {
+        "short_description": "The alignment_id column indicates the moral alignment of a superhero, referencing the id in the alignment table.",
+        "long_description": "The alignment_id column indicates the moral alignment of a superhero, referencing the id in the alignment table. Low nullability (6 NULLs); three distinct numeric values (1, 2, 3); values are always 1 character long, referencing alignment.id."
+      },
+      "height_cm": {
+        "short_description": "The height_cm column stores the height of a superhero in centimeters, represented as an integer.",
+        "long_description": "The height_cm column stores the height of a superhero in centimeters, represented as an integer. 58 NULLs (\u22487.7%); 55 distinct integer values ranging from 0 to 30480; common values include 0, 183, 188, 178."
+      },
+      "weight_kg": {
+        "short_description": "The weight_kg column stores the weight of each superhero in kilograms.",
+        "long_description": "The weight_kg column stores the weight of each superhero in kilograms. 64 NULLs (approx. 8.5%); 140 distinct integer values ranging from 0 to 90,000,000; common values are 0, 79, 54."
+      }
+    }
+  },
+  {
+    "table_name": "hero_attribute",
+    "columns": {
+      "hero_id": {
+        "short_description": "The hero_id column in the hero_attribute table serves as a foreign key, uniquely identifying a superhero and referencing the id in the superhero table.",
+        "long_description": "The hero_id column in the hero_attribute table serves as a foreign key, uniquely identifying a superhero and referencing the id in the superhero table. No NULLs; 623 distinct integer values ranging from 1 to 756; values are always 3-character numeric strings; e.g., 756, 754."
+      },
+      "attribute_id": {
+        "short_description": "The attribute_id column identifies the specific type of attribute associated with a hero, acting as a foreign key to the attribute table.",
+        "long_description": "The attribute_id column identifies the specific type of attribute associated with a hero, acting as a foreign key to the attribute table. No NULLs; 6 distinct, 1-digit numeric values, always between 1 and 6; references attribute.id."
+      },
+      "attribute_value": {
+        "short_description": "The attribute_value column stores an integer rating that quantifies a specific attribute for a hero, linking hero_id with attribute_id.",
+        "long_description": "The attribute_value column stores an integer rating that quantifies a specific attribute for a hero, linking hero_id with attribute_id. No NULLs; 20 distinct integer values from 5 to 100; commonly seen values include 35, 25, 85."
+      }
+    }
+  },
+  {
+    "table_name": "superpower",
+    "columns": {
+      "id": {
+        "short_description": "The \"id\" column serves as the unique integer identifier for each superpower listed in the \"superpower\" table.",
+        "long_description": "The \"id\" column serves as the unique integer identifier for each superpower listed in the \"superpower\" table. PRIMARY KEY; no NULLs; unique integers ranging from 1 to 167; numeric only."
+      },
+      "power_name": {
+        "short_description": "The power_name column in the superpower table provides a unique, textual name for each superpower.",
+        "long_description": "The power_name column in the superpower table provides a unique, textual name for each superpower. No NULLs; all values are unique; consists solely of letters; lengths range from 12 to 19 characters, with common prefixes like 'Vis', 'Ene', 'Pow'."
+      }
+    }
+  },
+  {
+    "table_name": "hero_power",
+    "columns": {
+      "hero_id": {
+        "short_description": "The hero_id column identifies a specific superhero in the hero_power table, serving as a foreign key that references the superhero.id column.",
+        "long_description": "The hero_id column identifies a specific superhero in the hero_power table, serving as a foreign key that references the superhero.id column. No NULLs; 652 distinct integer values; ranges from 1 to 756; common values include 637, 21, 447."
+      },
+      "power_id": {
+        "short_description": "The power_id column is an integer identifier that links a hero to a specific superpower, referencing the ID in the superpower table.",
+        "long_description": "The power_id column is an integer identifier that links a hero to a specific superpower, referencing the ID in the superpower table. No NULLs; 167 distinct integer values ranging from 1 to 167; common values include 1, 6, 18; references superpower.id."
+      }
+    }
+  }
+]
