@@ -3,6 +3,7 @@ import hashlib
 import os
 import torch
 from src.util.get_model import get_model
+from src.create_tree import create_and_print_tree
 
 
 def get_cache_path(prompt: str) -> str:
@@ -78,50 +79,18 @@ def run_inference(prompt: str):
     outputs = model.generate(
         input_ids=initial_outputs,
         tokenizer=tokenizer,
-        max_new_tokens=1,
+        max_new_tokens=100,
+        stop_strings=[";"],
         num_beams=4,
+        num_return_sequences=4,
         output_scores=True,
+        output_logits=True,
         return_dict_in_generate=True,
+        bad_words_ids=[[198]],
     )
 
-    logits = outputs.scores[0]
-    probabilities = torch.softmax(logits, dim=-1)
-
-    top_k = 5
-    top_k_probabilities, top_k_indices = torch.topk(probabilities, k=top_k)
-
-    print(f"Top {top_k} probabilities for the next token:")
-    for i in range(top_k):
-        token_id = top_k_indices[0][i].item()
-        probability = top_k_probabilities[0][i].item()
-        token_string = tokenizer.decode([token_id])
-        print(
-            f"Token: '{token_string}' (ID: {token_id}), Probability: {probability:.4f}"
-        )
-
-    outputs = model.generate(
-        input_ids=outputs.sequences,
-        tokenizer=tokenizer,
-        max_new_tokens=1,
-        num_beams=4,
-        output_scores=True,
-        return_dict_in_generate=True,
-    )
-
-    logits = outputs.scores[0]
-    probabilities = torch.softmax(logits, dim=-1)
-
-    top_k = 5
-    top_k_probabilities, top_k_indices = torch.topk(probabilities, k=top_k)
-
-    print(f"Top {top_k} probabilities for the next token:")
-    for i in range(top_k):
-        token_id = top_k_indices[0][i].item()
-        probability = top_k_probabilities[0][i].item()
-        token_string = tokenizer.decode([token_id])
-        print(
-            f"Token: '{token_string}' (ID: {token_id}), Probability: {probability:.4f}"
-        )
+    # Create and print the beam search tree
+    create_and_print_tree(outputs, tokenizer, initial_outputs, root_token="SELECT")
 
     return "None"
 
