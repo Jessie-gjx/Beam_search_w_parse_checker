@@ -34,5 +34,26 @@
       "average_confidence": 0.78,
       "timestamp": "2025-07-13T16:58:56.226968"
     }
+  },
+  "912": {
+    "original_question": "What's the reference name of Marina Bay Street Circuit?",
+    "interpretations": [
+      {
+        "interpreted_question": "What is the value of the `circuitRef` column for the circuit named 'Marina Bay Street Circuit' in the `circuits` table?",
+        "reasoning": "This interpretation resolves the 'AmbColumn' ambiguity by assuming 'reference name' refers to the `circuitRef` column, which is explicitly described as a 'unique, textual reference string' and 'distinct identifier' for circuits. It uses the `name` column to precisely identify the specific circuit 'Marina Bay Street Circuit'.",
+        "confidence_score": 0.95
+      },
+      {
+        "interpreted_question": "What is the value of the `name` column for the circuit identified as 'Marina Bay Street Circuit' in the `circuits` table?",
+        "reasoning": "This interpretation resolves the 'AmbColumn' ambiguity by assuming 'reference name' refers to the `name` column, which stores the 'official name' and 'unique human-readable identifier'. While the answer would be the input value itself, it's a plausible interpretation if the user is confirming the official name or misunderstanding the term 'reference name'.",
+        "confidence_score": 0.6
+      }
+    ],
+    "overall_reasoning": "The primary ambiguity in the question 'What's the reference name of Marina Bay Street Circuit?' lies in the term 'reference name'. The 'circuits' table contains two columns that could fit this description: `circuitRef` (a unique textual reference string) and `name` (the official human-readable name). The most direct interpretation maps 'reference name' to `circuitRef` given its explicit description. However, `name` is also a 'human-readable identifier' and thus a less likely but still plausible interpretation. The 'AmbOutput' regarding format is considered minor for a single scalar value retrieval and is addressed by providing the direct value.",
+    "metadata": {
+      "total_interpretations": 2,
+      "average_confidence": 0.7749999999999999,
+      "timestamp": "2025-07-15T21:54:05.706739"
+    }
   }
 }

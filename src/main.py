@@ -1,16 +1,16 @@
-from src.util.get_model import get_model
-from src.util.get_model import test
-
 import asyncio
+
 from src.prompt_generator.prompt_gen_pipeline import (
     GeneratePromptRequest,
     PromptConfig,
     generate_prompt_pipeline,
 )
+from src.call_llm import call_llm
+from src.util.get_model import get_model
 
 DB_ID = "formula_1"
-QUESTION = "State code numbers of top 3 yougest drivers. How many Netherlandic drivers among them?"
-ORACLE = "youngest driver refers to Max (year(dob)); Netherlandic and Dutch refer to the same country"
+QUESTION = "What's the reference name of Marina Bay Street Circuit?"
+ORACLE = "reference name refers to circuitRef; Marina Bay Street Circuit refers to circuits.name = 'Marina Bay Street Circuit'"
 PROMPT_CONFIG = PromptConfig(
     description="full",
     identified_ambiguities=True,
@@ -35,7 +35,6 @@ async def main():
         prompt_config=request.prompt_config,
     )
 
-    print(prompt)
-
-
-asyncio.run(main())
+    result = await call_llm(prompt)
+    print("🎉 Final result:")
+    print(result)

@@ -7,7 +7,7 @@ print(f"Using device: {device}")
 
 model_id = "Snowflake/Arctic-Text2SQL-R1-7B"
 
-tokenizer = AutoTokenizer.from_pretrained(model_id)
+tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
 
 model = AutoModelForCausalLM.from_pretrained(
     model_id,

@@ -30,5 +30,27 @@
       "Attempt 11: The question asks for the 'code' of drivers, their 'dob' to determine youth and order, and 'nationality' to filter for 'Dutch'. All these fields are available directly within the 'drivers' table. No joins with other tables are necessary.",
       "Attempt 12: The question asks for driver numbers, their date of birth (dob) to determine youth, and nationality to filter for 'Dutch' drivers. All this information is available in the 'drivers' table."
     ]
+  },
+  "912": {
+    "relevant_tables": [
+      "circuits"
+    ],
+    "table_field_mappings": [
+      {
+        "table_name": "circuits",
+        "relevant_columns": [
+          "circuitRef",
+          "name"
+        ]
+      }
+    ],
+    "reasoning": [
+      "Attempt 1: The user is asking for the reference name of a specific circuit, 'Marina Bay Street Circuit'. The 'circuits' table contains both the 'name' of the circuit for filtering and the 'circuitRef' which is the requested 'reference name'.",
+      "Attempt 2: The question explicitly asks for the 'circuitRef' column value from the 'circuits' table, filtered by the 'name' column within the same 'circuits' table.",
+      "Attempt 3: The question explicitly asks for the 'circuitRef' column from the 'circuits' table and provides a filtering condition based on the 'name' column within the same table. No other tables or joins are needed.",
+      "Attempt 4: The question explicitly asks for the 'name' column from the 'circuits' table and specifies a filter condition on the 'name' column itself ('Marina Bay Street Circuit'). No other tables or columns are needed.",
+      "Attempt 5: The user is asking for the 'reference name' of a specific circuit, 'Marina Bay Street Circuit'. The 'circuits' table contains both the 'name' of the circuit for filtering and the 'circuitRef' column which provides the unique textual reference identifier.",
+      "Attempt 6: The user explicitly asks for the 'name' column from the 'circuits' table and identifies the circuit by its 'name' ('Marina Bay Street Circuit'). No other tables or columns are needed."
+    ]
   }
 }

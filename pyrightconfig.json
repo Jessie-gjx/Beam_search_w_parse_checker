@@ -1,0 +1,27 @@
+{
+    "include": ["src"],
+    "typeCheckingMode": "basic",
+  
+    "exclude": [
+      "**/node_modules",
+      "**/__pycache__",
+      ".git",
+      "build",
+      "dist"
+    ],
+    
+    // This is the most important setting for performance with large libraries.
+    "useLibraryCodeForTypes": false,
+  
+    // --- UPDATE THESE LINES ---
+    // venvPath is the directory that CONTAINS your environment folder.
+    // In your case, the 'pytorch' folder is inside '/opt'.
+    "venvPath": "/opt",
+  
+    // venv is the name of the environment folder itself.
+    "venv": "pytorch",
+    // --- END OF UPDATES ---
+  
+    // Set your specific Python version.
+    "pythonVersion": "3.12",
+  }

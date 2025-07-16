@@ -46,11 +46,12 @@ def generate_prompt(
         A formatted prompt string for the LLM
     """
     # Build the prompt sections
-    prompt = """ # SYSTEM:
+    prompt = """System:
 You are a data science expert. Below, you are provided with a database schema, a natural
 language question, and other accompanying information. Your task is to understand the schema and generate a valid SQL query to
 answer the question.
 
+User:
 # DATABASE ENGINE:
 SQLite
 
@@ -240,7 +241,7 @@ def _build_interpretations_section(
 
     num_interpretations = len(top_interpretations)
     interpretations_section = f"""# ALTERNATIVE INTERPRETATIONS:
-There are {num_interpretations} different reasonable interpretations of the question:
+While it's critical that you only generate ONE SQL query, it's important to consider that the question could be reasonable interpeted in multiple ways:
 
 """
 
@@ -264,23 +265,18 @@ def _build_instructions_section(prompt_config: PromptConfig) -> str:
     instructions_section = """
 
 # INSTRUCTIONS:
-1.  Analyze the schema and the question carefully.
-2.  Before generating the final SQL query, please think through the steps of how to write the
+-   Before generating the final SQL query, please think through the steps of how to write the
 query"""
 
     # Add additional instruction for masked oracle
     if prompt_config.oracle == "masked":
         instructions_section += """
-3.  Note that the hint above contains masked values represented by [...] - these indicate where specific values should be filled in based on the question and schema."""
+-   Note that the hint above contains masked values represented by [...] - these indicate where specific values should be filled in based on the question and schema."""
         instructions_section += """
-4.  Write a single, executable SQL query that directly answers the question.
-5.  Do not add any explanations or comments to the query.
-6.  Ensure the query is syntactically correct for a standard SQL database."""
+-   Ensure the query is syntactically correct for a standard SQLite database."""
     else:
         instructions_section += """
-3.  Write a single, executable SQL query that directly answers the question.
-4.  Do not add any explanations or comments to the query.
-5.  Ensure the query is syntactically correct for a standard SQL database."""
+-   Ensure the query is syntactically correct for a standard SQLite database."""
 
     instructions_section += """
 
