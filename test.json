@@ -1,0 +1,152 @@
+{
+    "token": "SELECT",
+    "sequence": "SELECT",
+    "token_score": 0.0,
+    "cumulative_score": 0.0,
+    "children": [
+        {
+            "token": " circuit",
+            "sequence": "SELECT circuit",
+            "token_score": -0.0002,
+            "cumulative_score": -0.0002,
+            "children": [
+                {
+                    "token": "Ref",
+                    "sequence": "SELECT circuitRef",
+                    "token_score": -0.0000,
+                    "cumulative_score": -0.0002,
+                    "children": []
+                },
+                {
+                    "token": "ref",
+                    "sequence": "SELECT circuitref",
+                    "token_score": -0.0000,
+                    "cumulative_score": -0.0002,
+                    "children": []
+                },
+                {
+                    "token": "_ref",
+                    "sequence": "SELECT circuit_ref",
+                    "token_score": -16.7500,
+                    "cumulative_score": -16.7502,
+                    "children": []
+                },
+                {
+                    "token": "Reg",
+                    "sequence": "SELECT circuitReg",
+                    "token_score": -18.0000,
+                    "cumulative_score": -18.0002,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "token": " T",
+            "sequence": "SELECT T",
+            "token_score": -9.3752,
+            "cumulative_score": -9.3752,
+            "children": [
+                {
+                    "token": "1",
+                    "sequence": "SELECT T1",
+                    "token_score": -0.2960,
+                    "cumulative_score": -9.6712,
+                    "children": []
+                },
+                {
+                    "token": ".c",
+                    "sequence": "SELECT T.c",
+                    "token_score": -1.7960,
+                    "cumulative_score": -11.1712,
+                    "children": []
+                },
+                {
+                    "token": "2",
+                    "sequence": "SELECT T2",
+                    "token_score": -2.4210,
+                    "cumulative_score": -11.7962,
+                    "children": []
+                },
+                {
+                    "token": "3",
+                    "sequence": "SELECT T3",
+                    "token_score": -7.1710,
+                    "cumulative_score": -16.5462,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "token": " c",
+            "sequence": "SELECT c",
+            "token_score": -10.6877,
+            "cumulative_score": -10.6877,
+            "children": [
+                {
+                    "token": " circuit",
+                    "sequence": "SELECT c circuit",
+                    "token_score": -0.0027,
+                    "cumulative_score": -10.6904,
+                    "children": []
+                },
+                {
+                    "token": " T",
+                    "sequence": "SELECT c T",
+                    "token_score": -6.5027,
+                    "cumulative_score": -17.1904,
+                    "children": []
+                },
+                {
+                    "token": " c",
+                    "sequence": "SELECT c c",
+                    "token_score": -7.5027,
+                    "cumulative_score": -18.1904,
+                    "children": []
+                },
+                {
+                    "token": " \"",
+                    "sequence": "SELECT c \"",
+                    "token_score": -8.6902,
+                    "cumulative_score": -19.3779,
+                    "children": []
+                }
+            ]
+        },
+        {
+            "token": " DISTINCT",
+            "sequence": "SELECT DISTINCT",
+            "token_score": -10.6877,
+            "cumulative_score": -10.6877,
+            "children": [
+                 {
+                    "token": ".c",
+                    "sequence": "SELECT DISTINCT.c",
+                    "token_score": -0.0014,
+                    "cumulative_score": -10.6891,
+                    "children": []
+                },
+                {
+                    "token": "ircuit",
+                    "sequence": "SELECT DISTINCTircuit",
+                    "token_score": -7.3764,
+                    "cumulative_score": -18.0641,
+                    "children": []
+                },
+                {
+                    "token": ".\"",
+                    "sequence": "SELECT DISTINCT.\"",
+                    "token_score": -7.5014,
+                    "cumulative_score": -18.1891,
+                    "children": []
+                },
+                {
+                    "token": "1",
+                    "sequence": "SELECT DISTINCT1",
+                    "token_score": -9.2514,
+                    "cumulative_score": -19.9391,
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

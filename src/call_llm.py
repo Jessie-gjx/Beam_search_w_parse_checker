@@ -2,8 +2,9 @@ import asyncio
 import hashlib
 import os
 import torch
+import torch.nn.functional as F
 from src.util.get_model import get_model
-from src.create_tree import create_and_print_beam_tree
+from src.create_tree import create_tree
 
 
 def get_cache_path(prompt: str) -> str:
@@ -162,38 +163,20 @@ def run_inference(prompt: str):
     outputs = model.generate(
         input_ids=initial_outputs,
         tokenizer=tokenizer,
-        max_new_tokens=100,
-        stop_strings=[";"],
+        max_new_tokens=4,
+        stop_strings=[";", "```"],
         num_beams=4,
         num_return_sequences=4,
         output_scores=True,
         output_logits=True,
         return_dict_in_generate=True,
-        bad_words_ids=[[198]],
+        bad_words_ids=[[198], [715]],
     )
 
-    # Print sequences as before
-    initial_outputs_length = initial_outputs.shape[1]
-    for i in range(outputs.sequences.shape[0]):
-        print(
-            tokenizer.decode(
-                outputs.sequences[i][initial_outputs_length:],
-                skip_special_tokens=True,
-            )
-        )
-
-    tree = create_and_print_beam_tree(
-        outputs, tokenizer, initial_outputs, root_token="SELECT"
-    )
+    # Create tree structure from the outputs
+    tree = create_tree(outputs, initial_outputs, tokenizer)
 
     return tree
-
-
-def get_tree_depth(node):
-    """Calculate the maximum depth of the tree."""
-    if not node["children"]:
-        return node["depth"]
-    return max(get_tree_depth(child) for child in node["children"])
 
 
 async def call_llm(prompt: str):
