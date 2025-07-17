@@ -1,5 +1,7 @@
 import torch
 import torch.nn.functional as F
+import pandas as pd
+import numpy as np
 
 
 def print_tree(node, prefix="", is_last=True):
@@ -150,9 +152,458 @@ def create_and_print_tree(outputs, tokenizer, initial_outputs, root_token="ROOT"
         initial_outputs: The initial outputs tensor used as input for generation
         root_token: The token to use for the root node (default: "ROOT")
     """
-    root_node = create_beam_search_tree(outputs, tokenizer, initial_outputs, root_token)
+    tree = create_beam_search_tree(outputs, tokenizer, initial_outputs, root_token)
 
     print("🌳 Beam Search Tree:")
-    print_tree(root_node)
+    print_tree(tree)
 
-    return root_node
+    return tree
+
+
+class BeamNode:
+    """Node representing a beam in the search tree."""
+
+    def __init__(
+        self,
+        cumulative_score=0.0,
+        current_token_ix=None,
+        table=None,
+        current_sequence="",
+        children=None,
+        children_score_divider=1.0,
+        total_score=None,
+        is_final=False,
+        is_selected_sequence=False,
+    ):
+        self.cumulative_score = cumulative_score
+        self.current_token_ix = current_token_ix
+        self.table = table
+        self.current_sequence = current_sequence
+        self.children = children if children is not None else {}
+        self.children_score_divider = children_score_divider
+        self.total_score = total_score
+        self.is_final = is_final
+        self.is_selected_sequence = is_selected_sequence
+
+
+def generate_markdown_table(
+    step_scores, cumulative_score, score_divider, chosen_tokens=None
+):
+    """Generate a simple markdown table representation of scores."""
+    if chosen_tokens is None:
+        chosen_tokens = []
+
+    # Simple table representation - can be enhanced as needed
+    table = f"| Cumulative Score: {cumulative_score:.3f} | Score Divider: {score_divider:.3f} |\n"
+    table += "|---|---|\n"
+    if chosen_tokens:
+        table += f"| Chosen Tokens: {', '.join(chosen_tokens)} |\n"
+
+    return table
+
+
+def generate_beams_from_outputs(
+    outputs,
+    tokenizer,
+    initial_outputs,
+    n_beams=None,
+    length_penalty=1.0,
+    root_token="ROOT",
+):
+    """
+    Generate beam search tree from model.generate() outputs using BeamNode structure.
+    Only considers the generation from the point where "SELECT" appears.
+
+    Args:
+        outputs: The output from model.generate() with return_dict_in_generate=True
+        tokenizer: The tokenizer used to decode tokens
+        initial_outputs: The initial outputs tensor used as input for generation
+        n_beams: Number of beams (if None, inferred from outputs)
+        length_penalty: Length penalty for scoring
+        root_token: The token to use for the root node
+
+    Returns:
+        BeamNode: The root node of the beam search tree
+    """
+    sequences = outputs.sequences
+    beam_indices = outputs.beam_indices
+    scores = outputs.scores  # Tuple of tensors with logits for each generation step
+
+    # Infer n_beams if not provided
+    if n_beams is None:
+        n_beams = sequences.shape[0]
+
+    # The length of the initial_outputs (which is the input for the generation)
+    prompt_length = initial_outputs.shape[1]
+
+    # Get the generated part of the sequences
+    generated_sequences = sequences[:, prompt_length:]
+
+    # Debug information
+    print(f"🔍 Debug info:")
+    print(f"  - Generated sequences shape: {generated_sequences.shape}")
+    print(f"  - Beam indices shape: {beam_indices.shape}")
+    print(f"  - Scores length: {len(scores) if scores else 'None'}")
+    print(f"  - Prompt length: {prompt_length}")
+
+    # Find where "SELECT" appears in the sequences
+    select_start_step = None
+    select_token_ids = tokenizer.encode("SELECT", add_special_tokens=False)
+
+    print(f"🔍 Looking for SELECT tokens: {select_token_ids}")
+
+    # Look for SELECT in any of the generated sequences
+    for step in range(generated_sequences.shape[1]):
+        for beam_idx in range(generated_sequences.shape[0]):
+            token_id = generated_sequences[beam_idx, step].item()
+
+            # Check if this token is part of "SELECT"
+            if token_id in select_token_ids:
+                # Check if we have the full "SELECT" starting from this position
+                remaining_steps = generated_sequences.shape[1] - step
+                if remaining_steps >= len(select_token_ids):
+                    # Check if the next tokens complete "SELECT"
+                    select_found = True
+                    for i, select_token_id in enumerate(select_token_ids):
+                        if step + i >= generated_sequences.shape[1]:
+                            select_found = False
+                            break
+                        if (
+                            generated_sequences[beam_idx, step + i].item()
+                            != select_token_id
+                        ):
+                            select_found = False
+                            break
+
+                    if select_found:
+                        select_start_step = step
+                        print(f"🎯 Found SELECT starting at step {select_start_step}")
+                        break
+
+                # Also check for single token "SELECT"
+                decoded_token = tokenizer.decode([token_id]).strip().upper()
+                if decoded_token == "SELECT":
+                    select_start_step = step
+                    print(f"🎯 Found SELECT token at step {select_start_step}")
+                    break
+
+        if select_start_step is not None:
+            break
+
+    if select_start_step is None:
+        print("⚠️ No SELECT found in generated sequences, building full tree")
+        select_start_step = 0
+
+    # Create the root node starting from SELECT
+    original_tree = BeamNode(
+        cumulative_score=0,
+        current_token_ix=None,
+        table=None,
+        current_sequence="SELECT",  # Start with SELECT as the base
+        children={},
+        children_score_divider=(1.0**length_penalty),
+        total_score=None,
+        is_final=False,
+        is_selected_sequence=False,
+    )
+
+    # Check if we have any generated tokens after SELECT
+    remaining_tokens = generated_sequences.shape[1] - select_start_step
+    if remaining_tokens <= 0:
+        print("⚠️ No tokens generated after SELECT")
+        return original_tree
+
+    # Verify beam_indices and generated_sequences have matching shapes
+    if beam_indices.shape != generated_sequences.shape:
+        print(
+            f"⚠️ Shape mismatch - beam_indices: {beam_indices.shape}, generated_sequences: {generated_sequences.shape}"
+        )
+        return original_tree
+
+    # Check if we have scores
+    if not scores or len(scores) == 0:
+        print("⚠️ No scores available, building tree without scores")
+        return original_tree
+
+    # Adjust scores to start from SELECT position
+    if select_start_step >= len(scores):
+        print("⚠️ SELECT position exceeds available scores")
+        return original_tree
+
+    relevant_scores = scores[select_start_step:]
+
+    # Get decoded sequences for tracking selected sequences (only from SELECT onwards)
+    decoded_sequences = []
+    for seq in sequences:
+        full_decoded = tokenizer.decode(seq[prompt_length:])
+        # Find SELECT in the decoded sequence and take everything from there
+        select_pos = full_decoded.upper().find("SELECT")
+        if select_pos >= 0:
+            decoded_sequences.append(full_decoded[select_pos:])
+        else:
+            decoded_sequences.append(full_decoded)
+
+    # Initialize beam trees - start with copies pointing to the original tree
+    beam_trees = [original_tree] * n_beams
+    generation_length = len(relevant_scores)
+
+    for step, step_scores in enumerate(relevant_scores):
+        actual_step = select_start_step + step
+
+        # Convert step_scores to probabilities
+        step_probabilities = F.softmax(step_scores, dim=-1)
+
+        # Gather all possible descendants for each beam
+        (
+            top_token_indexes,
+            top_cumulative_scores,
+            beam_indexes,
+            current_sequence,
+            top_tokens,
+            token_scores,
+        ) = ([], [], [], [], [], [])
+
+        score_idx = 0
+        for beam_ix in range(len(beam_trees)):
+            current_beam = beam_trees[beam_ix]
+
+            # skip if the beam is already final
+            if current_beam.is_final:
+                continue
+
+            # Get top token scores for the current beam
+            if score_idx < step_scores.shape[0]:
+                beam_scores = step_scores[score_idx]
+                beam_probs = step_probabilities[score_idx]
+
+                # Get top n_beams tokens
+                current_top_token_indexes = beam_scores.argsort(descending=True)[
+                    :n_beams
+                ].tolist()
+                top_token_indexes += current_top_token_indexes
+
+                # Get the actual scores and probabilities for these tokens
+                selected_scores = beam_scores[current_top_token_indexes]
+                selected_probs = beam_probs[current_top_token_indexes]
+
+                token_scores += selected_scores.tolist()
+                top_cumulative_scores += [
+                    current_beam.cumulative_score + torch.log(prob + 1e-10).item()
+                    for prob in selected_probs
+                ]
+                beam_indexes += [beam_ix] * len(current_top_token_indexes)
+                current_sequence += [beam_trees[beam_ix].current_sequence] * len(
+                    current_top_token_indexes
+                )
+                top_tokens += [
+                    tokenizer.decode([token_id])
+                    for token_id in current_top_token_indexes
+                ]
+
+                score_idx += 1
+
+        if not top_token_indexes:  # No valid tokens found
+            break
+
+        # Create DataFrame with all candidates
+        top_df = pd.DataFrame.from_dict(
+            {
+                "token_index": top_token_indexes,
+                "cumulative_score": top_cumulative_scores,
+                "beam_index": beam_indexes,
+                "current_sequence": current_sequence,
+                "token": top_tokens,
+                "token_score": token_scores,
+            }
+        )
+
+        # Remove duplicates, keeping the one with highest cumulative score
+        if len(top_df) > 0:
+            maxes = top_df.groupby(["token_index", "current_sequence"])[
+                "cumulative_score"
+            ].idxmax()
+            top_df = top_df.loc[maxes]
+
+        # Sort all top probabilities and keep top n_beams * 2
+        top_df_selected = top_df.sort_values("cumulative_score", ascending=False).iloc[
+            : n_beams * 2
+        ]
+
+        # Determine how many beams to keep
+        beams_to_keep = 0
+        unfinished_beams = 0
+        for _, row in top_df_selected.iterrows():
+            beams_to_keep += 1
+            current_token_choice_ix = row["token_index"]
+            is_final = (
+                step == len(relevant_scores) - 1
+                or current_token_choice_ix == tokenizer.eos_token_id
+            )
+            if not is_final:
+                unfinished_beams += 1
+            if unfinished_beams >= n_beams:
+                break
+            if step == generation_length - 1 and beams_to_keep == n_beams:
+                break
+
+        top_df_selected_filtered = top_df_selected.iloc[:beams_to_keep]
+
+        # Write the scores table in each beam tree
+        score_idx = 0
+        for beam_ix in range(len(beam_trees)):
+            current_beam = beam_trees[beam_ix]
+            if current_beam.table is None:
+                selected_tokens = top_df_selected_filtered.loc[
+                    top_df_selected_filtered["current_sequence"]
+                    == current_beam.current_sequence
+                ]
+                markdown_table = generate_markdown_table(
+                    (
+                        step_scores[score_idx]
+                        if score_idx < step_scores.shape[0]
+                        else torch.zeros(tokenizer.vocab_size)
+                    ),
+                    current_beam.cumulative_score,
+                    current_beam.children_score_divider,
+                    chosen_tokens=(
+                        list(selected_tokens["token"].values)
+                        if len(selected_tokens) > 0
+                        else []
+                    ),
+                )
+                beam_trees[beam_ix].table = markdown_table
+            if not current_beam.is_final:
+                score_idx = min(score_idx + 1, step_scores.shape[0] - 1)
+
+        # Add new children to each beam
+        cumulative_scores = [beam.cumulative_score for beam in beam_trees]
+        for _, row in top_df_selected_filtered.iterrows():
+            # Update the source tree
+            source_beam_ix = int(row["beam_index"])
+            current_token_choice_ix = int(row["token_index"])
+            current_token_choice = tokenizer.decode([current_token_choice_ix])
+            token_score = row["token_score"]
+
+            cumulative_score = row["cumulative_score"]
+            current_sequence = (
+                beam_trees[source_beam_ix].current_sequence + current_token_choice
+            )
+            is_final = (
+                step == len(relevant_scores) - 1
+                or current_token_choice_ix == tokenizer.eos_token_id
+            )
+
+            beam_trees[source_beam_ix].children[current_token_choice_ix] = BeamNode(
+                current_token_ix=current_token_choice_ix,
+                table=None,
+                children={},
+                current_sequence=current_sequence,
+                cumulative_score=cumulative_score,
+                total_score=cumulative_score / ((step + 1) ** length_penalty),
+                children_score_divider=((step + 2) ** length_penalty),
+                is_final=is_final,
+                is_selected_sequence=(
+                    current_sequence.replace("<|endoftext|>", "").strip()
+                    in [
+                        el.replace("<|endoftext|>", "").strip()
+                        for el in decoded_sequences
+                    ]
+                ),
+            )
+
+        # Swap all beams by descending cumulative score
+        if len(top_df_selected_filtered) > 0:
+            beam_trees = [
+                beam_trees[int(top_df_selected_filtered.iloc[beam_ix]["beam_index"])]
+                for beam_ix in range(min(beams_to_keep, len(top_df_selected_filtered)))
+            ]
+
+        # Advance all beams by one token
+        for beam_ix in range(min(beams_to_keep, len(top_df_selected_filtered))):
+            if beam_ix < len(top_df_selected_filtered):
+                current_token_choice_ix = int(
+                    top_df_selected_filtered.iloc[beam_ix]["token_index"]
+                )
+                if current_token_choice_ix in beam_trees[beam_ix].children:
+                    beam_trees[beam_ix] = beam_trees[beam_ix].children[
+                        current_token_choice_ix
+                    ]
+
+    return original_tree
+
+
+def print_beam_tree(node, prefix="", is_last=True, depth=0, max_depth=10):
+    """Print a BeamNode tree structure in a nice visual format with scores."""
+    if depth > max_depth:
+        print(prefix + ("└── ..." if is_last else "├── ..."))
+        return
+
+    # Format the node info with token and scores
+    if node.current_token_ix is not None:
+        token_info = f"Token {node.current_token_ix}"
+        if hasattr(node, "current_sequence") and node.current_sequence:
+            # Show the last few characters of the sequence
+            seq_display = (
+                node.current_sequence[-30:]
+                if len(node.current_sequence) > 30
+                else node.current_sequence
+            )
+            token_info += f" ('{seq_display}')"
+    else:
+        token_info = "ROOT"
+
+    if node.cumulative_score is not None:
+        token_info += f" [cum_score: {node.cumulative_score:.3f}]"
+
+    if node.total_score is not None:
+        token_info += f" [total: {node.total_score:.3f}]"
+
+    if node.is_final:
+        token_info += " [FINAL]"
+
+    if node.is_selected_sequence:
+        token_info += " [SELECTED]"
+
+    # Print the node's token and scores
+    print(prefix + ("└── " if is_last else "├── ") + token_info)
+
+    # Recurse on children
+    child_count = len(node.children)
+    for i, (token_id, child) in enumerate(node.children.items()):
+        new_prefix = prefix + ("    " if is_last else "│   ")
+        print_beam_tree(
+            child,
+            prefix=new_prefix,
+            is_last=(i == child_count - 1),
+            depth=depth + 1,
+            max_depth=max_depth,
+        )
+
+
+def create_and_print_beam_tree(
+    outputs,
+    tokenizer,
+    initial_outputs,
+    n_beams=None,
+    length_penalty=1.0,
+    root_token="ROOT",
+):
+    """
+    Create and print a beam search tree from model.generate() outputs using BeamNode structure.
+
+    Args:
+        outputs: The output from model.generate() with return_dict_in_generate=True
+        tokenizer: The tokenizer used to decode tokens
+        initial_outputs: The initial outputs tensor used as input for generation
+        n_beams: Number of beams (if None, inferred from outputs)
+        length_penalty: Length penalty for scoring
+        root_token: The token to use for the root node
+    """
+    tree = generate_beams_from_outputs(
+        outputs, tokenizer, initial_outputs, n_beams, length_penalty, root_token
+    )
+
+    print("🌳 Beam Search Tree (BeamNode structure):")
+    print_beam_tree(tree)
+
+    return tree

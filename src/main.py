@@ -36,5 +36,5 @@ async def main():
     )
 
     result = await call_llm(prompt)
-    print("🎉 Final result:")
-    print(result)
+
+    return result
