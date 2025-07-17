@@ -7,11 +7,11 @@ OR use alias:
 activatevenv
 ```
 
-the project is currently architected to that watcher.py initializes the model and loads into vram. then, whenever the enter key is pressed, main.py is called and run.
+the project is currently architected to that serve.py initializes the model into VRAM and an API where the /generate endpoint reloads the main.py module and calls the newest version of the function. to make changes to the output, modify main() in main.py
 
-to run the watcher, do
+to run the server, do
 ```bash
-python -m src.watcher
+python -m src.serve
 ```
 
 currently, src/prompt_generator/prompt_gen_pipeline is the main interface for prompt generation portion of the codebase, and src/ has the rest.

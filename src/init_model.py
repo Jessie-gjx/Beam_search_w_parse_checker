@@ -12,6 +12,6 @@ tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
 model = AutoModelForCausalLM.from_pretrained(
     model_id,
     torch_dtype=torch.bfloat16,
-    device_map="auto",
+    low_cpu_mem_usage=False,
     trust_remote_code=True,
-)
+).to(device)
