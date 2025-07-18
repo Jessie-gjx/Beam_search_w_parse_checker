@@ -4,6 +4,7 @@ import os
 import torch
 import torch.nn.functional as F
 from src.util.get_model import get_model
+from src.util.banned_token_logit_processor import BannedTokenLogitProcessor
 from src.create_tree import create_tree
 import time
 
@@ -44,47 +45,19 @@ def clear_cache(prompt: str = "") -> None:
 
 def run_inference(prompt: str):
     model, tokenizer, device = get_model()
+
     inputs = tokenizer(prompt, return_tensors="pt").to(device)
 
-    # Check if cached initial_outputs exists
-    cache_path = get_cache_path(prompt)
-
-    if os.path.exists(cache_path):
-        print(f"🔄 Loading cached initial_outputs from {cache_path}")
-        try:
-            initial_outputs = torch.load(cache_path, map_location=device)
-            print("✅ Successfully loaded cached initial_outputs")
-        except Exception as e:
-            print(f"⚠️ Failed to load cache ({e}), regenerating...")
-            initial_outputs = None
-    else:
-        initial_outputs = None
-
-    if initial_outputs is None:
-        print("🔍 Generating initial_outputs...")
-        initial_outputs = model.generate(
-            input_ids=inputs.input_ids,
-            tokenizer=tokenizer,
-            max_new_tokens=4000,
-            stop_strings=["SELECT"],
-        )
-
-        # Save to cache
-        try:
-            torch.save(initial_outputs, cache_path)
-            print(f"💾 Cached initial_outputs to {cache_path}")
-        except Exception as e:
-            print(f"⚠️ Failed to save cache: {e}")
-
-    print("🔍 Initial outputs finished generating")
+    # Initialize the banned token logit processor
+    banned_logit_processor = BannedTokenLogitProcessor()
 
     outputs = model.generate(
-        input_ids=initial_outputs,
+        input_ids=inputs.input_ids,
         tokenizer=tokenizer,
-        max_new_tokens=100,
+        max_new_tokens=150,
         do_sample=False,
         num_beam_groups=1,
-        stop_strings=[";", "```"],
+        stop_strings=[";", "`"],
         num_beams=4,
         num_return_sequences=4,
         output_scores=True,
@@ -92,10 +65,10 @@ def run_inference(prompt: str):
         return_dict_in_generate=True,
     )
 
-    initial_outputs_length = initial_outputs.shape[1]
+    initial_outputs_length = len(inputs.input_ids[0])
     for i in range(4):
         print(
-            f"Output {i}: SELECT {tokenizer.decode(outputs.sequences[i][initial_outputs_length:]).replace('\n', '[linebreak]').replace(' ', '[space]')}"
+            f"Output {i}: SELECT{tokenizer.decode(outputs.sequences[i][initial_outputs_length:])}"
         )
 
     return outputs

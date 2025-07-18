@@ -281,8 +281,7 @@ query"""
     instructions_section += """
 
 # OUTPUT FORMAT:
-Please provide a detailed chain-of-thought reasoning process and include your thought
-process within ‘<think>‘ tags. Your final answer should be enclosed within ‘<answer>‘ tags.
+Your final answer should be enclosed within ‘<answer>‘ tags.
 
 Ensure that your SQL query follows the correct syntax and is formatted as follows:
 
@@ -290,21 +289,10 @@ Ensure that your SQL query follows the correct syntax and is formatted as follow
 – Your SQL query here
 ```
 
-# EXAMPLE OUTPUT FORMAT:
-<think> Step-by-step reasoning, including self-reflection and corrections if necessary.
-[Limited by 4K tokens] </think>
-<answer> Summary of the thought process leading to the final SQL query. [Limited by 1K
-tokens]
-
-```sql
-Correct SQL query here
-```
-</answer>
-
 Assistant:
-Let me solve this step by step.
-<think>
-"""
+<answer>
+```sql
+SELECT"""
 
     return instructions_section
 

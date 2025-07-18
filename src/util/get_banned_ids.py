@@ -27,7 +27,7 @@ def get_banned_ids() -> list[int]:
 
     for id in all_ids:
         decoded = tokenizer.decode([id])
-        if pattern.search(decoded):
+        if pattern.search(decoded) and id != 198:
             banned_ids.append(id)
 
     with open(output_file, "w") as f:
