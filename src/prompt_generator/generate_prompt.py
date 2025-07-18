@@ -135,7 +135,7 @@ def _build_schema_section(
             key = f"{table_profile['table_name']}.{col_name}"
             nl_profile_descriptions[key] = col_description
 
-    shuffled_schema = _shuffle_schema(linked_schema)
+    shuffled_schema = linked_schema  # PREVENT SHUFFLING FOR NOW
 
     schema_section = """# DATABASE SCHEMA:
 Below is the relevant schema, including table names, column names, and descriptions for each column.
