@@ -2,11 +2,12 @@ import asyncio
 import hashlib
 import os
 import torch
-import torch.nn.functional as F
-from src.util.get_model import get_model
-from src.util.banned_token_logit_processor import BannedTokenLogitProcessor
-from src.create_tree import create_tree
 import time
+from typing import cast
+from transformers.generation.logits_process import LogitsProcessorList
+from transformers.generation.utils import GenerateOutput
+from src.util.banned_token_logit_processor import BannedTokenLogitProcessor
+from src.util.get_model import get_model
 
 
 def get_cache_path(prompt: str) -> str:
@@ -48,44 +49,44 @@ def run_inference(prompt: str):
 
     inputs = tokenizer(prompt, return_tensors="pt").to(device)
 
-    # Initialize the banned token logit processor
-    banned_logit_processor = BannedTokenLogitProcessor()
+    logits_processor = BannedTokenLogitProcessor()
 
-    outputs = model.generate(
-        input_ids=inputs.input_ids,
-        tokenizer=tokenizer,
-        max_new_tokens=150,
-        do_sample=False,
-        num_beam_groups=1,
-        stop_strings=[";", "`"],
-        num_beams=4,
-        num_return_sequences=4,
-        output_scores=True,
-        output_logits=True,
-        return_dict_in_generate=True,
+    outputs = cast(
+        GenerateOutput,
+        model.generate(
+            input_ids=inputs.input_ids,
+            tokenizer=tokenizer,
+            max_new_tokens=1,
+            do_sample=False,
+            num_beam_groups=1,
+            stop_strings=[";", "`"],
+            num_beams=10,
+            num_return_sequences=4,
+            output_scores=True,
+            output_logits=True,
+            return_dict_in_generate=True,
+            logits_processor=LogitsProcessorList([logits_processor]),
+        ),
     )
 
     initial_outputs_length = len(inputs.input_ids[0])
     for i in range(4):
         print(
-            f"Output {i}: SELECT{tokenizer.decode(outputs.sequences[i][initial_outputs_length:])}"
+            f"Output {i}: SELECT{tokenizer.decode(outputs.sequences[i][initial_outputs_length:])[:-1]}"
         )
 
     return outputs
 
 
 async def call_llm(prompt: str):
-    model, tokenizer, device = get_model()
-
     try:
         print(f"🤖 Starting LLM generation at time {time.time()}...")
 
         outputs = await asyncio.to_thread(run_inference, prompt)
-        result = create_tree(outputs, tokenizer)
 
         print("✅ LLM generation completed successfully!")
 
-        return result
+        return outputs
 
     except asyncio.CancelledError:
         print("🛑 LLM generation was cancelled")

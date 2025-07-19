@@ -1,41 +1,49 @@
 import asyncio
+from typing import Any
 
-from src.prompt_generator.prompt_gen_pipeline import (
-    GeneratePromptRequest,
-    PromptConfig,
-    generate_prompt_pipeline,
-)
-from src.call_llm import call_llm
-from src.util.get_model import get_model
-from src.util.get_banned_ids import get_banned_ids
-
-DB_ID = "formula_1"
-QUESTION = "What was Lewis Hamilton's final rank in the 2008 Chinese Grand Prix?"
-ORACLE = "Lewis Hamilton refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname; final rank refers to positionOrder; Chinese Grand Prix refers to races.name = 'Chinese Grand Prix';'"
-PROMPT_CONFIG = PromptConfig(
-    description="full",
-    identified_ambiguities=True,
-    ambiguity_interpretations=True,
-    oracle="none",
-)
+from fastapi import HTTPException
+from pydantic import BaseModel, Field
+from src.payload_models import VERSION_PAYLOAD_MODELS
+from src.v1.index import run_v1
+from src.v2.index import run_v2
 
 
-request = GeneratePromptRequest(
-    question=QUESTION,
-    oracle=ORACLE,
-    db_id=DB_ID,
-    prompt_config=PROMPT_CONFIG,
-)
+class RequestBody(BaseModel):
+    version: int = Field(..., description="Version of the request")
+    payload: Any = Field(..., description="Payload data for the request")
 
 
-async def main():
-    prompt = await generate_prompt_pipeline(
-        question=request.question,
-        oracle=request.oracle,
-        db_id=request.db_id,
-        prompt_config=request.prompt_config,
-    )
+async def main(request: Any = None):
+    result = None
+    try:
+        validated_request = RequestBody(**(request or {}))
 
-    result = await call_llm(prompt)
+        version_payload_model = VERSION_PAYLOAD_MODELS.get(validated_request.version)
 
-    return result
+        if not version_payload_model:
+            return {
+                "status": "error",
+                "message": "Invalid version",
+                "result": None,
+            }
+
+        payload = version_payload_model(**validated_request.payload)
+
+        match validated_request.version:
+            case 1:
+                result = await run_v1(payload)
+            case 2:
+                result = await run_v2(payload)
+
+    except Exception as e:
+        return {
+            "status": "error",
+            "message": str(e),
+            "result": None,
+        }
+
+    return {
+        "status": "success",
+        "result": result,
+        "message": "Generation completed successfully",
+    }

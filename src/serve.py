@@ -2,6 +2,7 @@ import asyncio
 import sys
 from pathlib import Path
 import importlib
+import inspect
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -73,7 +74,7 @@ def clear_main_module():
             del sys.modules[module_name]
 
 
-async def import_and_run_main():
+async def import_and_run_main(params: Optional[dict] = None):
     """Dynamically import and run the main function from src.main"""
     try:
         # Clear modules to ensure we get the latest version
@@ -86,8 +87,25 @@ async def import_and_run_main():
         if hasattr(main_module, "main") and callable(main_module.main):
             print("🚀 Executing main function...")
 
-            # Call the main function (it's async)
-            result = await main_module.main()
+            # Try to call main function with parameters, fall back to no parameters
+            main_func = main_module.main
+
+            if params:
+                try:
+                    # First try calling with parameters
+                    print(f"📥 Passing parameters to main function: {params}")
+                    result = await main_func(params)  # type: ignore
+                except TypeError as e:
+                    # If it fails due to wrong number of arguments, try without parameters
+                    if "positional argument" in str(e):
+                        print(
+                            "⚠️ Main function doesn't accept parameters, calling without them"
+                        )
+                        result = await main_func()  # type: ignore
+                    else:
+                        raise
+            else:
+                result = await main_func()  # type: ignore
             return result
         else:
             raise ValueError("No callable 'main' function found in src.main")
@@ -125,19 +143,13 @@ async def generate(request: Optional[dict] = None):
     try:
         print("🎯 Received generate request")
 
-        # If request parameters are provided, we could potentially modify
-        # the main.py variables, but for now we just run main() as-is
         if request:
             print(f"📝 Request parameters: {request}")
 
         # Execute the main function with hot reloading
-        result = await import_and_run_main()
+        result = await import_and_run_main(request)
 
-        return {
-            "status": "success",
-            "result": result,
-            "message": "Generation completed successfully",
-        }
+        return result
 
     except Exception as e:
         print(f"❌ Error during generation: {e}")

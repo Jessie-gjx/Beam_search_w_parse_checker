@@ -268,15 +268,12 @@ def _build_instructions_section(prompt_config: PromptConfig) -> str:
 -   Before generating the final SQL query, please think through the steps of how to write the
 query"""
 
-    # Add additional instruction for masked oracle
+    instructions_section += """
+-   Ensure the query is syntactically correct for a standard SQLite database.
+-   Avoid using ANY SQL aliases."""
     if prompt_config.oracle == "masked":
         instructions_section += """
 -   Note that the hint above contains masked values represented by [...] - these indicate where specific values should be filled in based on the question and schema."""
-        instructions_section += """
--   Ensure the query is syntactically correct for a standard SQLite database."""
-    else:
-        instructions_section += """
--   Ensure the query is syntactically correct for a standard SQLite database."""
 
     instructions_section += """
 

@@ -1,5 +1,4 @@
 # pyright: basic
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 def get_model():
